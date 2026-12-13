@@ -26,6 +26,8 @@ from pathlib import Path
 
 MOD_NAME = "More Unique Weapons Retooled - H&H Updated"
 MOD_VERSION = "1.0.0"
+# The packages this one replaces. A Workshop install drops altnames; local copies keep them.
+ALT_NAMES = "Weapons Retooled,More Unique Weapons (v1.1) [ENRU],Unique Weapon Spawn Adjustments"
 REPO_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = REPO_DIR / "build" / "MUWR"
 DEFAULT_SRC = REPO_DIR / "src"
@@ -697,6 +699,7 @@ def build(
             "modversion": MOD_VERSION,
             "corepackage": "false",
             "gameversion": version,
+            "altnames": ALT_NAMES,
         }
         if workshop_id is not None:
             package_attrs["steamworkshopid"] = workshop_id

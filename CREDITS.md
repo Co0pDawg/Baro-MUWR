@@ -35,3 +35,8 @@ this repository.
 The MIT license in [LICENSE](LICENSE) covers only the build scripts, tests, and documentation in
 this repository (`tools/`, `tests/`, `README.md`, `CREDITS.md`). It does **not** cover the art,
 sounds, or original content from More Unique Weapons, nor any Barotrauma game XML generated locally.
+
+## Workshop preview
+
+`docs/workshop/preview.png` is composed from the More Unique Weapons sprites by `tools/make_preview.py`.
+The art belongs to its author, as above.
