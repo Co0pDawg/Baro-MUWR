@@ -15,6 +15,8 @@ import copy
 import re
 import shutil
 import sys
+import tempfile
+import uuid
 import xml.etree.ElementTree as ET
 from collections.abc import Callable, Iterator, Mapping
 from dataclasses import dataclass
@@ -118,6 +120,7 @@ DROPPED_PARTS: dict[str, frozenset[str]] = {
 }
 
 MODDIR_RE = re.compile(re.escape("%ModDir%"), re.IGNORECASE)
+WORKSHOP_ID_RE = re.compile(r"^[0-9]+$")
 
 
 class BuildError(Exception):
@@ -403,7 +406,12 @@ def add_retool_recipe(
     ET.SubElement(
         fab,
         "RequiredItem",
-        {"identifier": raw_ident, "usecondition": "false"},
+        {
+            "identifier": raw_ident,
+            "usecondition": "false",
+            "mincondition": "0.0",
+            "maxcondition": "1.0",
+        },
     )
     for part_id, amount in parts:
         attrib = {"identifier": part_id}
@@ -430,6 +438,92 @@ def copy_lf_text(src: Path, dest: Path) -> None:
     dest.write_bytes(text.encode("utf-8"))
 
 
+def read_workshop_id(src_dir: Path) -> str | None:
+    """Return the numeric Steam Workshop ID from optional src/workshop_id.txt."""
+    path = src_dir / "workshop_id.txt"
+    if not path.exists():
+        return None
+    if not path.is_file():
+        raise BuildError(f"{path} is not a file")
+    raw = path.read_text(encoding="utf-8-sig").strip()
+    if not WORKSHOP_ID_RE.fullmatch(raw):
+        raise BuildError(
+            f"invalid workshop ID in {path}: {raw!r} (expected digits only)"
+        )
+    return raw
+
+
+def validate_out_dir(
+    out_dir: Path,
+    game_dir: Path,
+    src_dir: Path,
+    assets_dir: Path,
+) -> tuple[Path, str | None]:
+    """Validate --out is safe to write/replace; return (resolved_out, existing_workshop_id)."""
+    if (out_dir.is_symlink() or out_dir.exists()) and not out_dir.is_dir():
+        raise BuildError(f"refusing --out {out_dir}: target is not a directory")
+    out = out_dir.resolve()
+    if out.exists() and not out.is_dir():
+        raise BuildError(f"refusing --out {out_dir}: target is not a directory")
+
+    repo = REPO_DIR.resolve()
+    game = game_dir.resolve()
+    src = src_dir.resolve()
+    assets = assets_dir.resolve()
+    repo_src = DEFAULT_SRC.resolve()
+    repo_assets = DEFAULT_ASSETS.resolve()
+
+    for label, target in (
+        ("repository root", repo),
+        ("game directory", game),
+        ("src directory", src),
+        ("assets directory", assets),
+        ("repository src directory", repo_src),
+        ("repository assets directory", repo_assets),
+    ):
+        if target.is_relative_to(out):
+            raise BuildError(
+                f"refusing --out {out_dir}: cannot target or contain {label} ({target})"
+            )
+
+    for label, forbidden in (
+        ("src directory", src),
+        ("assets directory", assets),
+        ("repository src directory", repo_src),
+        ("repository assets directory", repo_assets),
+        ("game Content directory", game / "Content"),
+        ("game DLC directory", game / "DLC"),
+    ):
+        if out.is_relative_to(forbidden):
+            raise BuildError(
+                f"refusing --out {out_dir}: cannot write inside {label} ({forbidden})"
+            )
+
+    existing_wid: str | None = None
+    if out.exists() and any(out.iterdir()):
+        filelist_path = out / "filelist.xml"
+        if not filelist_path.is_file():
+            raise BuildError(
+                f"refusing --out {out_dir}: non-empty directory has no filelist.xml"
+            )
+        try:
+            existing_root = ET.parse(filelist_path).getroot()
+        except (OSError, ET.ParseError) as err:
+            raise BuildError(
+                f"refusing --out {out_dir}: cannot parse existing filelist.xml: {err}"
+            ) from err
+        existing_name = attr(existing_root, "name")
+        if existing_root.tag.lower() != "contentpackage" or existing_name != MOD_NAME:
+            raise BuildError(
+                f"refusing --out {out_dir}: existing filelist.xml is for "
+                f"{existing_name!r}, not {MOD_NAME!r}"
+            )
+        raw_wid = (attr(existing_root, "steamworkshopid") or "").strip()
+        if raw_wid:
+            existing_wid = raw_wid
+    return out, existing_wid
+
+
 def build(
     game_dir: Path,
     out_dir: Path = DEFAULT_OUT,
@@ -438,6 +532,19 @@ def build(
     retool_targets: Mapping[str, str | None] = RETOOL_TARGETS,
 ) -> list[str]:
     """Build the full content package into `out_dir` and return summary lines."""
+    out_resolved, existing_wid = validate_out_dir(out_dir, game_dir, src_dir, assets_dir)
+    workshop_id = read_workshop_id(src_dir)
+    if existing_wid is not None and existing_wid != workshop_id:
+        if workshop_id is None:
+            raise BuildError(
+                f"{out_resolved / 'filelist.xml'} has steamworkshopid={existing_wid!r}, "
+                f"which this build would drop; record {existing_wid} in src/workshop_id.txt"
+            )
+        raise BuildError(
+            f"{out_resolved / 'filelist.xml'} has steamworkshopid={existing_wid!r}, "
+            f"which this build would change to {workshop_id!r}; update src/workshop_id.txt"
+        )
+
     game = load_game_items(game_dir)
     version = game_version(game_dir)
 
@@ -493,52 +600,77 @@ def build(
     if missing_targets:
         raise BuildError(f"retool targets not found in vanilla or MUW: {missing_targets}")
 
-    # 3. Write clean output tree.
-    if out_dir.exists():
-        shutil.rmtree(out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-
-    override_rels: list[str] = []
-    for rel_out, elements in by_file.items():
-        root = ET.Element("Items")
-        ET.SubElement(root, "Override").extend(elements)
-        write_xml(root, out_dir / rel_out)
-        override_rels.append(rel_out)
-
-    write_xml(muw_root, out_dir / "frogweps.xml")
-    copy_lf_text(src_dir / "particles.xml", out_dir / "particles.xml")
-    copy_lf_text(
-        src_dir / "Localization" / "Russian.xml",
-        out_dir / "Localization" / "Russian.xml",
+    # 3. Write complete package into a staging folder next to --out, then swap.
+    out_resolved.parent.mkdir(parents=True, exist_ok=True)
+    staging_dir = Path(
+        tempfile.mkdtemp(prefix=f".{out_resolved.name}.staging-", dir=out_resolved.parent)
     )
+    try:
+        override_rels: list[str] = []
+        for rel_out, elements in by_file.items():
+            root = ET.Element("Items")
+            ET.SubElement(root, "Override").extend(elements)
+            write_xml(root, staging_dir / rel_out)
+            override_rels.append(rel_out)
 
-    asset_count = 0
-    if assets_dir.is_dir():
-        for asset in sorted(assets_dir.rglob("*")):
-            if not asset.is_file():
-                continue
-            rel = asset.relative_to(assets_dir)
-            dest = out_dir / rel
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(asset, dest)
-            asset_count += 1
+        write_xml(muw_root, staging_dir / "frogweps.xml")
+        copy_lf_text(src_dir / "particles.xml", staging_dir / "particles.xml")
+        copy_lf_text(
+            src_dir / "Localization" / "Russian.xml",
+            staging_dir / "Localization" / "Russian.xml",
+        )
 
-    # 4. Write filelist.xml.
-    package = ET.Element(
-        "contentpackage",
-        {
+        asset_count = 0
+        if assets_dir.is_dir():
+            for asset in sorted(assets_dir.rglob("*")):
+                if not asset.is_file():
+                    continue
+                rel = asset.relative_to(assets_dir)
+                dest = staging_dir / rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(asset, dest)
+                asset_count += 1
+
+        # 4. Write filelist.xml.
+        package_attrs = {
             "name": MOD_NAME,
             "modversion": MOD_VERSION,
             "corepackage": "false",
             "gameversion": version,
-        },
-    )
-    for rel_out in override_rels:
-        ET.SubElement(package, "Item", {"file": f"%ModDir%/{rel_out}"})
-    ET.SubElement(package, "Item", {"file": "%ModDir%/frogweps.xml"})
-    ET.SubElement(package, "Particles", {"file": "%ModDir%/particles.xml"})
-    ET.SubElement(package, "Text", {"file": "%ModDir%/Localization/Russian.xml"})
-    write_xml(package, out_dir / "filelist.xml")
+        }
+        if workshop_id is not None:
+            package_attrs["steamworkshopid"] = workshop_id
+        package = ET.Element("contentpackage", package_attrs)
+        for rel_out in override_rels:
+            ET.SubElement(package, "Item", {"file": f"%ModDir%/{rel_out}"})
+        ET.SubElement(package, "Item", {"file": "%ModDir%/frogweps.xml"})
+        ET.SubElement(package, "Particles", {"file": "%ModDir%/particles.xml"})
+        ET.SubElement(package, "Text", {"file": "%ModDir%/Localization/Russian.xml"})
+        write_xml(package, staging_dir / "filelist.xml")
+    except BaseException:
+        shutil.rmtree(staging_dir, ignore_errors=True)
+        raise
+
+    backup_dir: Path | None = None
+    moved_old = False
+    try:
+        if out_resolved.exists():
+            backup_dir = out_resolved.parent / f".{out_resolved.name}.old-{uuid.uuid4().hex}"
+            out_resolved.rename(backup_dir)
+            moved_old = True
+        staging_dir.rename(out_resolved)
+    except BaseException:
+        if moved_old and backup_dir is not None and not out_resolved.exists() and backup_dir.exists():
+            try:
+                backup_dir.rename(out_resolved)
+            except OSError:
+                pass
+        if staging_dir.exists():
+            shutil.rmtree(staging_dir, ignore_errors=True)
+        raise
+
+    if backup_dir is not None and backup_dir.exists():
+        shutil.rmtree(backup_dir)
 
     summary.append(
         f"Wrote {len(VANILLA_OVERRIDES)} vanilla overrides, {muw_count} MUW items "
@@ -563,7 +695,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         lines = build(args.game_dir, args.out)
-    except BuildError as err:
+    except (BuildError, OSError, UnicodeDecodeError, ET.ParseError) as err:
         print(f"error: {err}", file=sys.stderr)
         return 1
     print("\n".join(lines))

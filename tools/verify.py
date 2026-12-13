@@ -10,8 +10,10 @@ Usage: python -I tools/verify.py "<Barotrauma install dir>" [--out DIR]
 from __future__ import annotations
 
 import argparse
+import math
 import os
 import re
+import stat
 import subprocess
 import sys
 import tempfile
@@ -22,6 +24,8 @@ from pathlib import Path
 REPO_DIR = Path(__file__).resolve().parent.parent
 BUILD_SCRIPT = REPO_DIR / "tools" / "build.py"
 DEFAULT_OUT = REPO_DIR / "build" / "MUWR"
+DEFAULT_SRC = REPO_DIR / "src"
+DEFAULT_UPSTREAM_IDS = REPO_DIR / "tools" / "upstream_ids.txt"
 
 EXPECTED_NAME = "More Unique Weapons Retooled - H&H Updated"
 EXPECTED_VERSION = "1.0.0"
@@ -130,6 +134,7 @@ ALLOWED_NON_RETOOL_FABRICATE: frozenset[str] = frozenset(
 )
 
 MODDIR_RE = re.compile(r"%moddir%", re.IGNORECASE)
+WORKSHOP_ID_RE = re.compile(r"^[0-9]+$")
 Canon = tuple[str, tuple[tuple[str, str], ...], str, str, tuple["Canon", ...]]
 
 
@@ -349,10 +354,14 @@ def check_retool_target(
         failures.append(f"{ident}: retool target has no <QualityStat>")
     for st, raw_val in quality_stats:
         try:
-            if float(raw_val) <= 0:
-                failures.append(f"{ident}: QualityStat {st!r} value {raw_val!r} is not positive")
+            val = float(raw_val)
         except ValueError:
             failures.append(f"{ident}: QualityStat {st!r} value {raw_val!r} is not a number")
+        else:
+            if not math.isfinite(val) or val <= 0:
+                failures.append(
+                    f"{ident}: QualityStat {st!r} value {raw_val!r} must be finite and > 0"
+                )
         if st not in QUALITY_STAT_COMPONENTS:
             failures.append(f"{ident}: unknown QualityStat {st!r}")
             continue
@@ -408,6 +417,16 @@ def check_retool_target(
             failures.append(
                 f"{ident}: self RequiredItem usecondition is "
                 f"{self_reqs[0].get('usecondition')!r}, must be 'false'"
+            )
+        if self_reqs[0].get("mincondition") != "0.0":
+            failures.append(
+                f"{ident}: self RequiredItem mincondition is "
+                f"{self_reqs[0].get('mincondition')!r}, must be '0.0'"
+            )
+        if self_reqs[0].get("maxcondition") != "1.0":
+            failures.append(
+                f"{ident}: self RequiredItem maxcondition is "
+                f"{self_reqs[0].get('maxcondition')!r}, must be '1.0'"
             )
         if self_reqs[0].get("amount", "1") != "1":
             failures.append(f"{ident}: self RequiredItem amount must be 1")
@@ -486,7 +505,7 @@ def find_ci_exact(base: Path, rel: str) -> tuple[Path | None, bool]:
             continue
         try:
             names = os.listdir(cur)
-        except OSError:
+        except (FileNotFoundError, NotADirectoryError):
             return None, False
         if part in names:
             cur = cur / part
@@ -496,7 +515,21 @@ def find_ci_exact(base: Path, rel: str) -> tuple[Path | None, bool]:
             return None, False
         cur = cur / ci[0]
         exact = False
-    return (cur, exact) if cur.is_file() else (None, False)
+    try:
+        st = cur.stat()
+    except (FileNotFoundError, NotADirectoryError):
+        return None, False
+    return (cur, exact) if stat.S_ISREG(st.st_mode) else (None, False)
+
+
+def _check_asset_non_empty(
+    path: Path, rel_xml: str, kind: str, val: str, failures: list[str]
+) -> None:
+    try:
+        if path.stat().st_size == 0:
+            failures.append(f"{rel_xml}: zero-byte {kind} asset {val!r}")
+    except OSError as err:
+        failures.append(f"{rel_xml}: cannot stat {kind} asset {val!r} ({path}): {err}")
 
 
 def check_assets(
@@ -518,7 +551,11 @@ def check_assets(
 
     for xml_path in xml_paths:
         rel_xml = xml_path.relative_to(out_dir).as_posix()
-        root = ET.parse(xml_path).getroot()
+        try:
+            root = ET.parse(xml_path).getroot()
+        except (OSError, ET.ParseError) as err:
+            failures.append(f"{rel_xml}: cannot parse: {err}")
+            continue
         for el in root.iter():
             if not isinstance(el.tag, str):
                 continue
@@ -531,67 +568,122 @@ def check_assets(
                 low_val = val.lower()
                 if low_val.startswith("%moddir:"):
                     end = val.find("%", len("%moddir:"))
+                    if end == -1:
+                        failures.append(f"{rel_xml}: malformed package prefix in {val!r}")
+                        continue
                     pkg_name = val[len("%moddir:") : end].strip().lower()
                     sub_rel = val[end + 1 :].lstrip("/")
                     pkg_dir = dlc_dirs.get(pkg_name)
                     if pkg_dir is None:
                         failures.append(f"{rel_xml}: unknown package in {val!r}")
                         continue
-                    found, exact = find_ci_exact(pkg_dir, sub_rel)
+                    try:
+                        found, exact = find_ci_exact(pkg_dir, sub_rel)
+                    except OSError as err:
+                        failures.append(
+                            f"{rel_xml}: cannot read DLC asset {val!r} ({pkg_dir / sub_rel}): {err}"
+                        )
+                        continue
                     if found is None:
                         failures.append(f"{rel_xml}: missing DLC asset {val!r}")
-                    elif not exact:
-                        failures.append(f"{rel_xml}: case mismatch on DLC asset {val!r}")
+                    else:
+                        if not exact:
+                            failures.append(f"{rel_xml}: case mismatch on DLC asset {val!r}")
+                        _check_asset_non_empty(found, rel_xml, "DLC", val, failures)
                 elif low_val.startswith("%moddir%"):
                     sub_rel = val[len("%moddir%") :].lstrip("/")
-                    found, exact = find_ci_exact(out_dir, sub_rel)
+                    try:
+                        found, exact = find_ci_exact(out_dir, sub_rel)
+                    except OSError as err:
+                        failures.append(
+                            f"{rel_xml}: cannot read mod asset {val!r} ({out_dir / sub_rel}): {err}"
+                        )
+                        continue
                     if found is None:
                         failures.append(f"{rel_xml}: missing mod asset {val!r}")
-                    elif not exact:
-                        actual = found.relative_to(out_dir).as_posix()
-                        failures.append(
-                            f"{rel_xml}: case mismatch on mod asset {val!r} (on disk: {actual!r})"
-                        )
                     else:
-                        referenced_mod_files.add(found.relative_to(out_dir).as_posix())
+                        if not exact:
+                            actual = found.relative_to(out_dir).as_posix()
+                            failures.append(
+                                f"{rel_xml}: case mismatch on mod asset {val!r} (on disk: {actual!r})"
+                            )
+                        else:
+                            referenced_mod_files.add(found.relative_to(out_dir).as_posix())
+                        _check_asset_non_empty(found, rel_xml, "mod", val, failures)
                 elif "/" not in val:
-                    found, exact = find_ci_exact(xml_path.parent, val)
+                    try:
+                        found, exact = find_ci_exact(xml_path.parent, val)
+                    except OSError as err:
+                        failures.append(
+                            f"{rel_xml}: cannot read bare-path asset {val!r} "
+                            f"({xml_path.parent / val}): {err}"
+                        )
+                        continue
                     if found is None:
                         failures.append(
                             f"{rel_xml}: missing bare-path asset {val!r} in {xml_path.parent}"
                         )
-                    elif not exact:
-                        failures.append(f"{rel_xml}: case mismatch on bare-path asset {val!r}")
+                    else:
+                        if not exact:
+                            failures.append(f"{rel_xml}: case mismatch on bare-path asset {val!r}")
+                        _check_asset_non_empty(found, rel_xml, "bare-path", val, failures)
                 else:
                     candidates = [game_dir] + list(dlc_dirs.values())
-                    matched_exact = False
+                    matched_exact_path: Path | None = None
+                    matched_ci_path: Path | None = None
                     matched_ci: str | None = None
+                    read_err: tuple[Path, OSError] | None = None
                     for base in candidates:
-                        found, exact = find_ci_exact(base, val)
+                        try:
+                            found, exact = find_ci_exact(base, val)
+                        except OSError as err:
+                            read_err = (base / val, err)
+                            continue
                         if found is not None:
                             if exact:
-                                matched_exact = True
+                                matched_exact_path = found
                                 break
+                            matched_ci_path = found
                             matched_ci = found.relative_to(base).as_posix()
-                    if not matched_exact:
-                        if matched_ci is not None:
-                            failures.append(
-                                f"{rel_xml}: case mismatch on game asset {val!r} "
-                                f"(on disk: {matched_ci!r})"
-                            )
-                        else:
-                            failures.append(f"{rel_xml}: missing game asset {val!r}")
+                    if matched_exact_path is not None:
+                        _check_asset_non_empty(matched_exact_path, rel_xml, "game", val, failures)
+                    elif read_err is not None and matched_ci is None:
+                        err_path, err = read_err
+                        failures.append(
+                            f"{rel_xml}: cannot read game asset {val!r} ({err_path}): {err}"
+                        )
+                    elif matched_ci is not None:
+                        failures.append(
+                            f"{rel_xml}: case mismatch on game asset {val!r} "
+                            f"(on disk: {matched_ci!r})"
+                        )
+                        if matched_ci_path is not None:
+                            _check_asset_non_empty(matched_ci_path, rel_xml, "game", val, failures)
+                    else:
+                        failures.append(f"{rel_xml}: missing game asset {val!r}")
 
     for folder in ("Textures", "Sounds"):
         sub = out_dir / folder
-        if not sub.is_dir():
+        try:
+            st = sub.stat()
+        except (FileNotFoundError, NotADirectoryError):
             continue
-        for f in sorted(sub.rglob("*")):
-            if not f.is_file():
-                continue
-            rel = f.relative_to(out_dir).as_posix()
-            if rel not in referenced_mod_files:
-                failures.append(f"unreferenced asset shipped: {rel}")
+        except OSError as err:
+            failures.append(f"cannot read asset folder {sub}: {err}")
+            continue
+        if not stat.S_ISDIR(st.st_mode):
+            continue
+
+        def _on_walk_err(err: OSError, folder_path: Path = sub) -> None:
+            failures.append(f"cannot read asset folder {err.filename or folder_path}: {err}")
+
+        for dirpath, dirnames, filenames in os.walk(sub, onerror=_on_walk_err):
+            dirnames.sort()
+            for fname in sorted(filenames):
+                f = Path(dirpath) / fname
+                rel = f.relative_to(out_dir).as_posix()
+                if rel not in referenced_mod_files:
+                    failures.append(f"unreferenced asset shipped: {rel}")
 
     if (out_dir / "Localization" / "English.xml").exists():
         failures.append("dead file Localization/English.xml must not be shipped")
@@ -599,20 +691,14 @@ def check_assets(
     return failures
 
 
-def load_upstream_identifiers(upstream_frogweps: Path | None = None) -> set[str]:
-    """Return lowercased identifiers from upstream:MoreUniqueWeapons/frogweps.xml."""
-    if upstream_frogweps is not None:
-        raw = upstream_frogweps.read_bytes()
-    else:
-        env = os.environ.copy()
-        env["GIT_CONFIG_GLOBAL"] = "NUL"
-        raw = subprocess.check_output(
-            ["git", "show", "upstream:MoreUniqueWeapons/frogweps.xml"],
-            cwd=REPO_DIR,
-            env=env,
-        )
-    root = ET.fromstring(raw.decode("utf-8-sig"))
-    return {ident for ident, _ in items_under(root)}
+def load_upstream_identifiers(path: Path | None = None) -> set[str]:
+    """Return lowercased upstream MUW identifiers from tools/upstream_ids.txt."""
+    target = DEFAULT_UPSTREAM_IDS if path is None else path
+    text = target.read_text(encoding="utf-8-sig")
+    ids = {line.strip().lower() for line in text.splitlines() if line.strip()}
+    if not ids:
+        raise ValueError(f"{target} is empty")
+    return ids
 
 
 def compare_trees(built: Path, fresh: Path) -> list[str]:
@@ -651,6 +737,7 @@ def check(
     upstream_ids: AbstractSet[str] | None = None,
     retool_targets: Mapping[str, str | None] = RETOOL_TARGETS,
     allowed_non_retool_fab: AbstractSet[str] = ALLOWED_NON_RETOOL_FABRICATE,
+    src_dir: Path = DEFAULT_SRC,
 ) -> tuple[list[str], int]:
     """Run every verification check on `out_dir`; return (failures, items_checked)."""
     failures: list[str] = []
@@ -664,6 +751,23 @@ def check(
         "corepackage": "false",
         "gameversion": low(vanilla_root).get("gameversion", ""),
     }
+    wid_path = src_dir / "workshop_id.txt"
+    if wid_path.exists():
+        if not wid_path.is_file():
+            failures.append(f"{wid_path}: not a file")
+        else:
+            try:
+                raw_wid = wid_path.read_text(encoding="utf-8-sig").strip()
+            except (OSError, UnicodeDecodeError) as err:
+                failures.append(f"{wid_path}: cannot read: {err}")
+            else:
+                if not WORKSHOP_ID_RE.fullmatch(raw_wid):
+                    failures.append(
+                        f"{wid_path}: invalid workshop ID {raw_wid!r} (expected digits only)"
+                    )
+                else:
+                    wanted_meta["steamworkshopid"] = raw_wid
+
     filelist_path = out_dir / "filelist.xml"
     try:
         filelist = ET.parse(filelist_path).getroot()
@@ -678,6 +782,7 @@ def check(
     rels: list[str] = []
     item_xml_rels: list[str] = []
     particle_xml_rels: list[str] = []
+    text_xml_rels: list[str] = []
     for tag, f in entries:
         if not f.startswith("%ModDir%/"):
             failures.append(f"filelist entry not %ModDir%-relative: {f!r}")
@@ -688,6 +793,8 @@ def check(
             item_xml_rels.append(rel)
         elif tag == "particles":
             particle_xml_rels.append(rel)
+        elif tag == "text":
+            text_xml_rels.append(rel)
     if len(set(rels)) != len(rels):
         failures.append(f"duplicate filelist entries: {rels}")
 
@@ -707,9 +814,12 @@ def check(
         if raw.startswith(b"\xef\xbb\xbf"):
             failures.append(f"{rel}: UTF-8 BOM present")
 
-    # 2. Parse item files, separating vanilla overrides from MUW items.
+    # 2. Parse item and text files, separating vanilla overrides from MUW items.
     overrides: dict[str, ET.Element] = {}
+    override_files: dict[str, str] = {}
     muw_items: dict[str, ET.Element] = {}
+    muw_files: dict[str, str] = {}
+    parsed_item_paths: list[Path] = []
     for rel in item_xml_rels:
         path = out_dir / rel
         if not path.is_file():
@@ -717,9 +827,10 @@ def check(
             continue
         try:
             root = ET.parse(path).getroot()
-        except ET.ParseError as err:
+        except (OSError, ET.ParseError) as err:
             failures.append(f"{rel}: cannot parse: {err}")
             continue
+        parsed_item_paths.append(path)
         is_override_file = any(
             isinstance(c.tag, str) and c.tag.lower() == "override" for c in root
         )
@@ -730,11 +841,29 @@ def check(
                 if ident in overrides:
                     failures.append(f"{ident}: overridden twice")
                 overrides[ident] = el
+                override_files[ident] = rel
         else:
             for ident, el in items_under(root):
                 if ident in muw_items:
                     failures.append(f"{ident}: defined twice in MUW")
                 muw_items[ident] = el
+                muw_files[ident] = rel
+
+    for rel in text_xml_rels:
+        path = out_dir / rel
+        if not path.is_file():
+            failures.append(f"missing listed file: {rel}")
+            continue
+        try:
+            ET.parse(path)
+        except (OSError, ET.ParseError) as err:
+            failures.append(f"{rel}: cannot parse: {err}")
+
+    for ident in sorted(set(overrides) & set(muw_items)):
+        failures.append(
+            f"{ident}: defined in both vanilla override ({override_files[ident]}) "
+            f"and ported items ({muw_files[ident]})"
+        )
 
     # 3. Verify vanilla overrides exact set and allowed deltas.
     want_overrides = set(VANILLA_OVERRIDES)
@@ -796,18 +925,24 @@ def check(
     if upstream_ids is None:
         try:
             upstream_ids = load_upstream_identifiers()
-        except (OSError, subprocess.CalledProcessError, ET.ParseError) as err:
+        except (OSError, ValueError, UnicodeDecodeError) as err:
             failures.append(f"could not load upstream identifiers: {err}")
             upstream_ids = set()
+    elif not upstream_ids:
+        failures.append("upstream identifiers list is empty")
     lost = sorted(set(upstream_ids) - set(muw_items))
     if lost:
         failures.append(f"upstream identifiers lost: {lost}")
 
     # 7. Verify all referenced assets exist with exact case and no unused assets.
-    asset_xml_paths = [
-        out_dir / rel for rel in (item_xml_rels + particle_xml_rels) if (out_dir / rel).is_file()
-    ]
-    failures += check_assets(out_dir, game_dir, asset_xml_paths)
+    particle_paths: list[Path] = []
+    for rel in particle_xml_rels:
+        path = out_dir / rel
+        if not path.is_file():
+            failures.append(f"missing listed file: {rel}")
+        else:
+            particle_paths.append(path)
+    failures += check_assets(out_dir, game_dir, parsed_item_paths + particle_paths)
 
     # 8. Staleness / determinism check.
     if staleness:

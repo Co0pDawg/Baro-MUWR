@@ -21,15 +21,17 @@ package.
   and Russian localization, fixes 41 case-only `JobGear` paths for Linux compatibility, fixes a
   typo (`holdtigger` -> `holdtrigger`) on Black Pirahna, and fixes the broken `StrikingPowerMultiplier`
   quality stat on Rhino, Antique Revolver, and Black Pirahna to `FirepowerMultiplier`.
-- **Unique Weapon Spawn Adjustments (6 vanilla overrides):** generated from your installed game's
-  current XML for `shotgununique`, `smgunique`, `divingknifeunique`, `grenadelauncher`,
+- **Unique Weapon Spawn Adjustments (5 spawn overrides; 6 vanilla overrides total):** generated from
+  your installed game's current XML for `shotgununique`, `smgunique`, `divingknifeunique`,
   `spearunique`, and `flamerunique`, applying only the `0.015` wreck/abandoned spawn-probability
   adjustments onto the matching current vanilla `PreferredContainer` entries. The lower chance
-  applies to every container in that entry, pirate ones included.
+  applies to every container in that entry, pirate ones included. `grenadelauncher` has no spawn
+  adjustment and is overridden only to add its retool recipe.
 - **Retool fabricator recipes (27 unique weapons):** adds a Fabricator recipe (`Weapons` skill 60,
   20s) to the 4 quality-bearing vanilla uniques (`shotgununique`, `smgunique`, `divingknifeunique`,
   `grenadelauncher`) and 23 unique MUW weapons (18 ranged, 5 melee). Each recipe takes the weapon
-  itself (`usecondition="false"`) plus deconstruction-equivalent parts (the Heavy Fissile Accelerator leaves out its lead, to fit the
+  itself at any condition (`usecondition="false"`, `mincondition="0.0"`, `maxcondition="1.0"`) plus
+  deconstruction-equivalent parts (the Heavy Fissile Accelerator leaves out its lead, to fit the
   fabricator's input slots) so you can retool found
   uniques for quality.
   - **Note on quality:** a retool **re-rolls quality** from scratch based on the crafter's skill
@@ -52,8 +54,22 @@ python -I tools/verify.py "D:/Steam Library/steamapps/common/Barotrauma"
 python -m pytest -q
 ```
 
-Copy `build/MUWR/` into your game's `LocalMods/` folder and enable **More Unique Weapons Retooled -
-H&H Updated**. Rebuild and re-verify after any game update so the 6 vanilla overrides stay current.
+Copy `build/MUWR/` into your game's `LocalMods/` folder (or pass `--out` pointing to a folder
+under `LocalMods/`) and enable **More Unique Weapons Retooled - H&H Updated**. Rebuild and
+re-verify after any game update so the 6 vanilla overrides stay current.
+
+- `tools/build.py` stages each build beside `--out` and swaps it in only when complete, keeping
+  the previous package intact on failure. It refuses unsafe `--out` targets (files, non-empty
+  folders without this mod's `filelist.xml`, repo/game/`src/`/`assets/` roots or their ancestors,
+  and paths inside `src/`, `assets/`, `Content/`, or `DLC/`; a `LocalMods/<folder>` target is
+  allowed).
+- `tools/verify.py` checks XML parsing (items, particles, and `Text` localization files),
+  overrides, retool recipes, assets, and the 44 MUW identifiers listed in `tools/upstream_ids.txt`
+  (no `upstream` branch is required).
+- **After first publishing to Steam Workshop:** record the assigned numeric Workshop ID in
+  `src/workshop_id.txt` so rebuilds write `steamworkshopid` into `filelist.xml` and `verify.py`
+  checks it. Rebuilding over an existing `filelist.xml` whose `steamworkshopid` would be dropped
+  or changed fails until `src/workshop_id.txt` matches.
 
 ## License
 
