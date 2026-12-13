@@ -19,8 +19,9 @@ package.
 
 - **More Unique Weapons (44 items):** ports all 44 items, referenced art/sound assets, particles,
   and Russian localization, fixes 41 case-only `JobGear` paths for Linux compatibility, fixes a
-  typo (`holdtigger` -> `holdtrigger`) on Black Pirahna, and fixes the broken `StrikingPowerMultiplier`
-  quality stat on Rhino, Antique Revolver, and Black Pirahna to `FirepowerMultiplier`.
+  typo (`holdtigger` -> `holdtrigger`) on Black Pirahna, fixes the broken `StrikingPowerMultiplier`
+  quality stat on Rhino, Antique Revolver, and Black Pirahna to `FirepowerMultiplier`, and applies
+  the balance adjustments listed below.
 - **Unique Weapon Spawn Adjustments (5 spawn overrides; 6 vanilla overrides total):** generated from
   your installed game's current XML for `shotgununique`, `smgunique`, `divingknifeunique`,
   `spearunique`, and `flamerunique`, applying only the `0.015` wreck/abandoned spawn-probability
@@ -36,6 +37,44 @@ package.
   uniques for quality.
   - **Note on quality:** a retool **re-rolls quality** from scratch based on the crafter's skill
     and talents — it **can come out lower** than the weapon you put in.
+
+## Balance changes
+
+Compared to the original *More Unique Weapons* release, this package tunes the ported MUW items:
+
+- **Spawn rates:** all 35 MUW `0.015` wreck/abandoned spawn probabilities are lowered to `0.01`
+  (other probabilities — `0.02`, `0.04`, `0.005`, `1` — and the 5 vanilla `0.015` overrides are
+  unchanged).
+- **Death Venom (`frogsliquiddeath`):** base price raised to `400`; melee/injection now hits only
+  characters, requires `Medical` skill `60` (with skill requirement hint), and deals `4` organ
+  damage/s for `10s` on success (`2`/s on failure) while consuming the syringe once per hit; syringe
+  gun projectile deals `8` organ damage/s for `4s`.
+- **Antique Cannon (`frogsbigscrapcannon`) & Cannonball (`frogscannonball`):** Antique Cannon fires
+  `1` projectile per shot (down from `8`) and drops in base price to `900`; Cannonball drops in base
+  price to `100` and structure damage to `40`.
+- **Paralyzant Sprayer (`frogsparalyzantsprayer`):** stun reduced to `4` and requires `Weapons`
+  skill `30`.
+- **Shredder (`frogsbuzzsaw`):** lacerations lowered to `25` and bleeding to `8`.
+- **Giftgiver (`frogsinfusedhuskstinger`):** husk infection lowered to `10` and paralysis to `3`.
+- **Contamination Device (`frogshusksprayer`):** fuel/oxygen tank drain now triggers on every use
+  (`OnUse`, not just failed uses) and husk infection is lowered to `3`.
+- **Watchers Eye (`frogswatcherseye`):** range halved to `300`, and it now requires and drains an
+  inserted alien power cell (`-5.0` condition per second while used).
+- **Military Assault Rifle (`frogsmilitaryassaultrifle`):** reload slowed to `0.15` and adds the
+  vanilla assault rifle's `0.9` movement-speed multiplier while held.
+- **Viper Subcompact (`frogsviperunique`):** reload slowed to `0.075`.
+- **Deadeye Bullpup (`frogsbullpupassaultrifle`):** spread raised to `1` (`8` unskilled).
+- **Thresher (`frogssmallboreunique`):** reload slowed to `0.15` and base price lowered to `1400`.
+- **Heavy Fissile Accelerator (`frogsheavynucleargun`):** damage modifier lowered to `2.0` and base
+  price to `1800`.
+- **Mabuguren (`frogsniperrifle`):** damage modifier lowered to `1.2`.
+- **Moloch Knife (`frogslongdivingknife`):** bleeding lowered to `20`.
+- **Katana (`frogskatana`):** lacerations lowered to `30` and bleeding to `12`.
+- **Choppy (`frogspyschoknife`):** active speed multiplier lowered to `1.15`.
+- **Shock Shield (`frogsshockriotshield`):** health lowered to `150`.
+- **Prices:** Solid Gold Statuette (`frogsgoldenstatue`) `5000`, Antique Revolver
+  (`frogssingleactionrevolver`) `300`, Magnetic-Feed Autoshotgun (`frogscompactautoshotgun`) `1400`,
+  and Slapping Glove (`frogsslapglove`) `50`.
 
 ## Compatibility
 

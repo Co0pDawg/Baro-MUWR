@@ -4,7 +4,7 @@
   <!-- -->
   <Item name="Pocket Cannon" identifier="frogsderringer" category="Weapon" cargocontaineridentifier="metalcrate" tags="smallitem,weapon,gun,pistolitem,mountableweapon,handcannon" Scale="0.5" impactsoundtag="impact_metal_light" description="Best fits in a captain's pocket.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
     <Price baseprice="960" sold="false" canbespecial="false" />
     <Deconstruct time="30">
       <Item identifier="titaniumaluminiumalloy" amount="2" />
@@ -41,7 +41,7 @@
   <!-- -->
   <Item name="Rhino" identifier="frogsrhinounique" category="Weapon" cargocontaineridentifier="metalcrate" tags="smallitem,weapon,gun,pistolitem,gunsmith,mountableweapon,shotgun" Scale="0.5" impactsoundtag="impact_metal_light" description="Holds shotgun shells.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
     <Price baseprice="920" sold="false" canbespecial="false" />
     <Deconstruct time="10">
       <Item identifier="steel" />
@@ -77,7 +77,7 @@
   <!-- -->
   <Item name="Viper Subcompact" identifier="frogsviperunique" category="Weapon" cargocontaineridentifier="metalcrate" tags="smallitem,weapon,gun,gunsmith,mountableweapon,smg" Scale="0.5" impactsoundtag="impact_metal_light" description="Fear the snake.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
     <Price baseprice="1220" sold="false" canbespecial="false" />
     <Deconstruct time="10">
       <Item identifier="steel" />
@@ -87,7 +87,7 @@
     <Sprite texture="%ModDir%/Textures/smg.png" sourcerect="0,109,115,46" depth="0.55" origin="0.5,0.5" />
     <Body width="140" height="60" density="40" />
     <Holdable slots="Any,RightHand+LeftHand" controlpose="true" holdpos="32,-18" aimpos="45,-5" handle1="-8,-18" handle2="26,-5" holdangle="-35" msg="ItemMsgPickUpSelect" />
-    <RangedWeapon reload="0.06" weapondamagemodifier="0.75" holdtrigger="true" barrelpos="60,18" spread="12" unskilledspread="40" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2">
+    <RangedWeapon reload="0.075" weapondamagemodifier="0.75" holdtrigger="true" barrelpos="60,18" spread="12" unskilledspread="40" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2">
       <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
       <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
       <ParticleEmitter particle="muzzleflash" particleamount="1" velocitymin="0" velocitymax="0" />
@@ -139,7 +139,7 @@
   <!-- -->
   <Item name="Military Assault Rifle" identifier="frogsmilitaryassaultrifle" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,gunsmith,mountableweapon,assaultrifle" Scale="0.5" impactsoundtag="impact_metal_light" description="Created by the Coaliton as a defense measure against rifle-wielding separatists.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
     <Price baseprice="1240" sold="false">
       <Price storeidentifier="merchantmilitary" multiplier="0.9" minavailable="1" maxavailable="1" sold="true">
         <Reputation faction="coalition" min="80" />
@@ -153,11 +153,13 @@
     <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="64,128,64,64" origin="0.5,0.5" />
     <Sprite texture="%ModDir%/Textures/rifle.png" sourcerect="0,0,182,64" depth="0.55" origin="0.5,0.5" />
     <Body width="180" height="50" density="60" />
-    <Holdable slots="RightHand+LeftHand" controlpose="true" holdpos="45,-20" aimpos="57,-5" handle1="-30,-13" handle2="26,5" holdangle="-30" />
+    <Holdable slots="RightHand+LeftHand" controlpose="true" holdpos="45,-20" aimpos="57,-5" handle1="-30,-13" handle2="26,5" holdangle="-30">
+      <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.9" setvalue="true" />
+    </Holdable>
     <Wearable slots="Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
       <sprite name="Assault Rifle Worn" texture="Content/Items/Jobgear/TalentGear.png" canbehiddenbyotherwearables="false" rotation="90" inheritlimbdepth="false" depth="0.6" sourcerect="276,63,233,62" limb="Torso" scale="0.5" origin="0.5,0.8" />
     </Wearable>
-    <RangedWeapon reload="0.12" launchimpulse="12.0" weapondamagemodifier="0.75" holdtrigger="true" barrelpos="100,20" spread="10" unskilledspread="16" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2">
+    <RangedWeapon reload="0.15" launchimpulse="12.0" weapondamagemodifier="0.75" holdtrigger="true" barrelpos="100,20" spread="10" unskilledspread="16" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2">
       <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
       <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
       <ParticleEmitter particle="impactfirearm" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="4.0,4.0" colormultiplier="255,200,200,200" />
@@ -196,8 +198,8 @@
   <!-- -->
   <Item name="Antique Revolver" identifier="frogssingleactionrevolver" category="Weapon" cargocontaineridentifier="metalcrate" tags="smallitem,weapon,gun,pistolitem,gunsmith,mountableweapon,revolver" Scale="0.5" impactsoundtag="impact_metal_light" description="An oldworld single action.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
-    <Price baseprice="3340" sold="false" canbespecial="false" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="300" sold="false" canbespecial="false" />
     <Deconstruct time="10">
       <Item identifier="steel" />
       <Item identifier="plastic" />
@@ -245,9 +247,9 @@
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
   </Item>
   <!-- -->
-  <Item name="Shock Shield" identifier="frogsshockriotshield" category="Equipment" tags="smallitem" health="800" impactsoundtag="impact_metal_light" cargocontaineridentifier="metalcrate" damagedbyprojectiles="true" scale="1" allowasextracargo="true" description="Holds a small range discharge coil for deterrence.">
+  <Item name="Shock Shield" identifier="frogsshockriotshield" category="Equipment" tags="smallitem" health="150" impactsoundtag="impact_metal_light" cargocontaineridentifier="metalcrate" damagedbyprojectiles="true" scale="1" allowasextracargo="true" description="Holds a small range discharge coil for deterrence.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
     <Price baseprice="650" sold="false" canbespecial="false" />
     <Fabricate suitablefabricators="fabricator" requiredtime="10">
       <RequiredSkill identifier="weapons" level="50" />
@@ -300,7 +302,7 @@
   <!-- -->
   <Item name="Moloch Knife" identifier="frogslongdivingknife" category="Weapon" Tags="smallitem,weapon,gunsmith,mountableweapon" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True" description="A large serrated blade designed for cutting through tough shell.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
     <Price baseprice="560" sold="false" canbespecial="false" />
     <Deconstruct time="10">
       <Item identifier="iron" />
@@ -311,7 +313,7 @@
     <MeleeWeapon slots="Any,RightHand,LeftHand" aimpos="50,0" handle1="-13,0" holdangle="30" reload="0.75" range="50" combatPriority="25" msg="ItemMsgPickUpSelect">
       <Attack targetimpulse="2" severlimbsprobability="0.25" itemdamage="10" structuredamage="10" structuresoundtype="StructureSlash">
         <Affliction identifier="lacerations" strength="13" />
-        <Affliction identifier="bleeding" strength="40" />
+        <Affliction identifier="bleeding" strength="20" />
         <Affliction identifier="stun" strength="0.2" />
         <StatusEffect type="OnUse" target="UseTarget">
           <Sound file="Content/Sounds/Damage/LimbSlash1.ogg" selectionmode="random" range="500" />
@@ -332,8 +334,8 @@
   <!-- -->
   <Item name="Katana" identifier="frogskatana" category="Weapon" Tags="smallitem,weapon,gunsmith,mountableweapon" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True" description="Given to prestigious members of the coalition.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.015" />
-    <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
+    <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.01" />
     <Price baseprice="1820" sold="false">
       <Price storeidentifier="merchantmilitary" multiplier="0.9" minavailable="1" maxavailable="1" sold="false">
         <Reputation faction="coalition" min="100" />
@@ -350,8 +352,8 @@
     </Wearable>
     <MeleeWeapon slots="RightHand+LeftHand" aimpos="50,10" handle1="-33,0" handle2="-36,4" holdangle="60" reload="1" range="180" combatPriority="70" msg="ItemMsgPickUpSelect">
       <Attack targetimpulse="2" severlimbsprobability="0.5" itemdamage="16" structuredamage="4" structuresoundtype="StructureSlash">
-        <Affliction identifier="lacerations" strength="42" />
-        <Affliction identifier="bleeding" strength="18" />
+        <Affliction identifier="lacerations" strength="30" />
+        <Affliction identifier="bleeding" strength="12" />
         <Affliction identifier="stun" strength="0.2" />
         <StatusEffect type="OnUse" target="UseTarget">
           <Sound file="Content/Sounds/Damage/LimbSlash1.ogg" selectionmode="random" range="500" />
@@ -373,7 +375,7 @@
   <Item name="The Quick-Med" identifier="frogsburstsyringegun" category="Equipment,Medical,Weapon" cargocontaineridentifier="metalcrate" tags="smallitem,gun,mountableweapon" scale="0.5" impactsoundtag="impact_metal_light" description="Patent pending.">
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
     <Price baseprice="900" sold="false" canbespecial="false" />
     <Deconstruct time="10">
       <Item identifier="aluminium" />
@@ -400,7 +402,7 @@
   <!-- -->
   <Item name="Paralyzant Sprayer" identifier="frogsparalyzantsprayer" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light" allowasextracargo="true" description="Mixes seawater with welding fuel to produce an quickly subsiding anesthetic.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
     <Price baseprice="1800" sold="false" canbespecial="false" />
     <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="128,192,64,64" />
     <Sprite texture="%ModDir%/Textures/misc.png" sourcerect="0,192,113,74" depth="0.55" origin="0.5,0.5" />
@@ -421,8 +423,9 @@
       </StatusEffect>
       <StatusEffect type="OnUse" targettype="Contained" targets="weldingfueltank" Condition="-20.0" />
       <StatusEffect type="OnUse" target="Limb">
-        <Affliction identifier="stun" amount="24" />
+        <Affliction identifier="stun" amount="4" />
       </StatusEffect>
+      <RequiredSkill identifier="weapons" level="30" />
     </RepairTool>
     <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="21,-36" containedspritedepth="0.56" containedstateindicatorstyle="tank">
       <Containable items="weldingtoolfuel,oxygensource" />
@@ -433,7 +436,7 @@
   <Item name="Surf-Shark Custom" identifier="frogsracingscooter" category="Diving,Equipment" Tags="smallitem,provocative,scooter" cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light" isshootable="true" requireaimtouse="True" description="Uses an independent combustion engine to significantly increase propulsion.">
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
     <Price baseprice="850" sold="false" canbespecial="false" />
     <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="320,320,64,64" origin="0.5,0.5" />
     <Sprite texture="%ModDir%/Textures/misc.png" depth="0.55" sourcerect="282,279,140,102" />
@@ -476,7 +479,7 @@
   <!-- -->
   <Item name="All-In-One" identifier="frogshandheldPDA" category="Equipment" Tags="smallitem,sonar,provocative" allowasextracargo="true" cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light" description="Portrays all relevant information about a submarine.">
     <PreferredContainer primary="engcab" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
     <Price baseprice="720" sold="false" canbespecial="false" />
     <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="384,64,64,64" origin="0.5,0.5" />
     <Sprite texture="%ModDir%/Textures/misc.png" sourcerect="315,0,34,26" depth="0.55" origin="0.5,0.5" />
@@ -490,13 +493,13 @@
   <!-- -->
   <Item name="Mabuguren" focusonselected="true" offsetonselected="500" identifier="frogsniperrifle" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,gunsmith,mountableweapon,rifle" Scale="0.5" impactsoundtag="impact_metal_light" description="Contains an advanced barrel that conserves velocity. Named after the inventor.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
     <Price baseprice="1020" sold="false" canbespecial="false" />
     <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="384,320,64,64" origin="0.5,0.5" />
     <Sprite texture="%ModDir%/Textures/rifle.png" sourcerect="0,208,218,56" depth="0.55" origin="0.5,0.25" />
     <Body width="220" height="50" density="25" />
     <Holdable slots="Any,RightHand+LeftHand" focusonselected="true" offsetonselected="500" controlpose="true" holdpos="40,-10" aimpos="55,5" handle1="-25,-16" handle2="26,0" holdangle="-40" msg="ItemMsgPickUpSelect" />
-    <RangedWeapon barrelpos="100,0" reload="2" reloadnoskill="3" reloadskillrequirement="60" weapondamagemodifier="1.4" spread="0" unskilledspread="0" combatPriority="70" drawhudwhenequipped="true" crosshairscale="0.6">
+    <RangedWeapon barrelpos="100,0" reload="2" reloadnoskill="3" reloadskillrequirement="60" weapondamagemodifier="1.2" spread="0" unskilledspread="0" combatPriority="70" drawhudwhenequipped="true" crosshairscale="0.6">
       <Crosshair texture="%ModDir%/Textures/scope.png" sourcerect="0,0,7373,4032" />
       <CrosshairPointer texture="%ModDir%/Textures/empty.png" sourcerect="0,0,64,64" />
       <ParticleEmitter particle="muzzleflash" particleamount="1" velocitymin="0" velocitymax="0" />
@@ -537,7 +540,7 @@
   <!-- -->
   <Item name="Deadeye Bullpup" identifier="frogsbullpupassaultrifle" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,gunsmith,mountableweapon,assaultrifle" Scale="0.5" impactsoundtag="impact_metal_light" description="Incredibly accurate.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
     <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
     <Price baseprice="1600" sold="false">
       <Price storeidentifier="merchantmilitary" multiplier="1.2" minavailable="1" maxavailable="3" sold="true">
@@ -561,7 +564,7 @@
     <Wearable slots="Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
       <sprite name="Assault Rifle Worn" texture="Content/Items/Jobgear/TalentGear.png" canbehiddenbyotherwearables="false" rotation="90" inheritlimbdepth="false" depth="0.6" sourcerect="276,63,233,62" limb="Torso" scale="0.5" origin="0.5,0.8" />
     </Wearable>
-    <RangedWeapon holdtrigger="true" barrelpos="100,18" spread="0" unskilledspread="0" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.12">
+    <RangedWeapon holdtrigger="true" barrelpos="100,18" spread="1" unskilledspread="8" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.12">
       <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
       <CrosshairPointer texture="%ModDir%/Textures/empty.png" sourcerect="0,0,64,64" />
       <Sound file="Content/Items/Jobgear/Security/WEAPONS_assaultRifle_1.ogg" type="OnUse" range="3000" selectionmode="Random" />
@@ -607,9 +610,9 @@
   <!-- -->
   <Item name="Magnetic-Feed Autoshotgun" identifier="frogscompactautoshotgun" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,gunsmith,mountableweapon,shotgun" Scale="0.62" impactsoundtag="impact_metal_light" description="Designed for quickly loading many shells during firing.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
     <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
-    <Price baseprice="2400" sold="false" canbespecial="false" />
+    <Price baseprice="1400" sold="false" canbespecial="false" />
     <Deconstruct time="30">
       <Item identifier="ballisticfiber" />
       <Item identifier="physicorium" amount="2" />
@@ -657,7 +660,7 @@
   <!-- -->
   <Item name="Black Pirahna" identifier="frogspirahna" category="Weapon" cargocontaineridentifier="metalcrate" tags="smallitem,weapon,gun,pistolitem,gunsmith,mountableweapon,smg" Scale="0.5" impactsoundtag="impact_metal_light" description="The serial number has been filed off.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
     <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
     <Price baseprice="1000" sold="false">
@@ -702,9 +705,9 @@
   <!-- -->
   <Item name="Thresher" identifier="frogssmallboreunique" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,gunsmith,mountableweapon,revolver" Scale="0.5" impactsoundtag="impact_metal_light" description="A custom assault rifle, belt-fed and retooled to use 38. caliber.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
     <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
-    <Price baseprice="2220" sold="false" canbespecial="false" />
+    <Price baseprice="1400" sold="false" canbespecial="false" />
     <Deconstruct time="35">
       <Item identifier="physicorium" amount="2" />
       <Item identifier="titaniumaluminiumalloy" amount="2" />
@@ -717,7 +720,7 @@
     <Wearable slots="Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
       <sprite name="Assault Rifle Worn" texture="Content/Items/Jobgear/TalentGear.png" canbehiddenbyotherwearables="false" rotation="90" inheritlimbdepth="false" depth="0.6" sourcerect="276,63,233,62" limb="Torso" scale="0.5" origin="0.5,0.8" />
     </Wearable>
-    <RangedWeapon reload="0.14" weapondamagemodifier="0.75" holdtrigger="true" barrelpos="110,22" spread="3" unskilledspread="12" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2">
+    <RangedWeapon reload="0.15" weapondamagemodifier="0.75" holdtrigger="true" barrelpos="110,22" spread="3" unskilledspread="12" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2">
       <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
       <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
       <ParticleEmitter particle="impactfirearm" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="2.0,2.0" colormultiplier="255,200,200,200" />
@@ -761,7 +764,7 @@
   <!-- -->
   <Item name="Hades Lens" identifier="frogshadessmg" category="Weapon" cargocontaineridentifier="metalcrate" tags="smallautoweapon,smallitem,weapon,gun,gunsmith,mountableweapon,smg" Scale="0.5" impactsoundtag="impact_metal_light" description="The devil's gaze reveals all.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
     <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
     <Price baseprice="1350" sold="false" canbespecial="false" />
     <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="0,64,64,64" origin="0.5,0.5" />
@@ -806,9 +809,9 @@
   <!-- -->
   <Item name="Heavy Fissile Accelerator" identifier="frogsheavynucleargun" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,mountableweapon,hazardcontainment" Scale="0.5" impactsoundtag="impact_metal_heavy" description="The result of a secret research project.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
     <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
-    <Price baseprice="2450" sold="false" canbespecial="false" />
+    <Price baseprice="1800" sold="false" canbespecial="false" />
     <Deconstruct time="10">
       <Item identifier="copper" />
       <Item identifier="plastic" />
@@ -825,7 +828,7 @@
     <Wearable slots="Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
       <sprite name="Nuclear Gun Worn" texture="%ModDir%/Textures/misc.png" sourcerect="0,0,243,66" canbehiddenbyotherwearables="false" rotation="90" inheritlimbdepth="false" depth="0.6" limb="Torso" scale="0.5" origin="0.4,1.2" />
     </Wearable>
-    <RangedWeapon reload="0.8" weapondamagemodifier="3.0" holdtrigger="true" barrelpos="96,-13" spread="0" unskilledspread="10" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2" maxchargetime="1.87">
+    <RangedWeapon reload="0.8" weapondamagemodifier="2.0" holdtrigger="true" barrelpos="96,-13" spread="0" unskilledspread="10" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2" maxchargetime="1.87">
       <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
       <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
       <ParticleEmitter particle="FlareBubbles" scalemin="1.4" scalemax="1.8" particleamount="14" anglemin="0" anglemax="360" velocitymin="0" velocitymax="50" />
@@ -879,7 +882,7 @@
   <Item name="Incinerator" identifier="frogsincendiumflamer" category="Weapon" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light" description="Requires tanks of incendium to function.">
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
     <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
     <Price baseprice="960" sold="false" canbespecial="false" />
     <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="320,256,64,64" origin="0.5,0.5" />
@@ -919,7 +922,7 @@
   <Item name="Shredder" identifier="frogsbuzzsaw" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon,cuttingequipment" cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light" description="A miniaturized mining tool deemed too unsafe for its original purpose.">
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
     <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
     <Price baseprice="860" sold="false" canbespecial="false" />
     <Body width="150" height="77" density="25" />
@@ -933,8 +936,8 @@
       <StatusEffect type="OnUse" targettype="Contained" targets="mobilebattery" Condition="-4.0" />
       <StatusEffect type="OnUse" targettype="UseTarget" Condition="-5.0" />
       <StatusEffect type="OnSuccess" target="Limb" severlimbsprobability="0.05">
-        <Affliction identifier="lacerations" strength="80" />
-        <Affliction identifier="bleeding" amount="25" />
+        <Affliction identifier="lacerations" strength="25" />
+        <Affliction identifier="bleeding" amount="8" />
         <Affliction identifier="stun" amount="1" probability="0.1" />
         <Sound file="Content/Sounds/Damage/LimbSlash1.ogg" range="800" selectionmode="Random" />
         <Sound file="Content/Sounds/Damage/LimbSlash2.ogg" range="800" />
@@ -1067,7 +1070,7 @@
   <!-- -->
   <Item name="Hammerhead" identifier="frogssteadyhmg" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,gunsmith,mountableweapon,hmg" Scale="0.5" impactsoundtag="impact_metal_light" description="Painted to resemble the creature it is named after.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
     <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
     <Price baseprice="1750" sold="false" canbespecial="false" />
     <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="320,0,64,64" origin="0.5,0.5" />
@@ -1137,7 +1140,7 @@
   <!-- -->
   <Item name="Fang of the Tiger" identifier="frogsstabbingknife" category="Weapon" Tags="smallitem,weapon,gunsmith,mountableweapon" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True" description="A short knife that is ready to maul someone. Once owned by a notorious seperatist.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
     <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
     <Price baseprice="780" sold="false" canbespecial="false" />
     <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="320,192,64,64" origin="0.5,0.5" />
@@ -1168,7 +1171,7 @@
   <!-- -->
   <Item name="Chemical Diving Knife" identifier="frogsacidicdivingknife" category="Weapon" Tags="smallitem,weapon,gunsmith,mountableweapon" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True" description="Not very sharp, but instead holds in the hilt a capsule for chemicals which then drip into the edge of the blade.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
     <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
     <Price baseprice="990" sold="false" canbespecial="false" />
     <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="320,128,64,64" origin="0.5,0.5" />
@@ -1211,9 +1214,9 @@
   <!-- -->
   <Item name="Antique Cannon" identifier="frogsbigscrapcannon" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,mountableweapon" Scale="0.5" impactsoundtag="impact_metal_heavy" description="A stolen historical replica from an oldworld museum. Flash powder might act well as a propellant...">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
     <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
-    <Price baseprice="4350" sold="false" canbespecial="false" />
+    <Price baseprice="900" sold="false" canbespecial="false" />
     <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="256,128,64,64" origin="0.5,0.5" />
     <Sprite texture="%ModDir%/Textures/misc.png" sourcerect="0,405,136,42" depth="0.55" origin="0.5,0.5" />
     <Body width="130" height="38" density="120" />
@@ -1224,7 +1227,7 @@
     <Wearable slots="Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
       <sprite name="Scrap Cannon Worn" texture="%ModDir%/Textures/misc.png" sourcerect="0,405,134,42" canbehiddenbyotherwearables="false" rotation="90" inheritlimbdepth="false" depth="0.6" limb="Torso" scale="0.5" origin="0.5,1.0" />
     </Wearable>
-    <RangedWeapon reload="3.0" launchimpulse="30" projectilecount="8" barrelpos="67,0" spread="4" unskilledspread="8" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2">
+    <RangedWeapon reload="3.0" launchimpulse="30" projectilecount="1" barrelpos="67,0" spread="4" unskilledspread="8" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2">
       <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" origin="0.5,-0.2" />
       <ParticleEmitter particle="explosionsmoke" particleamount="1" velocitymin="0" velocitymax="0" scalemin="0.5" scalemax="0.6" />
       <ParticleEmitter particle="spark" particleamount="50" velocitymin="500" velocitymax="1500" anglemin="-30" anglemax="30" scalemin="0.5" scalemax="1.0" />
@@ -1254,9 +1257,9 @@
   <Item name="Cannonball" identifier="frogscannonball" category="Material" maxstacksize="1" Tags="smallitem,cannonball" canbepicked="true" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" description="Now the sailors of Europa will too fear flying balls of iron.">
     <PreferredContainer primary="frogsbigscrapcannon" amount="1" spawnprobability="1" />
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
     <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.04" />
-    <Price baseprice="860" sold="false" canbespecial="false" />
+    <Price baseprice="100" sold="false" canbespecial="false" />
     <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="256,256,64,64" origin="0.5,0.5" />
     <Sprite texture="%ModDir%/Textures/misc.png" sourcerect="155,268,34,34" depth="0.55" origin="0.5,0.5" />
     <Body radius="40" height="0" density="200" />
@@ -1268,7 +1271,7 @@
     </Holdable>
     <!-- for cannon -->
     <Projectile characterusable="false" removeonhit="false" maxtargetstohit="99" sticktoitems="false" sticktostructures="false">
-      <Attack structuredamage="80" targetforce="10" itemdamage="60" severlimbsprobability="0.75">
+      <Attack structuredamage="40" targetforce="10" itemdamage="60" severlimbsprobability="0.75">
         <Affliction identifier="lacerations" strength="200" />
         <Affliction identifier="bleeding" strength="80" />
         <Affliction identifier="stun" strength="1.0" />
@@ -1286,20 +1289,25 @@
   </Item>
   <!-- husk -->
   <!-- -->
-  <Item name="Watchers Eye" identifier="frogswatcherseye" category="Equipment" Tags="smallitem,cuttingequipment,tool,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light" description="Squeezing the sides can still produce a nauseating effect.">
+  <Item name="Watchers Eye" identifier="frogswatcherseye" category="Equipment" Tags="smallitem,cuttingequipment,tool,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light" description="When powered by an alien power cell, squeezing the sides can still produce a nauseating effect.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
     <Price baseprice="450" sold="false" canbespecial="false" />
     <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="256,0,64,64" origin="0.5,0.5" />
     <Sprite texture="%ModDir%/Textures/husk.png" sourcerect="0,133,86,86" depth="0.55" origin="0.5,0.5" />
     <Body radius="40" height="0" density="25" />
     <Holdable slots="Any,RightHand+LeftHand" controlpose="true" holdpos="50,-10" aimpos="60,0" handle1="0,0" holdangle="-45" msg="ItemMsgPickUpSelect" />
-    <RepairTool firedamage="0.0" structurefixamount="0" range="600" barrelpos="160,10" combatpriority="10" repairmultiple="true" repairthroughwalls="false" maxoverlappingwalldist="0.0" repairthroughholes="false" levelwallfixamount="-5.0" targetforce="10">
+    <RepairTool firedamage="0.0" structurefixamount="0" range="300" barrelpos="160,10" combatpriority="10" repairmultiple="true" repairthroughwalls="false" maxoverlappingwalldist="0.0" repairthroughholes="false" levelwallfixamount="-5.0" targetforce="10">
+      <RequiredItems items="alienpowercell" type="Contained" msg="ItemMsgAmmoRequired" />
+      <StatusEffect type="OnUse" targettype="Contained" Condition="-5.0" />
       <StatusEffect type="OnUse" targettype="Limb" severlimbsprobability="0">
         <Affliction identifier="watchersgaze" amount="100.0" />
       </StatusEffect>
       <sound file="Content/Items/Alien/ALIEN_gravitySphereLoop.ogg" type="OnUse" range="500.0" volume="3" loop="true" />
     </RepairTool>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorstyle="battery">
+      <Containable items="alienpowercell" />
+    </ItemContainer>
     <aitarget sightrange="2000" soundrange="500" fadeouttime="3" />
     <Quality>
       <QualityStat stattype="RepairToolStructureDamageMultiplier" value="0.1" />
@@ -1312,7 +1320,7 @@
   <Item name="Giftgiver" identifier="frogsinfusedhuskstinger" category="Weapon" Tags="smallitem,weapon,mountableweapon" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_light" scale="0.5" allowasextracargo="true" RequireAimToUse="True" description="Full of incubated eggs.">
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
     <PreferredContainer primary="crewcab" />
     <Price baseprice="200" canbespecial="false" sold="false">
       <Price storeidentifier="merchanthusk" minavailable="1" maxavailable="2" sold="true">
@@ -1327,26 +1335,31 @@
       <Attack structuredamage="1" targetimpulse="2">
         <Affliction identifier="lacerations" strength="12" />
         <Affliction identifier="bleeding" strength="10" />
-        <Affliction identifier="paralysis" strength="8" />
-        <Affliction identifier="huskinfection" strength="40" />
+        <Affliction identifier="paralysis" strength="3" />
+        <Affliction identifier="huskinfection" strength="10" />
         <Affliction identifier="stun" strength="0.2" />
         <Sound file="Content/Items/Weapons/Smack1.ogg" range="800" />
       </Attack>
     </MeleeWeapon>
   </Item>
   <!-- -->
-  <liquiddeath name="Death Venom" identifier="frogsliquiddeath" category="Material" maxstacksize="8" cargocontaineridentifier="chemicalcrate" Tags="smallitem,chem,medical,syringe" description="One of if not the most powerful poisons on Europa, but has no effect when consumed. Only the Church knows of its origin." useinhealthinterface="true" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True">
+  <liquiddeath name="Death Venom" identifier="frogsliquiddeath" category="Material" maxstacksize="8" cargocontaineridentifier="chemicalcrate" Tags="smallitem,chem,medical,syringe" description="A potent venom that causes severe organ damage when injected. Only the Church knows of its origin." useinhealthinterface="true" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True">
     <Upgrade gameversion="0.10.0.0" scale="0.5" />
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
-    <Price baseprice="70" sold="false" canbespecial="false" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="400" sold="false" canbespecial="false" />
     <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="384,256,64,64" origin="0.5,0.5" />
     <Sprite texture="%ModDir%/Textures/husk.png" sourcerect="162,0,38,68" depth="0.6" origin="0.5,0.5" />
     <Body width="35" height="65" density="20" />
-    <MeleeWeapon canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" aimpos="40,5" handle1="-5,0" holdangle="220" reload="1.0" msg="ItemMsgPickUpSelect">
-      <StatusEffect type="OnUse" target="This" Condition="-100.0" disabledeltatime="true" />
-      <StatusEffect tags="poison" type="OnImpact" target="UseTarget" duration="30" delay="1.0">
-        <Affliction identifier="organdamage" amount="100" />
+    <MeleeWeapon canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" aimpos="40,5" handle1="-5,0" holdangle="220" reload="1.0" msg="ItemMsgPickUpSelect" HitOnlyCharacters="true">
+      <RequiredSkill identifier="medical" level="60" />
+      <StatusEffect type="OnSuccess" target="This" Condition="-100.0" setvalue="true" />
+      <StatusEffect type="OnFailure" target="This" Condition="-100.0" setvalue="true" />
+      <StatusEffect tags="poison" type="OnSuccess" target="UseTarget" duration="10" delay="1.0">
+        <Affliction identifier="organdamage" amount="4" />
+      </StatusEffect>
+      <StatusEffect tags="poison" type="OnFailure" target="UseTarget" duration="10" delay="1.0">
+        <Affliction identifier="organdamage" amount="2" />
       </StatusEffect>
       <!-- Remove the item when fully used -->
       <StatusEffect type="OnBroken" target="This">
@@ -1358,15 +1371,16 @@
         <Sound file="Content/Items/Medical/Syringe.ogg" range="500" />
       </StatusEffect>
       <StatusEffect tags="poison" type="OnImpact" target="UseTarget" duration="4.0" delay="0.8">
-        <Affliction identifier="organdamage" amount="80" />
+        <Affliction identifier="organdamage" amount="8" />
       </StatusEffect>
     </Projectile>
+    <SkillRequirementHint identifier="medical" level="60" />
   </liquiddeath>
   <!-- clown -->
   <!-- -->
   <Item name="Hornvolver" identifier="frogshornrevolver" category="Weapon" cargocontaineridentifier="metalcrate" tags="smallitem,weapon,gun,pistolitem,gunsmith,mountableweapon,hornitem,revolver" Scale="0.5" impactsoundtag="impact_metal_light" description="BANG! + HONK!">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
     <Price baseprice="420" sold="false">
       <Price storeidentifier="merchantclown" minavailable="1" maxavailable="4" sold="true">
         <Reputation faction="clowns" min="50" />
@@ -1403,11 +1417,11 @@
   </Item>
   <!-- -->
   <Item name="Happy Tube" identifier="frogshandheldgrenadelauncher" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,gunsmith,mountableweapon,grenadelauncher" Scale="0.5" impactsoundtag="impact_metal_light" description="Give him a nose!">`
-    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" /><PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" /><Price baseprice="850" sold="false" canbespecial="false" /><InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="192,128,64,64" origin="0.5,0.5" /><Sprite texture="%ModDir%/Textures/misc.png" sourcerect="159,119,32,31" depth="0.55" origin="0.5,0.5" /><Body width="32" height="40" density="25" /><Holdable slots="Any,RightHand+LeftHand" msg="ItemMsgPickUpSelect" controlpose="true" aimpos="55,-10" handle1="-14,-10" /><RangedWeapon barrelpos="18,8" reload="3.0" launchimpulse="12.0" spread="10" unskilledspread="14" combatPriority="75" drawhudwhenequipped="true" crosshairscale="0.2"><Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" /><CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" /><ParticleEmitter particle="muzzleflashchaingun" particleamount="1" velocitymin="0" velocitymax="0" scalemin="0.5" scalemax="0.6" /><ParticleEmitter particle="explosionsmoke" particleamount="1" velocitymin="0" velocitymax="0" scalemin="0.5" scalemax="0.6" /><Sound file="Content/Items/Weapons/GrenadeLauncherShot1.ogg" type="OnUse" selectionmode="Random" /><Sound file="Content/Items/Weapons/GrenadeLauncherShot2.ogg" type="OnUse" /><Sound file="Content/Items/Weapons/GrenadeLauncherShot3.ogg" type="OnUse" /><StatusEffect type="OnUse"><Explosion range="150.0" force="5" shockwave="false" smoke="false" flames="false" flash="true" sparks="false" underwaterbubble="false" applyfireeffects="false" camerashake="6.0" /></StatusEffect><RequiredItems items="grenade" type="Contained" msg="ItemMsgAmmoRequired" /><RequiredSkill identifier="weapons" level="60" /></RangedWeapon><!--Holds one grenade at a time--><ItemContainer capacity="1" maxstacksize="1" itempos="12,7" containedspritedepth="0.56" hideitems="false" containedstateindicatorstyle="bullet"><Containable items="grenade" /></ItemContainer><aitarget sightrange="500" soundrange="500" fadeouttime="3" /><Quality><QualityStat stattype="ExplosionRadius" value="0.1" /><QualityStat stattype="ExplosionDamage" value="0.1" /></Quality><Upgrade gameversion="0.10.0.0" scale="0.5" /></Item>
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" /><PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" /><Price baseprice="850" sold="false" canbespecial="false" /><InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="192,128,64,64" origin="0.5,0.5" /><Sprite texture="%ModDir%/Textures/misc.png" sourcerect="159,119,32,31" depth="0.55" origin="0.5,0.5" /><Body width="32" height="40" density="25" /><Holdable slots="Any,RightHand+LeftHand" msg="ItemMsgPickUpSelect" controlpose="true" aimpos="55,-10" handle1="-14,-10" /><RangedWeapon barrelpos="18,8" reload="3.0" launchimpulse="12.0" spread="10" unskilledspread="14" combatPriority="75" drawhudwhenequipped="true" crosshairscale="0.2"><Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" /><CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" /><ParticleEmitter particle="muzzleflashchaingun" particleamount="1" velocitymin="0" velocitymax="0" scalemin="0.5" scalemax="0.6" /><ParticleEmitter particle="explosionsmoke" particleamount="1" velocitymin="0" velocitymax="0" scalemin="0.5" scalemax="0.6" /><Sound file="Content/Items/Weapons/GrenadeLauncherShot1.ogg" type="OnUse" selectionmode="Random" /><Sound file="Content/Items/Weapons/GrenadeLauncherShot2.ogg" type="OnUse" /><Sound file="Content/Items/Weapons/GrenadeLauncherShot3.ogg" type="OnUse" /><StatusEffect type="OnUse"><Explosion range="150.0" force="5" shockwave="false" smoke="false" flames="false" flash="true" sparks="false" underwaterbubble="false" applyfireeffects="false" camerashake="6.0" /></StatusEffect><RequiredItems items="grenade" type="Contained" msg="ItemMsgAmmoRequired" /><RequiredSkill identifier="weapons" level="60" /></RangedWeapon><!--Holds one grenade at a time--><ItemContainer capacity="1" maxstacksize="1" itempos="12,7" containedspritedepth="0.56" hideitems="false" containedstateindicatorstyle="bullet"><Containable items="grenade" /></ItemContainer><aitarget sightrange="500" soundrange="500" fadeouttime="3" /><Quality><QualityStat stattype="ExplosionRadius" value="0.1" /><QualityStat stattype="ExplosionDamage" value="0.1" /></Quality><Upgrade gameversion="0.10.0.0" scale="0.5" /></Item>
   <!-- -->
   <Item name="Honkmother's Hammer" identifier="frogsbrasshammer" category="Weapon" Tags="smallitem,mountableweapon" Scale="0.5" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_light" RequireAimToUse="True" description="Once used to punish misbehaving clowns.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
     <Price baseprice="900" sold="false">
       <Price storeidentifier="merchantclown" minavailable="1" maxavailable="1" sold="true">
         <Reputation faction="clowns" min="90" />
@@ -1432,7 +1446,7 @@
   <!-- -->
   <Item name="Choppy" identifier="frogspyschoknife" category="Weapon" Tags="smallitem,weapon,gunsmith,mountableweapon" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True" description="Bears the same name as a long-dead sadomasochistic clown.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
     <PreferredContainer primary="secarmcab" secondary="armcab" />
     <Price baseprice="570" sold="false" canbespecial="false" />
     <Deconstruct time="10">
@@ -1442,7 +1456,7 @@
     <Sprite texture="%ModDir%/Textures/melee.png" sourcerect="79,0,67,16" depth="0.55" origin="0.5,0.5" />
     <Body width="65" height="15" density="25" />
     <MeleeWeapon slots="Any,RightHand,LeftHand" aimpos="50,0" handle1="-10,0" holdangle="30" reload="0.7" range="50" combatPriority="25" msg="ItemMsgPickUpSelect">
-      <StatusEffect type="OnActive" target="Character" SpeedMultiplier="1.3" setvalue="true" />
+      <StatusEffect type="OnActive" target="Character" SpeedMultiplier="1.15" setvalue="true" />
       <Attack targetimpulse="2" severlimbsprobability="0.1" itemdamage="10" structuredamage="10" structuresoundtype="StructureSlash">
         <Affliction identifier="lacerations" strength="16" />
         <Affliction identifier="bleeding" strength="10" />
@@ -1466,7 +1480,7 @@
   <!-- -->
   <Item name="Funnyman's Exit" identifier="frogsclowndetonator" category="Misc" tags="smallitem,weapon" scale="0.5" cargocontaineridentifier="metalcrate" description="The last device funnyman ever invented.">
     <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
-    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.015" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
     <Price baseprice="300" sold="false" canbespecial="false" />
     <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="192,0,64,64" origin="0.5,0.5" />
     <Sprite texture="%ModDir%/Textures/misc.png" depth="0.55" sourcerect="117,119,39,20" origin="0.5,0.5" />
@@ -1495,7 +1509,7 @@
     <Sprite texture="%ModDir%/Textures/valuables.png" sourcerect="0,0,32,42" depth="0.6" premultiplyalpha="false" origin="0.5,0.5" />
     <Body width="32" height="42" density="200" />
     <Holdable selectkey="Select" pickkey="Use" slots="Any,RightHand,LeftHand" msg="ItemMsgDetach" PickingTime="0.05" aimpos="85,-10" handle1="0,0" attachable="true" aimable="true" />
-    <Price baseprice="20000" sold="false" />
+    <Price baseprice="5000" sold="false" />
   </Item>
   <!-- -->
   <Item name="Sword Display" identifier="frogs_sworddisplay" width="183" height="60" scale="0.5" category="Weapon">
@@ -1582,16 +1596,16 @@
         <Conditional OxygenPercentage="gt 10"/>
       </StatusEffect>-->
       <!-- when using, the contained welding fuel tank will detoriate (= lose fuel) -->
-      <StatusEffect type="OnFailure" targettype="Contained" targets="oxygentank" Condition="-4.0" />
-      <StatusEffect type="OnFailure" targettype="Contained" targets="oxygenitetank" Condition="-2.0" />
+      <StatusEffect type="OnUse" targettype="Contained" targets="oxygentank" Condition="-4.0" />
+      <StatusEffect type="OnUse" targettype="Contained" targets="oxygenitetank" Condition="-2.0" />
       <!-- do burn damage to characters -->
       <StatusEffect type="OnUse" target="UseTarget">
-        <Affliction identifier="huskinfection" amount="8" />
+        <Affliction identifier="huskinfection" amount="3" />
         <Affliction identifier="burn" amount="0.1" />
       </StatusEffect>
       <RequiredSkill identifier="weapons" level="50" />
       <!-- if the skill requirement isn't met the welding fuel will be used 50% faster -->
-      <StatusEffect type="OnFailure" targettype="Contained" targets="weldingfueltank,incendiumfueltank" Condition="-9.0" />
+      <StatusEffect type="OnUse" targettype="Contained" targets="weldingfueltank,incendiumfueltank" Condition="-9.0" />
     </RepairTool>
     <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="-29,-48" itemrotation="-27" containedspritedepth="0.56" containedstateindicatorstyle="tank">
       <Containable items="weldingtoolfuel,oxygensource" />
@@ -1628,7 +1642,7 @@
     <PreferredContainer secondary="abandonedstoragecab" />
     <PreferredContainer secondary="beaconsupplycab" />
     <PreferredContainer primary="secarmcab" secondary="armcab" />
-    <Price baseprice="800" sold="false" />
+    <Price baseprice="50" sold="false" />
     <Deconstruct time="10">
       <Item identifier="iron" />
     </Deconstruct>

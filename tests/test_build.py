@@ -6,6 +6,7 @@ import os
 import shutil
 import stat
 import xml.etree.ElementTree as ET
+from collections import Counter
 from pathlib import Path
 
 import pytest
@@ -1789,3 +1790,293 @@ def test_real_game_build_and_verify(tmp_path: Path) -> None:
         assert self_reqs[0].attrib.get("maxcondition") == "1.0"
     assert verify.load_upstream_identifiers() == set(by_id)
     assert len(by_id) == 44
+
+
+# --- Balance changes ---
+
+
+def _frogweps_by_id() -> dict[str, ET.Element]:
+    root = ET.parse(build.DEFAULT_SRC / "frogweps.xml").getroot()
+    return {ident: el for ident, el in verify.items_under(root)}
+
+
+def _check_frogsliquiddeath(item: ET.Element) -> None:
+    price = item.find("Price")
+    assert price is not None and price.attrib.get("baseprice") == "400"
+
+    melee = item.find("MeleeWeapon")
+    assert melee is not None
+    assert melee.attrib.get("HitOnlyCharacters") == "true"
+    req_skill = melee.find("RequiredSkill")
+    assert req_skill is not None
+    assert req_skill.attrib.get("identifier") == "medical"
+    assert req_skill.attrib.get("level") == "60"
+
+    # Consumed once per hit (cyanide OnSuccess/OnFailure pattern, no extra OnUse drain).
+    consume_effects = [
+        se
+        for se in melee.findall("StatusEffect")
+        if se.attrib.get("target") == "This" and "Condition" in se.attrib
+    ]
+    assert {(se.attrib.get("type"), se.attrib.get("Condition"), se.attrib.get("setvalue")) for se in consume_effects} == {
+        ("OnSuccess", "-100.0", "true"),
+        ("OnFailure", "-100.0", "true"),
+    }
+
+    # Melee organdamage uses OnSuccess (4/s) and OnFailure (2/s), no OnImpact.
+    assert [se for se in melee.findall("StatusEffect") if se.attrib.get("type") == "OnImpact"] == []
+    poison_effects = [
+        se for se in melee.findall("StatusEffect") if se.attrib.get("tags") == "poison"
+    ]
+    assert len(poison_effects) == 2
+    by_type = {se.attrib.get("type"): se for se in poison_effects}
+    for action_type, expected_amount in (("OnSuccess", "4"), ("OnFailure", "2")):
+        se = by_type[action_type]
+        assert se.attrib.get("target") == "UseTarget"
+        assert se.attrib.get("duration") == "10"
+        assert se.attrib.get("delay") == "1.0"
+        aff = se.find("Affliction[@identifier='organdamage']")
+        assert aff is not None and aff.attrib.get("amount") == expected_amount
+
+    hint = item.find("SkillRequirementHint")
+    assert hint is not None
+    assert hint.attrib.get("identifier") == "medical"
+    assert hint.attrib.get("level") == "60"
+
+    proj = item.find("Projectile")
+    assert proj is not None
+    assert "inheritstatuseffectsfrom" not in {k.lower() for k in proj.attrib}
+    proj_poison = proj.find("StatusEffect[@tags='poison']")
+    assert proj_poison is not None
+    assert proj_poison.attrib.get("type") == "OnImpact"
+    assert proj_poison.attrib.get("duration") == "4.0"
+    proj_aff = proj_poison.find("Affliction[@identifier='organdamage']")
+    assert proj_aff is not None and proj_aff.attrib.get("amount") == "8"
+
+
+def _check_frogsbigscrapcannon(item: ET.Element) -> None:
+    rw = item.find("RangedWeapon")
+    price = item.find("Price")
+    assert rw is not None and rw.attrib.get("projectilecount") == "1"
+    assert price is not None and price.attrib.get("baseprice") == "900"
+
+
+def _check_frogsparalyzantsprayer(item: ET.Element) -> None:
+    rt = item.find("RepairTool")
+    assert rt is not None
+    stun = rt.find("StatusEffect[@type='OnUse'][@target='Limb']/Affliction[@identifier='stun']")
+    assert stun is not None and stun.attrib.get("amount") == "4"
+    req_skill = rt.find("RequiredSkill")
+    assert req_skill is not None
+    assert req_skill.attrib.get("identifier") == "weapons"
+    assert req_skill.attrib.get("level") == "30"
+
+
+def _check_frogsbuzzsaw(item: ET.Element) -> None:
+    se = item.find("RepairTool/StatusEffect[@type='OnSuccess'][@target='Limb']")
+    assert se is not None
+    lac = se.find("Affliction[@identifier='lacerations']")
+    bld = se.find("Affliction[@identifier='bleeding']")
+    assert lac is not None and lac.attrib.get("strength") == "25"
+    assert bld is not None and bld.attrib.get("amount") == "8"
+
+
+def _check_frogsinfusedhuskstinger(item: ET.Element) -> None:
+    atk = item.find("MeleeWeapon/Attack")
+    assert atk is not None
+    husk = atk.find("Affliction[@identifier='huskinfection']")
+    para = atk.find("Affliction[@identifier='paralysis']")
+    assert husk is not None and husk.attrib.get("strength") == "10"
+    assert para is not None and para.attrib.get("strength") == "3"
+
+
+def _check_frogshusksprayer(item: ET.Element) -> None:
+    rt = item.find("RepairTool")
+    assert rt is not None
+    drain_effects = [
+        se
+        for se in rt.findall("StatusEffect")
+        if se.attrib.get("targettype") == "Contained" and "Condition" in se.attrib
+    ]
+    assert len(drain_effects) == 3
+    assert {
+        (se.attrib.get("type"), se.attrib.get("targets"), se.attrib.get("Condition"))
+        for se in drain_effects
+    } == {
+        ("OnUse", "oxygentank", "-4.0"),
+        ("OnUse", "oxygenitetank", "-2.0"),
+        ("OnUse", "weldingfueltank,incendiumfueltank", "-9.0"),
+    }
+    husk = rt.find(
+        "StatusEffect[@type='OnUse'][@target='UseTarget']/Affliction[@identifier='huskinfection']"
+    )
+    assert husk is not None and husk.attrib.get("amount") == "3"
+
+
+def _check_frogswatcherseye(item: ET.Element) -> None:
+    rt = item.find("RepairTool")
+    assert rt is not None
+    assert rt.attrib.get("range") == "300"
+    req = rt.find("RequiredItems")
+    assert req is not None
+    assert req.attrib.get("items") == "alienpowercell"
+    assert req.attrib.get("type") == "Contained"
+    assert req.attrib.get("msg") == "ItemMsgAmmoRequired"
+    drain = rt.find("StatusEffect[@type='OnUse'][@targettype='Contained']")
+    assert drain is not None and drain.attrib.get("Condition") == "-5.0"
+
+    ic = item.find("ItemContainer")
+    assert ic is not None
+    assert ic.attrib.get("capacity") == "1"
+    assert ic.attrib.get("maxstacksize") == "1"
+    assert ic.attrib.get("hideitems") == "true"
+    assert ic.attrib.get("containedstateindicatorstyle") == "battery"
+    containable = ic.find("Containable")
+    assert containable is not None and containable.attrib.get("items") == "alienpowercell"
+    assert "alien power cell" in item.attrib.get("description", "").lower()
+
+
+def _check_frogsmilitaryassaultrifle(item: ET.Element) -> None:
+    rw = item.find("RangedWeapon")
+    assert rw is not None and rw.attrib.get("reload") == "0.15"
+    se = item.find("Holdable/StatusEffect[@type='OnActive'][@target='Character']")
+    assert se is not None
+    assert se.attrib.get("SpeedMultiplier") == "0.9"
+    assert se.attrib.get("setvalue") == "true"
+
+
+def _check_frogsviperunique(item: ET.Element) -> None:
+    rw = item.find("RangedWeapon")
+    assert rw is not None and rw.attrib.get("reload") == "0.075"
+
+
+def _check_frogsbullpupassaultrifle(item: ET.Element) -> None:
+    rw = item.find("RangedWeapon")
+    price = item.find("Price")
+    assert rw is not None
+    assert rw.attrib.get("spread") == "1"
+    assert rw.attrib.get("unskilledspread") == "8"
+    assert "reload" not in {k.lower() for k in rw.attrib}
+    assert price is not None and price.attrib.get("baseprice") == "1600"
+    assert item.find("Holdable/StatusEffect[@ReloadTimer]") is not None
+    assert rw.find("StatusEffect[@ReloadTimer]") is not None
+
+
+def _check_frogssmallboreunique(item: ET.Element) -> None:
+    rw = item.find("RangedWeapon")
+    price = item.find("Price")
+    assert rw is not None and rw.attrib.get("reload") == "0.15"
+    assert price is not None and price.attrib.get("baseprice") == "1400"
+
+
+def _check_frogsheavynucleargun(item: ET.Element) -> None:
+    rw = item.find("RangedWeapon")
+    price = item.find("Price")
+    assert rw is not None and rw.attrib.get("weapondamagemodifier") == "2.0"
+    assert price is not None and price.attrib.get("baseprice") == "1800"
+
+
+def _check_frogsniperrifle(item: ET.Element) -> None:
+    rw = item.find("RangedWeapon")
+    assert rw is not None and rw.attrib.get("weapondamagemodifier") == "1.2"
+
+
+def _check_frogslongdivingknife(item: ET.Element) -> None:
+    bld = item.find("MeleeWeapon/Attack/Affliction[@identifier='bleeding']")
+    assert bld is not None and bld.attrib.get("strength") == "20"
+
+
+def _check_frogskatana(item: ET.Element) -> None:
+    atk = item.find("MeleeWeapon/Attack")
+    assert atk is not None
+    lac = atk.find("Affliction[@identifier='lacerations']")
+    bld = atk.find("Affliction[@identifier='bleeding']")
+    assert lac is not None and lac.attrib.get("strength") == "30"
+    assert bld is not None and bld.attrib.get("strength") == "12"
+
+
+def _check_frogspyschoknife(item: ET.Element) -> None:
+    se = item.find("MeleeWeapon/StatusEffect[@type='OnActive'][@target='Character']")
+    assert se is not None and se.attrib.get("SpeedMultiplier") == "1.15"
+
+
+def _check_frogsshockriotshield(item: ET.Element) -> None:
+    assert item.attrib.get("health") == "150"
+
+
+def _check_frogsgoldenstatue(item: ET.Element) -> None:
+    price = item.find("Price")
+    assert price is not None and price.attrib.get("baseprice") == "5000"
+
+
+def _check_frogssingleactionrevolver(item: ET.Element) -> None:
+    price = item.find("Price")
+    assert price is not None and price.attrib.get("baseprice") == "300"
+
+
+def _check_frogscompactautoshotgun(item: ET.Element) -> None:
+    price = item.find("Price")
+    assert price is not None and price.attrib.get("baseprice") == "1400"
+
+
+def _check_frogsslapglove(item: ET.Element) -> None:
+    price = item.find("Price")
+    assert price is not None and price.attrib.get("baseprice") == "50"
+
+
+def _check_frogscannonball(item: ET.Element) -> None:
+    price = item.find("Price")
+    atk = item.find("Projectile/Attack")
+    assert price is not None and price.attrib.get("baseprice") == "100"
+    assert atk is not None and atk.attrib.get("structuredamage") == "40"
+
+
+BALANCE_CHECKS = [
+    ("frogsliquiddeath", _check_frogsliquiddeath),
+    ("frogsbigscrapcannon", _check_frogsbigscrapcannon),
+    ("frogsparalyzantsprayer", _check_frogsparalyzantsprayer),
+    ("frogsbuzzsaw", _check_frogsbuzzsaw),
+    ("frogsinfusedhuskstinger", _check_frogsinfusedhuskstinger),
+    ("frogshusksprayer", _check_frogshusksprayer),
+    ("frogswatcherseye", _check_frogswatcherseye),
+    ("frogsmilitaryassaultrifle", _check_frogsmilitaryassaultrifle),
+    ("frogsviperunique", _check_frogsviperunique),
+    ("frogsbullpupassaultrifle", _check_frogsbullpupassaultrifle),
+    ("frogssmallboreunique", _check_frogssmallboreunique),
+    ("frogsheavynucleargun", _check_frogsheavynucleargun),
+    ("frogsniperrifle", _check_frogsniperrifle),
+    ("frogslongdivingknife", _check_frogslongdivingknife),
+    ("frogskatana", _check_frogskatana),
+    ("frogspyschoknife", _check_frogspyschoknife),
+    ("frogsshockriotshield", _check_frogsshockriotshield),
+    ("frogsgoldenstatue", _check_frogsgoldenstatue),
+    ("frogssingleactionrevolver", _check_frogssingleactionrevolver),
+    ("frogscompactautoshotgun", _check_frogscompactautoshotgun),
+    ("frogsslapglove", _check_frogsslapglove),
+    ("frogscannonball", _check_frogscannonball),
+]
+
+
+@pytest.mark.parametrize(("ident", "checker"), BALANCE_CHECKS, ids=[c[0] for c in BALANCE_CHECKS])
+def test_frogweps_balance_changes(ident: str, checker) -> None:
+    """Every owner-approved MUW balance change is pinned in src/frogweps.xml."""
+    items = _frogweps_by_id()
+    assert ident in items
+    checker(items[ident])
+
+
+def test_frogweps_spawn_probability_counts() -> None:
+    """All 35 MUW 0.015 spawn probabilities became 0.01; other probabilities are unchanged."""
+    root = ET.parse(build.DEFAULT_SRC / "frogweps.xml").getroot()
+    counts = Counter(
+        pc.attrib["spawnprobability"]
+        for pc in root.findall(".//PreferredContainer")
+        if "spawnprobability" in pc.attrib
+    )
+    assert counts == {
+        "0.01": 35,
+        "0.02": 12,
+        "0.04": 1,
+        "0.005": 1,
+        "1": 1,
+    }
