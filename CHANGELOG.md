@@ -30,7 +30,7 @@ originals.
 | Katana | lacerations 42 → 30; bleeding 18 → 12 |
 | Moloch Knife | bleeding 40 → 20 |
 | Choppy | movement speed 1.3× → 1.15× |
-| Death Venom, melee | 3000 organ damage → 40 (20 on a failed use); needs Medical 60; hits characters only |
+| Death Venom, melee and health screen | no poison (see Fixes) → 40 organ damage (20 on a failed use); needs Medical 60; hits characters only |
 | Death Venom, syringe gun | 320 organ damage → 32 |
 | Death Venom | price 70 → 400 |
 | Paralyzant Sprayer | stun 24 → 4 per second; needs Weapons 30 |
@@ -50,6 +50,8 @@ originals.
 
 ### Fixes
 
+- Death Venom now poisons on a melee hit or from the health screen. Before, either one used up the
+  syringe and did nothing.
 - The Contamination Device now fires welding and incendium fuel. It accepted those tanks before but
   would not use them.
 - Quality now improves damage on the Rhino, Antique Revolver and Black Pirahna. Their old quality

@@ -48,7 +48,8 @@ Compared to the original *More Unique Weapons* release, this package tunes the p
 - **Death Venom (`frogsliquiddeath`):** base price raised to `400`; melee/injection now hits only
   characters, requires `Medical` skill `60` (with skill requirement hint), and deals `4` organ
   damage/s for `10s` on success (`2`/s on failure) while consuming the syringe once per hit; syringe
-  gun projectile deals `8` organ damage/s for `4s`. Each dose is fixed damage: `40` per successful
+  gun projectile deals `8` organ damage/s for `4s`. In the original, only the syringe gun poisoned;
+  a melee or health-screen use did nothing. Each dose is fixed damage: `40` per successful
   melee hit and `32` per syringe-gun hit, which is that percentage of a normal human's health and a
   smaller share of a bigger creature's.
 - **Antique Cannon (`frogsbigscrapcannon`) & Cannonball (`frogscannonball`):** Antique Cannon fires

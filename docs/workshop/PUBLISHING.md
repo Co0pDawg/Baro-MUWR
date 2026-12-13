@@ -60,6 +60,8 @@ Publishing writes `steamworkshopid="..."` into `LocalMods/MUWR/filelist.xml`. Pu
 in `src/workshop_id.txt` and commit it. Until you do, `tools/build.py` refuses to rebuild over that
 folder, so the id can't be lost by accident.
 
+Then rebuild into LocalMods and verify: publishing rewrites that filelist in the game's own format.
+
 ## 4. Subscribe test
 
 1. "Mods", then "Installed mods". Disable the LocalMods copy first.
