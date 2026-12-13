@@ -587,11 +587,11 @@
       <StatusEffect type="OnSecondaryUse" target="This" comparison="And" Tags="unused" setvalue="true">
         <Conditional HasTag="eq used" />
         <ParticleEmitter particle="tracerfirearm" particleamount="1" velocitymin="0" velocitymax="0" colormultiplier="255,255,115,175" scalemultiplier="1,0.6" />
-        <Conditional ReloadTimer="lte 0.12" />
+        <Conditional ReloadTimer="lte 0.24" />
       </StatusEffect>
-      <StatusEffect type="OnSecondaryUse" target="This" comparison="And" ReloadTimer="0.12" setvalue="true">
+      <StatusEffect type="OnSecondaryUse" target="This" comparison="And" ReloadTimer="0.24" setvalue="true">
         <Conditional HasTag="eq used" />
-        <Conditional ReloadTimer="gt 0.12" />
+        <Conditional ReloadTimer="gt 0.24" />
       </StatusEffect>
       <!--end-->
     </RangedWeapon>
