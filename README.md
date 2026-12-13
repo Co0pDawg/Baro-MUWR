@@ -57,7 +57,7 @@ Compared to the original *More Unique Weapons* release, this package tunes the p
   skill `30`.
 - **Shredder (`frogsbuzzsaw`):** lacerations lowered to `25` and bleeding to `8`.
 - **Giftgiver (`frogsinfusedhuskstinger`):** husk infection lowered to `10` and paralysis to `3`.
-- **Contamination Device (`frogshusksprayer`):** fuel/oxygen tank drain now triggers on every use
+- **Contamination Device (`frogshusksprayer`):** oxygen tank drain now triggers on every use
   (`OnUse`, not just failed uses) and husk infection is lowered to `3`.
 - **Watchers Eye (`frogswatcherseye`):** range halved to `300`, and it now requires and drains an
   inserted alien power cell (`-5.0` condition per second while used).
