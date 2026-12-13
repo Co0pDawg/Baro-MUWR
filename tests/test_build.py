@@ -864,6 +864,19 @@ def test_non_digit_workshop_id_fails_build_and_verify(
     assert any("invalid workshop ID" in f for f in verify_fixture(env))
 
 
+def test_utf16_workshop_id_names_the_file(env: dict[str, Path]) -> None:
+    """A src/workshop_id.txt saved as UTF-16 is a BuildError naming the file."""
+    (env["src"] / "workshop_id.txt").write_bytes("3456789012\n".encode("utf-16"))
+    with pytest.raises(build.BuildError, match=r"workshop_id\.txt: not valid UTF-8"):
+        build.build(
+            env["game"],
+            env["out"],
+            env["src"],
+            env["assets"],
+            retool_targets=FIXTURE_RETOOL_TARGETS,
+        )
+
+
 def test_build_refuses_to_drop_or_change_existing_steamworkshopid(
     env: dict[str, Path],
 ) -> None:

@@ -458,7 +458,10 @@ def read_workshop_id(src_dir: Path) -> str | None:
         return None
     if not path.is_file():
         raise BuildError(f"{path} is not a file")
-    raw = path.read_text(encoding="utf-8-sig").strip()
+    try:
+        raw = path.read_text(encoding="utf-8-sig").strip()
+    except UnicodeDecodeError as err:
+        raise BuildError(f"{path}: not valid UTF-8: {err}") from err
     if not WORKSHOP_ID_RE.fullmatch(raw):
         raise BuildError(
             f"invalid workshop ID in {path}: {raw!r} (expected digits only)"

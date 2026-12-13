@@ -1604,7 +1604,7 @@
         <Affliction identifier="burn" amount="0.1" />
       </StatusEffect>
       <RequiredSkill identifier="weapons" level="50" />
-      <!-- if the skill requirement isn't met the welding fuel will be used 50% faster -->
+      <!-- welding fuel and incendium fuel tanks drain on every use -->
       <StatusEffect type="OnUse" targettype="Contained" targets="weldingfueltank,incendiumfueltank" Condition="-9.0" />
     </RepairTool>
     <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="-29,-48" itemrotation="-27" containedspritedepth="0.56" containedstateindicatorstyle="tank">
