@@ -2048,6 +2048,14 @@ def _check_frogsbullpupassaultrifle(item: ET.Element) -> None:
     assert rw.attrib.get("spread") == "1"
     assert rw.attrib.get("unskilledspread") == "8"
     assert rw.attrib.get("reload") == "0.24"
+    # The gun is semi-automatic: aiming cuts the reload to this timer, so it caps the click rate.
+    caps = [
+        value
+        for el in rw.iter()
+        for key, value in el.attrib.items()
+        if key == "ReloadTimer"
+    ]
+    assert caps == ["lte 0.24", "0.24", "gt 0.24"]
     assert price is not None and price.attrib.get("baseprice") == "1600"
     assert item.find("Holdable/StatusEffect[@ReloadTimer]") is not None
     assert rw.find("StatusEffect[@ReloadTimer]") is not None

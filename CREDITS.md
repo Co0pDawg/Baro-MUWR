@@ -38,5 +38,5 @@ sounds, or original content from More Unique Weapons, nor any Barotrauma game XM
 
 ## Workshop preview
 
-`docs/workshop/preview.png` is composed from the More Unique Weapons sprites by `tools/make_preview.py`.
+`docs/workshop/previews/preview.png` is composed from the More Unique Weapons sprites by `tools/make_preview.py`.
 The art belongs to its author, as above.

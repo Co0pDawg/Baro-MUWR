@@ -12,6 +12,11 @@ originals.
   Launcher and 23 of the new weapons. A retool takes the weapon (in any condition) plus its scrap
   parts, needs Weapons 60 and rolls a new quality, which can be lower than before.
 
+### Removed
+
+- The retool recipes Weapons Retooled had for the Revolver, SMG and Riot Shotgun. Vanilla can
+  craft those new.
+
 ### Balance
 
 | Item | Change |
@@ -19,7 +24,7 @@ originals.
 | Military Assault Rifle | reload 0.12 → 0.15; 10% slower movement while held |
 | Viper Subcompact | reload 0.06 → 0.075 |
 | Thresher | reload 0.14 → 0.15; price 2220 → 1400 |
-| Deadeye Bullpup | reload 1.0 (unset) → 0.24; spread 0 → 1, unskilled 0 → 8 |
+| Deadeye Bullpup | still semi-automatic; shortest time between clicked shots 0.12 → 0.24 s; spread 0 → 1, unskilled 0 → 8 |
 | Magnetic-Feed Autoshotgun | price 2400 → 1400 |
 | Heavy Fissile Accelerator | damage modifier 3.0 → 2.0; price 2450 → 1800 |
 | Mabuguren | damage modifier 1.4 → 1.2 |

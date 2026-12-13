@@ -4,7 +4,7 @@ The in-game steps for Barotrauma 1.15.38.1. One package:
 
 | Package (filelist `name` = Workshop title) | LocalMods folder | Page | Preview |
 |---|---|---|---|
-| `More Unique Weapons Retooled - H&H Updated` | `MUWR` | `description.bbcode` | `preview.png` (drawn by `tools/make_preview.py`) |
+| `More Unique Weapons Retooled - H&H Updated` | `MUWR` | `description.bbcode` | `previews/preview.png` (drawn by `tools/make_preview.py`) |
 
 `modversion` is 1.0.0.
 
@@ -15,7 +15,9 @@ The in-game steps for Barotrauma 1.15.38.1. One package:
   - Death Venom: melee, syringe gun and the health interface.
   - The Watchers Eye fires only with a charged alien power cell.
   - The Contamination Device fires and drains oxygen, welding and incendium tanks.
-  - Deadeye Bullpup, Military Assault Rifle and Viper fire rates feel right.
+  - Deadeye Bullpup: holding fire gives one shot, and fast clicking is capped near the vanilla
+    assault rifle's rate.
+  - Military Assault Rifle and Viper fire rates feel right.
   - The Antique Cannon fires one round per shot.
   - A save holding a Shock Shield loads cleanly.
   - Multiplayer: retool results and the new items sync.
@@ -36,7 +38,7 @@ The in-game steps for Barotrauma 1.15.38.1. One package:
 
 | Field | Value |
 |---|---|
-| "Preview Image", "Browse..." | `docs/workshop/preview.png` |
+| "Preview Image", "Browse..." | `docs/workshop/previews/preview.png` |
 | "Title" | Leave it: `More Unique Weapons Retooled - H&H Updated` |
 | "Description" | Paste all of `docs/workshop/description.bbcode` |
 | "Mod version" | Check it reads `1.0.0` |

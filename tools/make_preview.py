@@ -116,4 +116,4 @@ def main(out: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "docs" / "workshop" / "preview.png")
+    main(Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "docs" / "workshop" / "previews" / "preview.png")
