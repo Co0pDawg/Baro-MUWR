@@ -1377,6 +1377,7 @@ def test_verify_retool_self_ingredient_amount(env: dict[str, Path]) -> None:
         ("modversion", "filelist root"),
         ("corepackage", "filelist root"),
         ("gameversion", "filelist root"),
+        ("altnames", "filelist root"),
         ("non_moddir", "not %ModDir%-relative"),
         ("duplicate_entry", "duplicate filelist entries"),
     ],
@@ -1396,6 +1397,8 @@ def test_verify_filelist_metadata_and_entries(
             root.attrib["modversion"] = "2.0.0"
         elif mutator_kind == "corepackage":
             root.attrib["corepackage"] = "true"
+        elif mutator_kind == "altnames":
+            del root.attrib["altnames"]
         elif mutator_kind == "gameversion":
             root.attrib["gameversion"] = "0.0.0.0"
         elif mutator_kind == "non_moddir":

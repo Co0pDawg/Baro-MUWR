@@ -29,6 +29,7 @@ DEFAULT_UPSTREAM_IDS = REPO_DIR / "tools" / "upstream_ids.txt"
 
 EXPECTED_NAME = "More Unique Weapons Retooled - H&H Updated"
 EXPECTED_VERSION = "1.0.0"
+EXPECTED_ALT_NAMES = "Weapons Retooled,More Unique Weapons (v1.1) [ENRU],Unique Weapon Spawn Adjustments"
 
 VANILLA_OVERRIDES: tuple[str, ...] = (
     "shotgununique",
@@ -754,6 +755,7 @@ def check(
         "modversion": EXPECTED_VERSION,
         "corepackage": "false",
         "gameversion": low(vanilla_root).get("gameversion", ""),
+        "altnames": EXPECTED_ALT_NAMES,
     }
     wid_path = src_dir / "workshop_id.txt"
     if wid_path.exists():
