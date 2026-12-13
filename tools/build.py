@@ -12,8 +12,10 @@ from __future__ import annotations
 
 import argparse
 import copy
+import os
 import re
 import shutil
+import stat
 import sys
 import tempfile
 import uuid
@@ -137,6 +139,14 @@ class SourceFile:
     dlc_name: str | None
 
 
+def parse_xml(path: Path) -> ET.Element:
+    """Parse the XML file at `path`, naming the file when it is malformed."""
+    try:
+        return ET.parse(path).getroot()
+    except ET.ParseError as err:
+        raise BuildError(f"{path}: cannot parse: {err}") from err
+
+
 def literal(text: str) -> Callable[[re.Match[str]], str]:
     """Return a re.sub replacement inserting `text` verbatim."""
     return lambda _: text
@@ -185,9 +195,9 @@ def package_files(game_dir: Path) -> list[SourceFile]:
     vanilla_path = game_dir / "Content" / "ContentPackages" / "Vanilla.xml"
     if not vanilla_path.is_file():
         raise BuildError(f"Vanilla.xml not found at {vanilla_path}")
-    vanilla = ET.parse(vanilla_path)
+    vanilla = parse_xml(vanilla_path)
     sources: list[SourceFile] = []
-    for f in item_files(vanilla.getroot()):
+    for f in item_files(vanilla):
         path = game_dir / f
         rel_dir = Path(f).parent.as_posix()
         sources.append(SourceFile(path, rel_dir, _rel_out("Vanilla", game_dir, path), None))
@@ -196,7 +206,7 @@ def package_files(game_dir: Path) -> list[SourceFile]:
     if dlc_root.is_dir():
         for filelist in sorted(dlc_root.glob("*/filelist.xml")):
             dlc_dir = filelist.parent
-            root = ET.parse(filelist).getroot()
+            root = parse_xml(filelist)
             name = (attr(root, "name") or "").strip()
             if not name:
                 raise BuildError(f"{filelist} has no package name")
@@ -232,7 +242,7 @@ def load_game_items(game_dir: Path) -> dict[str, tuple[SourceFile, ET.Element]]:
     """Load effective item definitions from the game in load order (later wins)."""
     found: dict[str, tuple[SourceFile, ET.Element]] = {}
     for source in package_files(game_dir):
-        root = ET.parse(source.path).getroot()
+        root = parse_xml(source.path)
         for ident, el in top_level_items(root):
             found[ident] = (source, el)
     return found
@@ -240,8 +250,8 @@ def load_game_items(game_dir: Path) -> dict[str, tuple[SourceFile, ET.Element]]:
 
 def game_version(game_dir: Path) -> str:
     """Return the gameversion of the installed Vanilla package."""
-    vanilla = ET.parse(game_dir / "Content" / "ContentPackages" / "Vanilla.xml")
-    version = attr(vanilla.getroot(), "gameversion") or ""
+    vanilla = parse_xml(game_dir / "Content" / "ContentPackages" / "Vanilla.xml")
+    version = attr(vanilla, "gameversion") or ""
     if not version:
         raise BuildError("Vanilla.xml has no gameversion")
     return version
@@ -431,7 +441,10 @@ def write_xml(root: ET.Element, path: Path) -> None:
 
 def copy_lf_text(src: Path, dest: Path) -> None:
     """Copy a UTF-8 text/XML file to `dest`, ensuring no BOM and LF endings."""
-    text = src.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+    try:
+        text = src.read_text(encoding="utf-8-sig").replace("\r\n", "\n")
+    except UnicodeDecodeError as err:
+        raise BuildError(f"{src}: not valid UTF-8: {err}") from err
     if not text.endswith("\n"):
         text += "\n"
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -451,6 +464,24 @@ def read_workshop_id(src_dir: Path) -> str | None:
             f"invalid workshop ID in {path}: {raw!r} (expected digits only)"
         )
     return raw
+
+
+def _retry_writable(func: Callable[[str], object], path: str, _exc: BaseException) -> None:
+    """rmtree error handler: clear the read-only bit, then retry once."""
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
+
+
+def remove_old_package(old_dir: Path) -> str | None:
+    """Delete the replaced package; return a warning when it cannot be removed."""
+    try:
+        shutil.rmtree(old_dir, onexc=_retry_writable)
+    except OSError as err:
+        return (
+            "warning: the new package is installed, but the old copy could not be removed. "
+            f"Delete {old_dir} yourself ({err})"
+        )
+    return None
 
 
 def validate_out_dir(
@@ -587,7 +618,7 @@ def build(
     frogweps_src = src_dir / "frogweps.xml"
     if not frogweps_src.is_file():
         raise BuildError(f"missing {frogweps_src}")
-    muw_root = ET.parse(frogweps_src).getroot()
+    muw_root = parse_xml(frogweps_src)
     muw_count = 0
     for ident, el in top_level_items(muw_root):
         muw_count += 1
@@ -669,8 +700,10 @@ def build(
             shutil.rmtree(staging_dir, ignore_errors=True)
         raise
 
-    if backup_dir is not None and backup_dir.exists():
-        shutil.rmtree(backup_dir)
+    if backup_dir is not None:
+        warning = remove_old_package(backup_dir)
+        if warning is not None:
+            summary.append(warning)
 
     summary.append(
         f"Wrote {len(VANILLA_OVERRIDES)} vanilla overrides, {muw_count} MUW items "

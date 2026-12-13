@@ -69,7 +69,9 @@ re-verify after any game update so the 6 vanilla overrides stay current.
 - **After first publishing to Steam Workshop:** record the assigned numeric Workshop ID in
   `src/workshop_id.txt` so rebuilds write `steamworkshopid` into `filelist.xml` and `verify.py`
   checks it. Rebuilding over an existing `filelist.xml` whose `steamworkshopid` would be dropped
-  or changed fails until `src/workshop_id.txt` matches.
+  or changed fails until `src/workshop_id.txt` matches. That check only sees the folder you
+  build into: a folder you copy over by hand is not checked, so build straight into
+  `LocalMods/<folder>` with `--out` if that is where you publish from.
 
 ## License
 

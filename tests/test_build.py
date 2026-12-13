@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import os
+import shutil
+import stat
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -575,29 +577,69 @@ def test_build_refuses_unsafe_out_paths_without_deleting(
         build.build(game, bad_fl_dir, src, assets, retool_targets=FIXTURE_RETOOL_TARGETS)
     assert bad_fl.exists()
 
-    # 5. Protected roots, ancestors, and forbidden subtrees
-    forbidden_targets = [
-        build.REPO_DIR,
-        build.REPO_DIR.parent,
-        game,
-        tmp_path,  # ancestor of game, src, assets
-        src,
-        assets,
-        src / "nested",
-        assets / "nested",
-        build.DEFAULT_SRC / "nested",
-        build.DEFAULT_ASSETS / "nested",
-        game / "Content",
-        game / "Content" / "Items",
-        game / "DLC",
-        game / "DLC" / "SomeDLC",
-    ]
-    for target in forbidden_targets:
-        with pytest.raises(build.BuildError, match="refusing --out"):
-            build.build(game, target, src, assets, retool_targets=FIXTURE_RETOOL_TARGETS)
-    assert (game / "Content/ContentPackages/Vanilla.xml").is_file()
-    assert (src / "frogweps.xml").is_file()
-    assert (assets / "Textures/gun.png").is_file()
+
+def _own_package(folder: Path) -> Path:
+    """Make `folder` look like this mod's own build, so only a path guard can refuse it."""
+    write(folder / "filelist.xml", f'<contentpackage name="{build.MOD_NAME}" />')
+    return folder
+
+
+@pytest.fixture
+def fake_repo(env: dict[str, Path], tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Point the repo constants at temp folders, so a broken guard cannot touch the real repo."""
+    repo = tmp_path / "outer" / "repo"
+    repo.mkdir(parents=True)
+    monkeypatch.setattr(build, "REPO_DIR", repo)
+    monkeypatch.setattr(build, "DEFAULT_SRC", tmp_path / "repo_src")
+    monkeypatch.setattr(build, "DEFAULT_ASSETS", tmp_path / "repo_assets")
+    return repo
+
+
+@pytest.mark.parametrize(
+    "out_rel, message",
+    [
+        ("outer/repo", "contain repository root"),
+        ("outer", "contain repository root"),
+        ("game", "contain game directory"),
+    ],
+)
+def test_build_refuses_protected_root_even_when_it_looks_like_own_package(
+    env: dict[str, Path], fake_repo: Path, tmp_path: Path, out_rel: str, message: str
+) -> None:
+    """Roots and their ancestors are refused even with this mod's filelist.xml in them."""
+    target = _own_package(tmp_path / out_rel)
+    before = sorted(p.as_posix() for p in target.rglob("*"))
+    with pytest.raises(build.BuildError, match=message):
+        build.build(
+            env["game"], target, env["src"], env["assets"], retool_targets=FIXTURE_RETOOL_TARGETS
+        )
+    assert sorted(p.as_posix() for p in target.rglob("*")) == before
+
+
+@pytest.mark.parametrize(
+    "out_rel, message",
+    [
+        ("src", "contain src directory"),
+        ("assets", "contain assets directory"),
+        ("src/nested", "inside src directory"),
+        ("assets/nested", "inside assets directory"),
+        ("repo_src/nested", "inside repository src directory"),
+        ("repo_assets/nested", "inside repository assets directory"),
+        ("game/Content/NewMod", "inside game Content directory"),
+        ("game/DLC/NewMod", "inside game DLC directory"),
+    ],
+)
+def test_build_refuses_protected_subtrees(
+    env: dict[str, Path], fake_repo: Path, tmp_path: Path, out_rel: str, message: str
+) -> None:
+    """A not-yet-existing folder inside a protected tree is refused and never created."""
+    target = tmp_path / out_rel
+    existed = target.exists()
+    with pytest.raises(build.BuildError, match=message):
+        build.build(
+            env["game"], target, env["src"], env["assets"], retool_targets=FIXTURE_RETOOL_TARGETS
+        )
+    assert target.exists() == existed
 
 
 def test_build_allows_empty_dir_and_localmods_subfolder(
@@ -670,6 +712,73 @@ def test_failed_swap_restores_existing_package_and_cleans_staging(
     assert after == before
     leftovers = [p for p in out.parent.iterdir() if ".staging-" in p.name or ".old-" in p.name]
     assert leftovers == []
+
+
+def _leftovers(out: Path) -> list[str]:
+    return [p.name for p in out.parent.iterdir() if ".staging-" in p.name or ".old-" in p.name]
+
+
+@pytest.mark.parametrize("read_only", [False, True])
+def test_successful_rebuild_leaves_no_old_or_staging_folders(
+    env: dict[str, Path], read_only: bool
+) -> None:
+    """Rebuilding removes the replaced package, read-only files included."""
+    out = env["out"]
+    if read_only:
+        (out / "Localization" / "Russian.xml").chmod(stat.S_IREAD)
+    summary = build.build(
+        env["game"], out, env["src"], env["assets"], retool_targets=FIXTURE_RETOOL_TARGETS
+    )
+    assert _leftovers(out) == []
+    assert not any(line.startswith("warning:") for line in summary)
+
+
+def test_undeletable_old_package_warns_and_keeps_new_build(
+    env: dict[str, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """When the old copy cannot be removed, the build still succeeds and names the folder."""
+    out = env["out"]
+    (out / "stale.txt").write_text("old", encoding="utf-8")
+    real_rmtree = shutil.rmtree
+
+    def locked_old(path, *args, **kwargs):
+        if ".old-" in Path(path).name:
+            raise PermissionError(13, "Access denied", str(path))
+        return real_rmtree(path, *args, **kwargs)
+
+    monkeypatch.setattr(shutil, "rmtree", locked_old)
+    summary = build.build(
+        env["game"], out, env["src"], env["assets"], retool_targets=FIXTURE_RETOOL_TARGETS
+    )
+    assert (out / "filelist.xml").is_file()
+    assert not (out / "stale.txt").exists()
+    [leftover] = _leftovers(out)
+    assert any(line.startswith("warning:") and leftover in line for line in summary)
+
+
+@pytest.mark.parametrize(
+    "rel, content, message",
+    [
+        ("particles.xml", b"<prefabs", "particles.xml"),
+        ("Localization/Russian.xml", b"\xff\xfe\x00", "not valid UTF-8"),
+        ("frogweps.xml", b"<Items", "cannot parse"),
+    ],
+)
+def test_build_errors_name_the_broken_source_file(
+    env: dict[str, Path], rel: str, content: bytes, message: str
+) -> None:
+    """A broken source file is named in the BuildError (particles are copied, not parsed)."""
+    path = env["src"] / rel
+    path.write_bytes(content)
+    if rel == "particles.xml":
+        path.write_bytes(b"\xff\xfe\x00")
+        message = "particles.xml: not valid UTF-8"
+    with pytest.raises(build.BuildError, match=message) as info:
+        build.build(
+            env["game"], env["out"], env["src"], env["assets"],
+            retool_targets=FIXTURE_RETOOL_TARGETS,
+        )
+    assert Path(rel).name in str(info.value)
 
 
 @pytest.mark.parametrize(
@@ -887,6 +996,74 @@ def test_check_assets_fails_on_zero_byte_referenced_assets(env: dict[str, Path])
     (env["game"] / "Content/Items/Jobgear/shot.ogg").write_bytes(b"")
     failures = verify_fixture(env)
     assert any("zero-byte game asset" in f and "shot.ogg" in f for f in failures)
+
+
+def test_check_assets_fails_on_zero_byte_bare_path_asset(env: dict[str, Path]) -> None:
+    """An empty asset referenced by bare file name fails verify."""
+
+    def use_bare_name(root: ET.Element) -> None:
+        spr = root.find(".//Sprite")
+        assert spr is not None
+        spr.attrib["texture"] = "local.png"
+
+    edit_xml(env["out"] / "frogweps.xml", use_bare_name)
+    (env["out"] / "local.png").write_bytes(b"")
+    failures = verify_fixture(env)
+    assert any("zero-byte bare-path asset" in f for f in failures)
+
+
+def test_check_assets_fails_on_zero_byte_case_mismatched_game_asset(env: dict[str, Path]) -> None:
+    """A game asset with the wrong case is still checked for being empty."""
+
+    def wrong_case(root: ET.Element) -> None:
+        snd = root.find(".//Sound[@file='Content/Items/Jobgear/shot.ogg']")
+        assert snd is not None
+        snd.attrib["file"] = "Content/Items/JobGear/shot.ogg"
+
+    edit_xml(env["out"] / "frogweps.xml", wrong_case)
+    (env["game"] / "Content/Items/Jobgear/shot.ogg").write_bytes(b"")
+    failures = verify_fixture(env)
+    assert any("case mismatch on game asset" in f for f in failures)
+    assert any("zero-byte game asset" in f for f in failures)
+
+
+def test_check_assets_reports_unreadable_game_folder_as_read_error(
+    env: dict[str, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A PermissionError during a game-asset lookup is not reported as a missing asset."""
+    real_listdir = os.listdir
+    denied = (env["game"] / "Content/Items/Jobgear").resolve()
+
+    def deny(path):
+        if Path(path).resolve() == denied:
+            raise PermissionError(13, "Access denied", str(path))
+        return real_listdir(path)
+
+    monkeypatch.setattr(os, "listdir", deny)
+    failures = verify_fixture(env)
+    assert any("cannot read game asset" in f and "Access denied" in f for f in failures)
+    assert not any("missing game asset" in f for f in failures)
+
+
+def test_zero_byte_check_reports_stat_errors(tmp_path: Path) -> None:
+    """A stat failure is reported, not raised."""
+    failures: list[str] = []
+    verify._check_asset_non_empty(tmp_path / "gone.png", "x.xml", "mod", "gone.png", failures)
+    assert len(failures) == 1 and "cannot stat mod asset" in failures[0]
+
+
+def test_verify_reports_fallback_item_absent_from_game(env: dict[str, Path]) -> None:
+    """A fallback vanilla id that the game does not define is a failure."""
+    failures, _ = verify.check(
+        env["game"],
+        env["out"],
+        staleness=False,
+        upstream_ids=FIXTURE_UPSTREAM_IDS,
+        retool_targets={**FIXTURE_RETOOL_TARGETS, "muw_ranged_fallback": "nosuchitem"},
+        allowed_non_retool_fab={"muw_craftable"},
+        src_dir=env["src"],
+    )
+    assert any("fallback vanilla item 'nosuchitem' not in game" in f for f in failures)
 
 
 # --- I. Quality value must be finite and > 0 ---
