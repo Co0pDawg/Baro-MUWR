@@ -397,6 +397,10 @@ def check_retool_target(
         failures.append(f"{ident}: retool recipe must not set requiresrecipe")
     if fa.get("amount", "1") != "1":
         failures.append(f"{ident}: retool recipe amount is {fa.get('amount')!r}, not 1")
+    if "quality" in fa:
+        failures.append(
+            f"{ident}: retool recipe must not set a fixed Quality (it skips the quality roll)"
+        )
 
     skills = [
         low(c) for c in fab if isinstance(c.tag, str) and c.tag.lower() == "requiredskill"

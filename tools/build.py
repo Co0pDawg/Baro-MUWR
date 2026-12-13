@@ -451,6 +451,24 @@ def copy_lf_text(src: Path, dest: Path) -> None:
     dest.write_bytes(text.encode("utf-8"))
 
 
+def check_packaged_files(package_dir: Path) -> None:
+    """Fail when packaged XML names a `%ModDir%/` file the package does not hold."""
+    missing: set[str] = set()
+    for xml_path in package_dir.rglob("*.xml"):
+        for el in parse_xml(xml_path).iter():
+            for value in el.attrib.values():
+                match = MODDIR_RE.match(value)
+                if match and value[match.end() :].startswith("/"):
+                    rel = value[match.end() + 1 :]
+                    if not (package_dir / rel).is_file():
+                        missing.add(rel)
+    if missing:
+        raise BuildError(
+            f"{len(missing)} file(s) named by the package are missing "
+            f"(check the assets folder): {', '.join(sorted(missing)[:5])}"
+        )
+
+
 def read_workshop_id(src_dir: Path) -> str | None:
     """Return the numeric Steam Workshop ID from optional src/workshop_id.txt."""
     path = src_dir / "workshop_id.txt"
@@ -532,6 +550,14 @@ def validate_out_dir(
             raise BuildError(
                 f"refusing --out {out_dir}: cannot write inside {label} ({forbidden})"
             )
+
+    if out == (game / "LocalMods").resolve():
+        raise BuildError(
+            f"refusing --out {out_dir}: cannot replace the LocalMods folder; "
+            "name a package folder inside it"
+        )
+    if out.is_dir() and any((child / "filelist.xml").is_file() for child in out.iterdir()):
+        raise BuildError(f"refusing --out {out_dir}: it holds other mod packages")
 
     existing_wid: str | None = None
     if out.exists() and any(out.iterdir()):
@@ -681,6 +707,7 @@ def build(
         ET.SubElement(package, "Particles", {"file": "%ModDir%/particles.xml"})
         ET.SubElement(package, "Text", {"file": "%ModDir%/Localization/Russian.xml"})
         write_xml(package, staging_dir / "filelist.xml")
+        check_packaged_files(staging_dir)
     except BaseException:
         shutil.rmtree(staging_dir, ignore_errors=True)
         raise

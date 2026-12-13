@@ -1355,10 +1355,10 @@
       <RequiredSkill identifier="medical" level="60" />
       <StatusEffect type="OnSuccess" target="This" Condition="-100.0" setvalue="true" />
       <StatusEffect type="OnFailure" target="This" Condition="-100.0" setvalue="true" />
-      <StatusEffect tags="poison" type="OnSuccess" target="UseTarget" duration="10" delay="1.0">
+      <StatusEffect tags="poison" type="OnSuccess" target="UseTarget" duration="10" delay="1.0" multiplyafflictionsbymaxvitality="true">
         <Affliction identifier="organdamage" amount="4" />
       </StatusEffect>
-      <StatusEffect tags="poison" type="OnFailure" target="UseTarget" duration="10" delay="1.0">
+      <StatusEffect tags="poison" type="OnFailure" target="UseTarget" duration="10" delay="1.0" multiplyafflictionsbymaxvitality="true">
         <Affliction identifier="organdamage" amount="2" />
       </StatusEffect>
       <!-- Remove the item when fully used -->
@@ -1370,7 +1370,7 @@
       <StatusEffect type="OnImpact" target="This" Condition="-100.0" disabledeltatime="true">
         <Sound file="Content/Items/Medical/Syringe.ogg" range="500" />
       </StatusEffect>
-      <StatusEffect tags="poison" type="OnImpact" target="UseTarget" duration="4.0" delay="0.8">
+      <StatusEffect tags="poison" type="OnImpact" target="UseTarget" duration="4.0" delay="0.8" multiplyafflictionsbymaxvitality="true">
         <Affliction identifier="organdamage" amount="8" />
       </StatusEffect>
     </Projectile>
@@ -1604,7 +1604,7 @@
         <Affliction identifier="burn" amount="0.1" />
       </StatusEffect>
       <RequiredSkill identifier="weapons" level="50" />
-      <!-- welding fuel and incendium fuel tanks drain on every use -->
+      <!-- never runs today: the use check above only accepts an oxygen source -->
       <StatusEffect type="OnUse" targettype="Contained" targets="weldingfueltank,incendiumfueltank" Condition="-9.0" />
     </RepairTool>
     <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="-29,-48" itemrotation="-27" containedspritedepth="0.56" containedstateindicatorstyle="tank">

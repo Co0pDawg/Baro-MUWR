@@ -643,6 +643,72 @@ def test_build_refuses_protected_subtrees(
     assert target.exists() == existed
 
 
+@pytest.mark.parametrize(
+    "rel, message",
+    [("LocalMods", "LocalMods folder"), ("OtherMods", "holds other mod packages")],
+)
+def test_build_refuses_a_mods_folder(env: dict[str, Path], rel: str, message: str) -> None:
+    """--out may name a package folder, never the folder that holds the packages."""
+    mods = env["game"] / rel
+    mods.mkdir()
+    if rel != "LocalMods":
+        write(mods / "SomeoneElse" / "filelist.xml", "<contentpackage name='other'/>")
+    before = sorted(p.relative_to(mods).as_posix() for p in mods.rglob("*"))
+    with pytest.raises(build.BuildError, match=message):
+        build.build(
+            env["game"], mods, env["src"], env["assets"], retool_targets=FIXTURE_RETOOL_TARGETS
+        )
+    assert sorted(p.relative_to(mods).as_posix() for p in mods.rglob("*")) == before
+
+
+@pytest.mark.parametrize("lost", ["", "Textures/fx.png"])
+def test_build_with_missing_assets_keeps_the_old_package(
+    env: dict[str, Path], tmp_path: Path, lost: str
+) -> None:
+    """A missing assets folder or file fails the build before the old package is replaced."""
+    out = env["out"]
+    assets = env["assets"]
+    if lost:
+        (assets / lost).unlink()
+    else:
+        assets = tmp_path / "no_assets_here"
+    before = {p.relative_to(out).as_posix(): p.read_bytes() for p in out.rglob("*") if p.is_file()}
+    with pytest.raises(build.BuildError, match="are missing"):
+        build.build(
+            env["game"], out, env["src"], assets, retool_targets=FIXTURE_RETOOL_TARGETS
+        )
+    after = {p.relative_to(out).as_posix(): p.read_bytes() for p in out.rglob("*") if p.is_file()}
+    assert after == before
+    assert not list(out.parent.glob(f".{out.name}.staging-*"))
+
+
+def test_verify_fails_on_fixed_quality_retool_recipe(env: dict[str, Path]) -> None:
+    """A retool recipe with a fixed Quality never rolls a new one."""
+
+    def fix_quality(root: ET.Element) -> None:
+        for item in root.iter("Item"):
+            if item.attrib.get("identifier") == "shotgununique":
+                item.find("Fabricate").attrib["Quality"] = "0"  # type: ignore[union-attr]
+
+    edit_xml(env["out"] / "Items/Vanilla/Items/Weapons/weapons.xml", fix_quality)
+    assert any("fixed Quality" in f for f in verify_fixture(env))
+
+
+def test_death_venom_doses_scale_with_max_vitality() -> None:
+    """The approved percentages hold for any target only with the max-vitality flag."""
+    root = ET.parse(build.DEFAULT_SRC / "frogweps.xml").getroot()
+    venom = next(
+        el for el in root.iter() if el.attrib.get("identifier") == "frogsliquiddeath"
+    )
+    doses = [
+        effect
+        for effect in venom.iter("StatusEffect")
+        if any(a.attrib.get("identifier") == "organdamage" for a in effect.findall("Affliction"))
+    ]
+    assert len(doses) == 3
+    assert all(e.attrib.get("multiplyafflictionsbymaxvitality") == "true" for e in doses)
+
+
 def test_build_allows_empty_dir_and_localmods_subfolder(
     env: dict[str, Path], tmp_path: Path
 ) -> None:
