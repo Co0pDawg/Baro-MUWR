@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="Russian" nowhitespace="false" translatedname="Русский">
+  <!-- Armory -->
+  <entityname.frogscompactshotgun>Компактный Дробовик</entityname.frogscompactshotgun>
+  <entitydescription.frogscompactshotgun>Легкая, укороченная модификация дробовика дополненная тактической рукояткой. Общая скрытность и способность к слем-фаеру заставили Коалицию задуматься о ограничении продаж этих дробовиков, но закон еще не вступил в силу.</entitydescription.frogscompactshotgun>
+  <entityname.frogsriotshield>Лёгкий Щит</entityname.frogsriotshield>
+  <entitydescription.frogsriotshield>Облегченный полицейский щит, предназначенный для держания одной рукой. Отличное дополнение к экипировки офицера безопасности!</entitydescription.frogsriotshield>
+  <entityname.frogsmilitarysmg>ПП Военного Образца</entityname.frogsmilitarysmg>
+  <entitydescription.frogsmilitarysmg>В отличии от своего полицейского собрата, имеет более толстый нарезной ствол и лишен ограничений скорострельности. Эффективное штурмовое оружие армии коалиции.</entitydescription.frogsmilitarysmg>
+  <entityname.frogsthermalsmg>ПП с Тепловизором</entityname.frogsthermalsmg>
+  <entitydescription.frogsthermalsmg>Дополнен тепловизионной оптикой последнего поколения, этот пп позволяет эффективно поражать цели даже в кромешной тьме.</entitydescription.frogsthermalsmg>
+  <entityname.frogssafetyhandcannon>Пистолет Раптор</entityname.frogssafetyhandcannon>
+  <entitydescription.frogssafetyhandcannon>Компактное средство самообороны, использующее патроны калибра .61, те же, что и Бомбарда. Получил свое имя как эффективное оружие защиты от грязевых рапторов.</entitydescription.frogssafetyhandcannon>
+  <entityname.frogsimpactgrenade>Ударная Граната</entityname.frogsimpactgrenade>
+  <entitydescription.frogsimpactgrenade>Граната, снабженная ударным взрывателем, детонирующем при контакте. Пороховой заряд и количество осколков снижены, ради безопасности оператора.</entitydescription.frogsimpactgrenade>
+  <!-- Coalition -->
+  <entityname.frogsmilitaryassaultrifle>Штурмовая Винтовка Военного Образца</entityname.frogsmilitaryassaultrifle>
+  <entitydescription.frogsmilitaryassaultrifle>Современная автоматичексая винтвока под патрон 6.8 мм. Смертоносное оружие, ставшее весомым аргументом в борьбе с сепаратистами с их штурмовыми винтовками.</entitydescription.frogsmilitaryassaultrifle>
+  <entityname.frogsderringer>Карманная Бомбарда</entityname.frogsderringer>
+  <entitydescription.frogsderringer>Прекрасный инструмент самозащиты для капитана. Стреляет теми же патронами, что и старшая модель, но куда меньше ее в размере.</entitydescription.frogsderringer>
+  <entityname.frogsrhinounique>Носорог</entityname.frogsrhinounique>
+  <entitydescription.frogsrhinounique>Легкий дробовик револьверного типа, способный поместитсья в карман. Подойдет тем, для кого автоматические ружья слишком громоздки, а помповые не достаточно быстры.</entitydescription.frogsrhinounique>
+  <entityname.frogsviperunique>Гадюка</entityname.frogsviperunique>
+  <entitydescription.frogsviperunique>Экспериментальный пистолет-пулемет, чей затвор совершает ход под воздействием и прямой отдачи и пороховых газов, что позволяет добиться сумасшедших показателей скорострельности.</entitydescription.frogsviperunique>
+  <entityname.frogssingleactionrevolver>Антикварный Револьвер</entityname.frogssingleactionrevolver>
+  <entitydescription.frogssingleactionrevolver>Револьвер, заставший еще Землю и ее конфликты. Что отличает его от современных аналогов - необходимость взводить курок после каждого выстрела.</entitydescription.frogssingleactionrevolver>
+  <entityname.frogsbiggamehunter>Крупнокалиберая Винтовка</entityname.frogsbiggamehunter>
+  <entitydescription.frogsbiggamehunter>Громоздкая винтовка, заряжаемая одним патроном .700. Пробивает и проламывает любую защиту, нанося тяжелейшие повреждения.</entitydescription.frogsbiggamehunter>
+  <entityname.frogsbiggameround>Крупнокалиберный Патрон</entityname.frogsbiggameround>
+  <entitydescription.frogsbiggameround>Патрон .700 калибра. Сильный пороховой заряд в купе с бронебойным сердечником превращают эту пулю в прекрасного убийцу всего бронированного, не оставляющего шанса ни панцирям, ни бронекостюмам.</entitydescription.frogsbiggameround>
+  <entityname.frogslongdivingknife>Молохов Нож</entityname.frogslongdivingknife>
+  <entitydescription.frogslongdivingknife>Большое зазубренное лезвие, прекрасно подходящее для пробития брони и разрезания панцирей. Из за скудной балансировки ножом не помашешь с той же скоростью, что и обычным.</entitydescription.frogslongdivingknife>
+  <entityname.frogsburstsyringegun>Быстро-Мед</entityname.frogsburstsyringegun>
+  <entitydescription.frogsburstsyringegun>Еще не запатентован, но доказал свою эффективность на практике.</entitydescription.frogsburstsyringegun>
+  <entityname.frogsparalyzantsprayer>Паралитичексий Спрей</entityname.frogsparalyzantsprayer>
+  <entitydescription.frogsparalyzantsprayer>Разпрыскивает простой паралитический химикат из смеси соленой воды и сварочного топлива. Не смотреть в канал ствола!</entitydescription.frogsparalyzantsprayer>
+  <!-- Separatist -->
+  <entityname.frogsbullpupassaultrifle>Тактическая Винтовка</entityname.frogsbullpupassaultrifle>
+  <entitydescription.frogsbullpupassaultrifle>Спроектирована по компановке булл-пап, эта штурмовая винтовка обладает прекрасной точностью и стабильностью за счет хорошей балансировки веса.</entitydescription.frogsbullpupassaultrifle>
+  <entityname.frogssmallboreunique>Свинцеплюй</entityname.frogssmallboreunique>
+  <entitydescription.frogssmallboreunique>Пулемет, созданный на базе штурмовой винтовки, модернизированной несьемной лентой для патронов .38, новым рессивером и стволом. По-хорошему должен применяться с сошек.</entitydescription.frogssmallboreunique>
+  <entityname.frogssnubnosehandcannon>Император</entityname.frogssnubnosehandcannon>
+  <entitydescription.frogssnubnosehandcannon>Тяжелый револьвер калибра .61, снабженный компенсирующими системами и УСМ двойного действия, что выгодно отличает его от Бомбарды как скорострельностью, так и отдачей.</entitydescription.frogssnubnosehandcannon>
+  <entityname.frogscompactautoshotgun>Автодробовик с Магнитным Питанием</entityname.frogscompactautoshotgun>
+  <entitydescription.frogscompactautoshotgun>Экспериментальный автоматический дробовик, использующий направленной магнитное поле для помещения патронов в патронник и ускорения хода затвора. Долго запрягает, но быстро ездит.</entitydescription.frogscompactautoshotgun>
+  <entityname.frogspirahna>ПП Пиранья</entityname.frogspirahna>
+  <entitydescription.frogspirahna>Компактный пистолет-пулемет, назвать который пистолет не дают лишь законы Коалиции. От серийных образцов Пиранью отличают инерциальный затвор и отсутствие переключателя режимов огня.</entitydescription.frogspirahna>
+  <entityname.frogsheavynucleargun>Тяжёлый Ускоритель Частиц</entityname.frogsheavynucleargun>
+  <entitydescription.frogsheavynucleargun>В отличии от своего импровизированного собрата, это ускоритель частиц способен вести огонь с большим темпом и имеет встроенный магазин для стержней.</entitydescription.frogsheavynucleargun>
+  <entityname.frogspiezogun>Прототип Пьезоизлучателя</entityname.frogspiezogun>
+  <entitydescription.frogspiezogun>Принцип работы это импровизированного тяжелого шокера не до конца ясен, однако зачем подвергать сомнению то, что прекрасно функционирует?</entitydescription.frogspiezogun>
+  <entityname.frogsnuclear40mmgrenade>Миниатюрный Ядерный Заряд</entityname.frogsnuclear40mmgrenade>
+  <entitydescription.frogsnuclear40mmgrenade>Предназначена для отстрела из 40мм гранатомета. На корпусе есть гравировка, гласящая:'УДАЧИ'.</entitydescription.frogsnuclear40mmgrenade>
+  <entityname.frogskatana>Самурайский Меч</entityname.frogskatana>
+  <entitydescription.frogskatana>Наградное оружие, не подразумевающее боевого применения, конечно, если вы не столь отчаянны, чтобы бежать на врага с оружием, устаревшим на пару-тройку сотен лет.</entitydescription.frogskatana>
+  <!-- Husk -->
+  <entityname.frogswatcherseye>Глаз Наблюдателя</entityname.frogswatcherseye>
+  <entitydescription.frogswatcherseye>Сохраняет часть своих психотических способностей даже в отделенном состоянии. Может вызвать у окружающих тошноту и дезориентацию.</entitydescription.frogswatcherseye>
+  <entityname.frogshusksprayer>Устройство для Заражения</entityname.frogshusksprayer>
+  <entitydescription.frogshusksprayer>Распыляет расствор, содержащий яйца трупного паразита в зачаточном состоянии. То что нужно, чтобы посеять Веру в умах граждан.</entitydescription.frogshusksprayer>
+  <entityname.frogsinfusedhuskstinger>Дар Его</entityname.frogsinfusedhuskstinger>
+  <entitydescription.frogsinfusedhuskstinger>Величайшая награда, коей достоин верный служитель церкви.</entitydescription.frogsinfusedhuskstinger>
+  <!-- Clown -->
+  <entityname.frogshandheldgrenadelauncher>Веселительная Труба</entityname.frogshandheldgrenadelauncher>
+  <entitydescription.frogshandheldgrenadelauncher>40мм чистой радости!</entitydescription.frogshandheldgrenadelauncher>
+  <entityname.frogsbrasshammer>Латунный Молот</entityname.frogsbrasshammer>
+  <entitydescription.frogsbrasshammer>Сделан из латунного сплава, едва отличим от оригинальной игрушки. Использовался для наказания непослушных клоунов.</entitydescription.frogsbrasshammer>
+  <entityname.frogspyschoknife>Рубака</entityname.frogspyschoknife>
+  <entitydescription.frogspyschoknife>Нож-тесак, названный в честь давно ушедшего клоуна-садомазахиста.</entitydescription.frogspyschoknife>
+  <entityname.frogsdeadlybikehorn>Гудок Весельчака</entityname.frogsdeadlybikehorn>
+  <entitydescription.frogsdeadlybikehorn>Для самых убойных пранков.</entitydescription.frogsdeadlybikehorn>
+  <entityname.frogsclowndetonator>Выход Весельчака</entityname.frogsclowndetonator>
+  <entitydescription.frogsclowndetonator>Выход(Офисное окно)</entitydescription.frogsclowndetonator>
+  <!-- Clown craftables -->
+  <entityname.frogshornrevolver>Револьвер с Гудком</entityname.frogshornrevolver>
+  <entitydescription.frogshornrevolver>Вслед за выстрелом звучит клаксон. И смех и грех.</entitydescription.frogshornrevolver>
+  <entityname.frogsdeadlyduffelbag>Скрытый ПП</entityname.frogsdeadlyduffelbag>
+  <entitydescription.frogsdeadlyduffelbag>Конецно, товарищ офицер, это простая сумка для простых вещей. Оружие? Какое еще оружие?</entitydescription.frogsdeadlyduffelbag>
+  <!-- valuables -->
+  <entityname.frogsgoldenstatue>Золотая Статуэтка</entityname.frogsgoldenstatue>
+  <entitydescription.frogsgoldenstatue>Сделана целиком из редчайшего элемента на Европе.</entitydescription.frogsgoldenstatue>
+  <!-- v1.1 -->
+  <!-- Coalition -->
+  <entityname.frogsniperrifle>Винтовка Мабугурна</entityname.frogsniperrifle>
+  <entitydescription.frogsniperrifle>Представитель редкого на европе класса снайперского оружия, эта винтовка имеет звездчатую нарезку и оптический прицел, чтто позволяет добиться феноминальной точности. Названа в честь своего осздателя.</entitydescription.frogsniperrifle>
+  <entityname.frogstasershotgun>Полицейский Дробовик М7</entityname.frogstasershotgun>
+  <entitydescription.frogstasershotgun>Разработан для сил охраны и правопорядка на тюремных аванпостах Европы. В тандеме с основным стволом идет пусковая установка для шоковых дротиков.</entitydescription.frogstasershotgun>
+  <entityname.frogsshockriotshield>Шоковый Щит</entityname.frogsshockriotshield>
+  <entitydescription.frogsshockriotshield>На фронтовую сторону щита установлена миниатюрная разрядная катушка. Рекомендуется снять с себя металлические элементы одежды перед применением.</entitydescription.frogsshockriotshield>
+  <entityname.frogshandheldPDA>КПК Все-В-Одном</entityname.frogshandheldPDA>
+  <entitydescription.frogshandheldPDA>Сканирует все бортовые системы судна одновременно, отображая их состояние и местоположение.</entitydescription.frogshandheldPDA>
+  <entityname.frogsracingscooter>Подводный Глайдер</entityname.frogsracingscooter>
+  <entitydescription.frogsracingscooter>Модифицированный скутер, оснащенный поворотным реактивным соплом и облегченной конструкцией. Высокая скорость в купе с отличной маневренностью.</entitydescription.frogsracingscooter>
+  <!-- Separatist -->
+  <entityname.frogshadessmg>Взгляд Дьявола</entityname.frogshadessmg>
+  <entitydescription.frogshadessmg>Пистолет-пулемет, нафаршированный электроникой и сканерами. Выводит полную информацию о противнике и союнике на небольшой экранчик под линией прицела, давая неоспоримое приемущество.</entitydescription.frogshadessmg>
+  <entityname.frogsincendiumflamer>Воспламенитель</entityname.frogsincendiumflamer>
+  <entitydescription.frogsincendiumflamer>Тяжелая огнеметная система, рассчитанная на стрельбу струями сжижженного воспламенита. Температура на конце струи настолько велика, что способна проплавлять препятствия из титановых сплавов.</entitydescription.frogsincendiumflamer>
+  <entityname.frogssteadyhmg>Молотоглав</entityname.frogssteadyhmg>
+  <entitydescription.frogssteadyhmg>Тяжелый пулемет, созданный с применением инновационной системы полного запирания затворной группы и перенаправления пороховых газов. Дульная энергия пули значительно увеличивается, но скорострельность падает.</entitydescription.frogssteadyhmg>
+  <entityname.frogsstabbingknife>Тигриный Клык</entityname.frogsstabbingknife>
+  <entitydescription.frogsstabbingknife>Короткий ножик с зазубренным лезвием с характерным узором. Прекрасное оружие самообороны, однажды принадлежавшее знаменитому сепаратисту.</entitydescription.frogsstabbingknife>
+  <entityname.frogsacidicdivingknife>Химичиское Острие</entityname.frogsacidicdivingknife>
+  <entitydescription.frogsacidicdivingknife>Тупоконечный нож-тесак, модифицированный системой подачи кислоты на полотно лезвия. При попадании по противнику распрыскивает кислоту на рану, причиняя ужасную боль и ослабляя цель для последующих атак.</entitydescription.frogsacidicdivingknife>
+  <entityname.frogsbuzzsaw>Кромсатель</entityname.frogsbuzzsaw>
+  <entitydescription.frogsbuzzsaw>Ручная дисковая пила, используемая шахтерами и штурмовыми отрядами, однако в умелых и достаточно безумных руках может стать грозным оружием ближнего боя.</entitydescription.frogsbuzzsaw>
+  <entityname.frogsbigscrapcannon>Антикварная Пушка</entityname.frogsbigscrapcannon>
+  <entitydescription.frogsbigscrapcannon>Артефакт из далекой древности, привезенный с Земли как сувенир. Однако, никто не мешает засыпать немного взрывчатого порошка в канал ствола, зарядить стальной шар и применить это раритетное оружие по его прямому назначению.</entitydescription.frogsbigscrapcannon>
+  <entityname.frogscannonball>Пушечное Ядро</entityname.frogscannonball>
+  <entitydescription.frogscannonball>Увесистный сплошной металлический шар. Однажды он топил корабли, а сейчас примется и за подлодки.</entitydescription.frogscannonball>
+  <!-- Husk -->
+  <entityname.frogsliquiddeath>Смертельный Токсин</entityname.frogsliquiddeath>
+  <entitydescription.frogsliquiddeath>Опаснейшая смесь химикатов, представляющая из себя страшный яд, который, однако, можно совершенно не боясь пить хоть стаканами... Лишь один матрос по кличке Костыль знал откуда берется эта отрава...</entitydescription.frogsliquiddeath>
+  <!-- Clown -->
+  <entityname.frogsspringhammer>Пружинный Молоток</entityname.frogsspringhammer>
+  <entitydescription.frogsspringhammer>Приятно звучит.</entitydescription.frogsspringhammer>
+</infotexts>

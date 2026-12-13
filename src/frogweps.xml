@@ -1,0 +1,1716 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <!-- coalition -->
+  <!-- -->
+  <Item name="Pocket Cannon" identifier="frogsderringer" category="Weapon" cargocontaineridentifier="metalcrate" tags="smallitem,weapon,gun,pistolitem,mountableweapon,handcannon" Scale="0.5" impactsoundtag="impact_metal_light" description="Best fits in a captain's pocket.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="960" sold="false" canbespecial="false" />
+    <Deconstruct time="30">
+      <Item identifier="titaniumaluminiumalloy" amount="2" />
+      <Item identifier="physicorium" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="0,256,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/pistol.png" sourcerect="0,43,49,38" depth="0.55" origin="0.5,0.5" />
+    <Body width="106" height="49" density="60" />
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" aimpos="90,10" handle1="-24,-10" handle2="-50,-15" msg="ItemMsgPickUpSelect" />
+    <RangedWeapon reload="3.0" projectilecount="2" barrelpos="20,6" spread="6" unskilledspread="12" combatPriority="90" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <Sound file="Content/Items/Jobgear/Captain/WEAPONS_handCannon.ogg" type="OnUse" range="3000" selectionmode="Random" />
+      <Sound file="Content/Items/Jobgear/Captain/WEAPONS_handCannon_1.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Jobgear/Captain/WEAPONS_handCannon_2.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Jobgear/Captain/WEAPONS_handCannon_3.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Jobgear/Captain/WEAPONS_handCannon_4.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Jobgear/Captain/WEAPONS_handCannon_5.ogg" type="OnUse" range="3000" />
+      <ParticleEmitter particle="impactfirearm" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="7.0,7.0" colormultiplier="255,200,115,200" />
+      <StatusEffect type="OnUse">
+        <Explosion range="300.0" force="50" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="12.0" />
+      </StatusEffect>
+      <RequiredItems items="handcannonammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="60" />
+    </RangedWeapon>
+    <ItemContainer capacity="2" maxstacksize="1" hideitems="true" containedstateindicatorstyle="bullet">
+      <Containable items="handcannonammo" />
+    </ItemContainer>
+    <aitarget sightrange="2000" soundrange="5000" fadeouttime="5" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+  </Item>
+  <!-- -->
+  <Item name="Rhino" identifier="frogsrhinounique" category="Weapon" cargocontaineridentifier="metalcrate" tags="smallitem,weapon,gun,pistolitem,gunsmith,mountableweapon,shotgun" Scale="0.5" impactsoundtag="impact_metal_light" description="Holds shotgun shells.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="920" sold="false" canbespecial="false" />
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+      <Item identifier="plastic" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="0,192,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/pistol.png" sourcerect="80,0,62,41" depth="0.55" origin="0.5,0.5" />
+    <Body width="72" height="40" density="60" />
+    <Holdable slots="Any,RightHand,LeftHand" controlpose="true" aimpos="70,5" handle1="-20,-10" msg="ItemMsgPickUpSelect" />
+    <RangedWeapon barrelpos="28,7" weapondamagemodifier="0.8" spread="8" unskilledspread="16" combatPriority="70" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <ParticleEmitter particle="muzzleflash" particleamount="1" velocitymin="0" velocitymax="0" />
+      <Sound file="Content/Items/Weapons/ShotgunShot1.ogg" type="OnUse" range="3000" selectionmode="Random" />
+      <Sound file="Content/Items/Weapons/ShotgunShot2.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Weapons/ShotgunShot3.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Weapons/ShotgunShot4.ogg" type="OnUse" range="3000" />
+      <StatusEffect type="OnUse">
+        <Explosion range="150.0" force="5" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="8.0" />
+      </StatusEffect>
+      <RequiredItems items="shotgunammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="60" />
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="4" hideitems="true" containedstateindicatorstyle="bullet">
+      <Containable items="shotgunammo" />
+    </ItemContainer>
+    <aitarget sightrange="2000" soundrange="5000" fadeouttime="5" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+  </Item>
+  <!-- -->
+  <Item name="Viper Subcompact" identifier="frogsviperunique" category="Weapon" cargocontaineridentifier="metalcrate" tags="smallitem,weapon,gun,gunsmith,mountableweapon,smg" Scale="0.5" impactsoundtag="impact_metal_light" description="Fear the snake.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="1220" sold="false" canbespecial="false" />
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+      <Item identifier="plastic" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="0,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/smg.png" sourcerect="0,109,115,46" depth="0.55" origin="0.5,0.5" />
+    <Body width="140" height="60" density="40" />
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" holdpos="32,-18" aimpos="45,-5" handle1="-8,-18" handle2="26,-5" holdangle="-35" msg="ItemMsgPickUpSelect" />
+    <RangedWeapon reload="0.075" weapondamagemodifier="0.75" holdtrigger="true" barrelpos="60,18" spread="12" unskilledspread="40" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <ParticleEmitter particle="muzzleflash" particleamount="1" velocitymin="0" velocitymax="0" />
+      <Sound file="Content/Items/Weapons/SMGsingleShot1.ogg" type="OnUse" range="3000" selectionmode="Random" />
+      <Sound file="Content/Items/Weapons/SMGsingleShot2.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Weapons/SMGsingleShot3.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Weapons/SMGsingleShot4.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Weapons/SMGsingleShot5.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Weapons/SMGsingleShot6.ogg" type="OnUse" range="3000" />
+      <StatusEffect type="OnUse">
+        <ParticleEmitter particle="casingfirearm" particleamount="1" anglemin="90" anglemax="150" velocitymin="50" velocitymax="250" CopyEntityAngle="true" />
+        <Explosion range="150.0" force="0.5" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="12.0" />
+      </StatusEffect>
+      <!--"Use" contained magazine to spawn projectiles.-->
+      <StatusEffect type="OnUse" target="Contained">
+        <Use />
+      </StatusEffect>
+      <RequiredItems items="smgammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="80" />
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="false" containedstateindicatorslot="0" containedspritedepth="0.56" containedstateindicatorstyle="bullet">
+      <Containable items="smgammo" hide="false" itempos="15,-10" rotation="-30" />
+      <SlotIcon slotindex="1" texture="Content/UI/CampaignUIAtlas2.png" sourcerect="896,536,128,64" origin="0.45,0.5" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="flashlight" hide="false" itempos="18,-2" setactive="true" />
+      </SubContainer>
+    </ItemContainer>
+    <!--laser-->
+    <LightComponent IsOn="true" range="700" LightColor="0.3,0.7,0.0,0.6" Flicker="0.01" powerconsumption="0">
+      <StatusEffect type="Always" target="This,Character" Voltage="0.0" setvalue="true">
+        <Conditional IsDead="false" />
+      </StatusEffect>
+      <LightTexture texture="%ModDir%/Textures/laser.png" origin="-0.02, 0.5" size="1.0,0.3" />
+    </LightComponent>
+    <CustomInterface canbeselected="false" drawhudwhenequipped="true" allowuioverlap="true">
+      <GuiFrame relativesize="0.04,0.05" anchor="BottomCenter" pivot="BottomRight" relativeoffset="-0.175,0.003" style="ItemUI" />
+      <!-- -0.145,0.023 -->
+      <TickBox text=" ">
+        <StatusEffect type="OnUse" targettype="This" IsOn="true" />
+        <StatusEffect type="OnSecondaryUse" targettype="This" IsOn="false" />
+      </TickBox>
+    </CustomInterface>
+    <aitarget sightrange="2000" soundrange="4000" fadeouttime="5" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+  </Item>
+  <!-- -->
+  <Item name="Military Assault Rifle" identifier="frogsmilitaryassaultrifle" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,gunsmith,mountableweapon,assaultrifle" Scale="0.5" impactsoundtag="impact_metal_light" description="Created by the Coaliton as a defense measure against rifle-wielding separatists.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="1240" sold="false">
+      <Price storeidentifier="merchantmilitary" multiplier="0.9" minavailable="1" maxavailable="1" sold="true">
+        <Reputation faction="coalition" min="80" />
+      </Price>
+    </Price>
+    <Deconstruct time="35">
+      <Item identifier="physicorium" amount="2" />
+      <Item identifier="titaniumaluminiumalloy" amount="2" />
+      <Item identifier="rubber" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="64,128,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/rifle.png" sourcerect="0,0,182,64" depth="0.55" origin="0.5,0.5" />
+    <Body width="180" height="50" density="60" />
+    <Holdable slots="RightHand+LeftHand" controlpose="true" holdpos="45,-20" aimpos="57,-5" handle1="-30,-13" handle2="26,5" holdangle="-30">
+      <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.9" setvalue="true" />
+    </Holdable>
+    <Wearable slots="Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
+      <sprite name="Assault Rifle Worn" texture="Content/Items/Jobgear/TalentGear.png" canbehiddenbyotherwearables="false" rotation="90" inheritlimbdepth="false" depth="0.6" sourcerect="276,63,233,62" limb="Torso" scale="0.5" origin="0.5,0.8" />
+    </Wearable>
+    <RangedWeapon reload="0.15" launchimpulse="12.0" weapondamagemodifier="0.75" holdtrigger="true" barrelpos="100,20" spread="10" unskilledspread="16" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <ParticleEmitter particle="impactfirearm" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="4.0,4.0" colormultiplier="255,200,200,200" />
+      <Sound file="Content/Items/Jobgear/Security/WEAPONS_assaultRifle_1.ogg" type="OnUse" range="3000" selectionmode="Random" />
+      <Sound file="Content/Items/Jobgear/Security/WEAPONS_assaultRifle_2.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Jobgear/Security/WEAPONS_assaultRifle_3.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Jobgear/Security/WEAPONS_assaultRifle_4.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Jobgear/Security/WEAPONS_assaultRifle_5.ogg" type="OnUse" range="3000" />
+      <StatusEffect type="OnUse">
+        <ParticleEmitter particle="casingfirearm" particleamount="1" anglemin="90" anglemax="150" velocitymin="50" velocitymax="250" CopyEntityAngle="true" />
+        <Explosion range="150.0" force="1" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="12.0" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Contained">
+        <Use />
+      </StatusEffect>
+      <RequiredItems items="assaultriflemagazine,grenade" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="50" />
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="false" containedstateindicatorslot="0" containedspritedepth="0.56" containedstateindicatorstyle="bullet">
+      <Containable items="grenade" hide="false" itempos="32,4" />
+      <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="448,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="Content/UI/StatusMonitorUI.png" sourcerect="256,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="2" texture="Content/UI/StatusMonitorUI.png" sourcerect="320,448,64,64" origin="0.5,0.5" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="assaultrifleammo" hide="false" itempos="7,-7" />
+      </SubContainer>
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="flashlight" hide="false" itempos="34,-1" setactive="true" />
+      </SubContainer>
+    </ItemContainer>
+    <aitarget sightrange="2000" soundrange="4000" fadeouttime="5" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+  </Item>
+  <!-- -->
+  <Item name="Antique Revolver" identifier="frogssingleactionrevolver" category="Weapon" cargocontaineridentifier="metalcrate" tags="smallitem,weapon,gun,pistolitem,gunsmith,mountableweapon,revolver" Scale="0.5" impactsoundtag="impact_metal_light" description="An oldworld single action.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="300" sold="false" canbespecial="false" />
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+      <Item identifier="plastic" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="0,128,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/pistol.png" sourcerect="0,0,77,41" depth="0.55" origin="0.5,0.5" />
+    <Body width="72" height="40" density="50" />
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" aimpos="40,-40" handle1="-25,-7" handle2="-28,10" msg="ItemMsgPickUpSelect">
+      <!--semi-auto tag-->
+      <StatusEffect type="OnUse" target="This" ReloadTimer="1" setvalue="true">
+        <Conditional HasTag="eq used" />
+      </StatusEffect>
+    </Holdable>
+    <RangedWeapon barrelpos="29,11" spread="10" unskilledspread="30" combatPriority="70" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" origin="0.5,0.5" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <Sound file="Content/Items/Weapons/Revolver1.ogg" type="OnUse" range="3000" selectionmode="Random" />
+      <Sound file="Content/Items/Weapons/Revolver2.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Weapons/Revolver3.ogg" type="OnUse" range="3000" />
+      <ParticleEmitter particle="muzzleflash" particleamount="1" velocitymin="0" velocitymax="0" />
+      <StatusEffect type="OnUse">
+        <Explosion range="150.0" force="1.5" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="6.0" />
+      </StatusEffect>
+      <!--semi-auto-->
+      <StatusEffect type="OnUse" target="This" Tags="used" setvalue="true" />
+      <StatusEffect type="OnSecondaryUse" target="This" comparison="And" Tags="unused" setvalue="true">
+        <Conditional HasTag="eq used" />
+        <ParticleEmitter particle="tracerfirearm" particleamount="1" velocitymin="0" velocitymax="0" colormultiplier="255,255,115,175" scalemultiplier="1,0.6" />
+        <Conditional ReloadTimer="lte 0.08" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="This" comparison="And" ReloadTimer="0.08" setvalue="true">
+        <Conditional HasTag="eq used" />
+        <Conditional ReloadTimer="gt 0.08" />
+      </StatusEffect>
+      <RequiredItems items="revolverammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="40" />
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="6" hideitems="true" containedstateindicatorstyle="bullet">
+      <Containable items="revolverammo" />
+    </ItemContainer>
+    <aitarget sightrange="2000" soundrange="5000" fadeouttime="5" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+  </Item>
+  <!-- -->
+  <Item name="Shock Shield" identifier="frogsshockriotshield" category="Equipment" tags="smallitem" health="150" impactsoundtag="impact_metal_light" cargocontaineridentifier="metalcrate" damagedbyprojectiles="true" scale="1" allowasextracargo="true" description="Holds a small range discharge coil for deterrence.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="650" sold="false" canbespecial="false" />
+    <Fabricate suitablefabricators="fabricator" requiredtime="10">
+      <RequiredSkill identifier="weapons" level="50" />
+      <RequiredItem identifier="plastic" amount="2" />
+      <RequiredItem identifier="frogsshockriotshield" mincondition="0.0" />
+    </Fabricate>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="384,128,64,64" />
+    <Sprite texture="%ModDir%/Textures/misc.png" sourcerect="272,0,38,147" origin="0.5,0.5" depth="0.55" />
+    <Body width="40" height="145" density="30" />
+    <ElectricalDischarger duration="0.10" reload="4.0" ignoreuser="true" characterusable="true" raycastrange="120" range="80" rangemultiplierinwalls="1.25" outdoorsonly="false" powerconsumption="80" pickkey="Select">
+      <Attack targetimpulse="50">
+        <Affliction identifier="stun" strength="5" />
+        <Affliction identifier="burn" strength="10" />
+      </Attack>
+      <StatusEffect type="OnUse" forceplaysounds="true">
+        <sound file="Content/Items/Weapons/WEAPONS_electricalDischarge1.ogg" range="20000" selectionmode="random" />
+        <sound file="Content/Items/Weapons/WEAPONS_electricalDischarge2.ogg" range="20000" />
+        <Explosion range="500.0" camerashake="15" stun="0" force="0.0" flames="false" shockwave="false" sparks="true" underwaterbubble="false" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Contained" Condition="-20" disabledeltatime="true">
+        <RequiredItem items="mobilebattery" type="Contained" />
+      </StatusEffect>
+      <RequiredItems items="mobilebattery" type="Contained" msg="ItemMsgBatteryCellRequired" />
+    </ElectricalDischarger>
+    <RangedWeapon reload="4.0" barrelpos="118,14" combatPriority="80" spread="30" drawhudwhenequipped="true"></RangedWeapon>
+    <Holdable slots="RightHand+LeftHand" aimpos="60,-30" holdpos="45,-30" handle1="-15,-10" handle2="-15,10" controlpose="true" blocksplayers="true" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.6" setvalue="true" />
+      <StatusEffect type="OnBroken" target="This">
+        <particleemitter particle="weldspark" drawontop="true" particleamount="50" velocitymin="100" velocitymax="500" anglemin="0" anglemax="360" distancemin="0" distancemax="30" scalemin="0.1" scalemax="0.35" />
+        <Sound file="Content/Sounds/Damage/HitArmor1.ogg" range="800" />
+        <Remove />
+      </StatusEffect>
+      <StatusEffect type="OnDamaged" target="This">
+        <particleemitter particle="weldspark" drawontop="true" particleamount="5" velocitymin="100" velocitymax="500" anglemin="0" anglemax="360" distancemin="0" distancemax="20" scalemin="0.1" scalemax="0.35" />
+        <Sound file="Content/Sounds/Damage/HitArmor1.ogg" range="800" />
+        <!-- an invisible explosion to make the user "flinch" -->
+        <Explosion range="100.0" force="1" showeffects="false" camerashake="1.0" />
+      </StatusEffect>
+    </Holdable>
+    <Wearable slots="Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
+      <sprite name="Shock Shield Worn" canbehiddenbyotherwearables="false" texture="%ModDir%/Textures/misc.png" sourcerect="272,0,38,147" rotation="180" inheritlimbdepth="true" depth="0.6" limb="Torso" ignorelimbscale="true" scale="1" origin="-0.2,0.5" />
+    </Wearable>
+    <ItemContainer itemrotation="90" capacity="1" maxstacksize="1" hideitems="false" itempos="10,8" containedspritedepth="0.56" containedstateindicatorstyle="battery">
+      <SlotIcon slotindex="0" texture="Content/UI/WeaponUI.png" sourcerect="64,961,32,22" origin="0.5,0.45" />
+      <Containable items="mobilebattery">
+        <StatusEffect type="OnContaining" targettype="This" Voltage="1.0" setvalue="true" />
+      </Containable>
+    </ItemContainer>
+  </Item>
+  <!-- -->
+  <Item name="Moloch Knife" identifier="frogslongdivingknife" category="Weapon" Tags="smallitem,weapon,gunsmith,mountableweapon" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True" description="A large serrated blade designed for cutting through tough shell.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="560" sold="false" canbespecial="false" />
+    <Deconstruct time="10">
+      <Item identifier="iron" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="64,320,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/melee.png" sourcerect="0,0,78,15" depth="0.55" origin="0.5,0.5" />
+    <Body width="65" height="15" density="80" />
+    <MeleeWeapon slots="Any,RightHand,LeftHand" aimpos="50,0" handle1="-13,0" holdangle="30" reload="0.75" range="50" combatPriority="25" msg="ItemMsgPickUpSelect">
+      <Attack targetimpulse="2" severlimbsprobability="0.25" itemdamage="10" structuredamage="10" structuresoundtype="StructureSlash">
+        <Affliction identifier="lacerations" strength="13" />
+        <Affliction identifier="bleeding" strength="20" />
+        <Affliction identifier="stun" strength="0.2" />
+        <StatusEffect type="OnUse" target="UseTarget">
+          <Sound file="Content/Sounds/Damage/LimbSlash1.ogg" selectionmode="random" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash2.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash3.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash4.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash5.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash6.ogg" range="500" />
+        </StatusEffect>
+      </Attack>
+    </MeleeWeapon>
+    <aitarget sightrange="500" soundrange="250" fadeouttime="1" />
+    <Quality>
+      <QualityStat stattype="StrikingPowerMultiplier" value="0.1" />
+    </Quality>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+  </Item>
+  <!-- -->
+  <Item name="Katana" identifier="frogskatana" category="Weapon" Tags="smallitem,weapon,gunsmith,mountableweapon" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True" description="Given to prestigious members of the coalition.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
+    <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="1820" sold="false">
+      <Price storeidentifier="merchantmilitary" multiplier="0.9" minavailable="1" maxavailable="1" sold="false">
+        <Reputation faction="coalition" min="100" />
+      </Price>
+    </Price>
+    <Deconstruct time="10">
+      <Item identifier="iron" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="128,128,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/melee.png" sourcerect="0,46,183,19" depth="0.55" origin="0.5,0.5" />
+    <Body width="65" height="15" density="50" />
+    <Wearable slots="Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
+      <sprite name="Katana Worn" texture="%ModDir%/Textures/melee.png" canbehiddenbyotherwearables="false" rotation="90" inheritlimbdepth="false" depth="0.51" sourcerect="0,67,183,19" limb="Torso" scale="0.5" origin="0.5,2.15" />
+    </Wearable>
+    <MeleeWeapon slots="RightHand+LeftHand" aimpos="50,10" handle1="-33,0" handle2="-36,4" holdangle="60" reload="1" range="180" combatPriority="70" msg="ItemMsgPickUpSelect">
+      <Attack targetimpulse="2" severlimbsprobability="0.5" itemdamage="16" structuredamage="4" structuresoundtype="StructureSlash">
+        <Affliction identifier="lacerations" strength="30" />
+        <Affliction identifier="bleeding" strength="12" />
+        <Affliction identifier="stun" strength="0.2" />
+        <StatusEffect type="OnUse" target="UseTarget">
+          <Sound file="Content/Sounds/Damage/LimbSlash1.ogg" selectionmode="random" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash2.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash3.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash4.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash5.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash6.ogg" range="500" />
+        </StatusEffect>
+      </Attack>
+    </MeleeWeapon>
+    <aitarget sightrange="500" soundrange="250" fadeouttime="1" />
+    <Quality>
+      <QualityStat stattype="StrikingPowerMultiplier" value="0.1" />
+    </Quality>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+  </Item>
+  <!-- -->
+  <Item name="The Quick-Med" identifier="frogsburstsyringegun" category="Equipment,Medical,Weapon" cargocontaineridentifier="metalcrate" tags="smallitem,gun,mountableweapon" scale="0.5" impactsoundtag="impact_metal_light" description="Patent pending.">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="900" sold="false" canbespecial="false" />
+    <Deconstruct time="10">
+      <Item identifier="aluminium" />
+      <Item identifier="plastic" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="128,320,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/misc.png" sourcerect="116,192,149,71" depth="0.7" origin="0.5,0.5" />
+    <Body width="90" radius="40" density="25" />
+    <Holdable slots="RightHand+LeftHand,Any" controlpose="true" aimpos="30,-20" handle1="0,-7" handle2="55, 20" msg="ItemMsgPickUpSelect" />
+    <RangedWeapon reload="0.1" barrelpos="71,30" spread="0" unskilledspread="10" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <Sound file="Content/Items/Weapons/SyringeGun1.ogg" type="OnUse" />
+      <Sound file="Content/Items/Weapons/SyringeGun2.ogg" type="OnUse" />
+      <RequiredItems items="syringe" type="Contained" msg="ItemMsgSyringeRequired" />
+      <RequiredSkill identifier="weapons" level="15" />
+      <RequiredSkill identifier="medical" level="30" />
+    </RangedWeapon>
+    <ItemContainer capacity="3" maxstacksize="1" itempos="0,25" itemrotation="-90" hideitems="false" containedstateindicatorstyle="syringe">
+      <Containable items="syringe" />
+    </ItemContainer>
+    <aitarget sightrange="0" soundrange="0" />
+  </Item>
+  <!-- -->
+  <Item name="Paralyzant Sprayer" identifier="frogsparalyzantsprayer" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light" allowasextracargo="true" description="Mixes seawater with welding fuel to produce an quickly subsiding anesthetic.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="1800" sold="false" canbespecial="false" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="128,192,64,64" />
+    <Sprite texture="%ModDir%/Textures/misc.png" sourcerect="0,192,113,74" depth="0.55" origin="0.5,0.5" />
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+      <Item identifier="plastic" />
+    </Deconstruct>
+    <Body width="150" height="77" density="25" />
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" aimpos="50,0" handle1="-55,-20" handle2="-10,-10" msg="ItemMsgPickUpSelect" />
+    <RepairTool firedamage="0.0" structurefixamount="0.0" usablein="Water" range="200" barrelpos="35,10" fireprobability="0.0" repairmultiple="true" repairthroughwalls="false" repairthroughholes="true" combatpriority="90" spread="25" unskilledspread="25">
+      <RequiredItems items="weldingfueltank" type="Contained" msg="ItemMsgWeldingFuelRequired" />
+      <ParticleEmitter particle="paralyzantmist" particlespersecond="20" anglemin="0" anglemax="0" velocitymin="100" velocitymax="150" highqualitycollisiondetection="true" />
+      <ParticleEmitter particle="bubbles" particlespersecond="10" anglemin="-10" anglemax="10" scalemin="0.3" scalemax="0.7" velocitymin="5" velocitymax="100" copyentityangle="true" />
+      <sound file="Content/Items/Weapons/FlameThrowerLoop.ogg" type="OnUse" range="500.0" loop="true" />
+      <!-- smoke when usage fails (e.g. out of water) -->
+      <StatusEffect type="OnFailure" target="UseTarget">
+        <ParticleEmitter particle="fleshsmoke" particlespersecond="2" anglemin="-10" anglemax="10" scalemin="1" scalemax="1.5" velocitymin="0" velocitymax="2" copyentityangle="true" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" targettype="Contained" targets="weldingfueltank" Condition="-20.0" />
+      <StatusEffect type="OnUse" target="Limb">
+        <Affliction identifier="stun" amount="4" />
+      </StatusEffect>
+      <RequiredSkill identifier="weapons" level="30" />
+    </RepairTool>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="21,-36" containedspritedepth="0.56" containedstateindicatorstyle="tank">
+      <Containable items="weldingtoolfuel,oxygensource" />
+    </ItemContainer>
+    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+  <!-- -->
+  <Item name="Surf-Shark Custom" identifier="frogsracingscooter" category="Diving,Equipment" Tags="smallitem,provocative,scooter" cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light" isshootable="true" requireaimtouse="True" description="Uses an independent combustion engine to significantly increase propulsion.">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="850" sold="false" canbespecial="false" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="320,320,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/misc.png" depth="0.55" sourcerect="282,279,140,102" />
+    <Body width="120" height="60" density="10.2" />
+    <Holdable slots="Any,RightHand+LeftHand" aimpos="90,0" handle1="-35,32" handle2="-27,34" msg="ItemMsgPickUpSelect" holdangle="-10">
+      <LightComponent LightColor="220,255,150,200" range="500" powerconsumption="10" IsOn="true">
+        <LightTexture texture="Content/Lights/lightcone.png" origin="-0.01, 0.5" size="1.0,1.0" />
+        <Upgrade gameversion="1.1.2.0" powerconsumption="10" />
+      </LightComponent>
+      <!-- activates the light when holding aim -->
+      <StatusEffect type="OnSecondaryUse" target="This" voltage="1.0" setvalue="true">
+        <RequiredItem items="mobilebattery" type="Contained" />
+      </StatusEffect>
+      <!-- Battery drain when using the light, adds up with propulsion -->
+      <StatusEffect type="OnSecondaryUse" target="Contained" Condition="-0.05" />
+    </Holdable>
+    <Propulsion force="320" usablein="water" particles="bubbles">
+      <RequiredItems items="mobilebattery" type="Contained" msg="ItemMsgBatteryCellRequired" />
+      <RequiredItems items="weldingfueltank" type="Contained" msg="ItemMsgWeldingFuelRequired" />
+      <RequiredItems items="oxygensource" type="Contained" msg="ItemMsgOxygenTankRequired" />
+      <StatusEffect type="OnUse" target="Contained" Condition="-1.2">
+        <RequiredItem items="mobilebattery" type="Contained" msg="ItemMsgBatteryCellRequired" />
+        <RequiredItem items="weldingfueltank" type="Contained" msg="ItemMsgWeldingFuelRequired" />
+        <RequiredItem items="oxygensource" type="Contained" msg="ItemMsgOxygenTankRequired" />
+      </StatusEffect>
+      <sound file="Content/Items/Diving/ScooterLoop.ogg" type="OnUse" range="500.0" loop="true" />
+    </Propulsion>
+    <ItemContainer capacity="1" maxstacksize="1" slotsperrow="1" containedstateindicatorslot="0" hideitems="true" containedstateindicatorstyle="battery">
+      <Containable items="mobilebattery" />
+      <SlotIcon slotindex="0" texture="Content/UI/WeaponUI.png" sourcerect="64,961,32,22" origin="0.5,0.45" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="weldingfueltank" />
+      </SubContainer>
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="oxygentank" />
+      </SubContainer>
+    </ItemContainer>
+    <AiTarget soundrange="3000" maxsightrange="3000" />
+  </Item>
+  <!-- -->
+  <Item name="All-In-One" identifier="frogshandheldPDA" category="Equipment" Tags="smallitem,sonar,provocative" allowasextracargo="true" cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light" description="Portrays all relevant information about a submarine.">
+    <PreferredContainer primary="engcab" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="720" sold="false" canbespecial="false" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="384,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/misc.png" sourcerect="315,0,34,26" depth="0.55" origin="0.5,0.5" />
+    <Body width="32" height="35" density="25" />
+    <AiTarget sight="500" staticsight="true" />
+    <Holdable slots="Any,RightHand,LeftHand" holdangle="30" handle1="-10,0" msg="ItemMsgPickUpSelect" />
+    <MiniMap enableitemfinder="true" enablehullstatus="true" enablehullcondition="true" drawhudwhenequipped="true" displaybordersize="-0.1" characterusable="false" allowuioverlap="true">
+      <GuiFrame relativesize="0.4,0.4" anchor="CenterRight" relativeoffset="0.05,-0.01" style="ItemUI" />
+    </MiniMap>
+  </Item>
+  <!-- -->
+  <Item name="Mabuguren" focusonselected="true" offsetonselected="500" identifier="frogsniperrifle" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,gunsmith,mountableweapon,rifle" Scale="0.5" impactsoundtag="impact_metal_light" description="Contains an advanced barrel that conserves velocity. Named after the inventor.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="1020" sold="false" canbespecial="false" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="384,320,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/rifle.png" sourcerect="0,208,218,56" depth="0.55" origin="0.5,0.25" />
+    <Body width="220" height="50" density="25" />
+    <Holdable slots="Any,RightHand+LeftHand" focusonselected="true" offsetonselected="500" controlpose="true" holdpos="40,-10" aimpos="55,5" handle1="-25,-16" handle2="26,0" holdangle="-40" msg="ItemMsgPickUpSelect" />
+    <RangedWeapon barrelpos="100,0" reload="2" reloadnoskill="3" reloadskillrequirement="60" weapondamagemodifier="1.2" spread="0" unskilledspread="0" combatPriority="70" drawhudwhenequipped="true" crosshairscale="0.6">
+      <Crosshair texture="%ModDir%/Textures/scope.png" sourcerect="0,0,7373,4032" />
+      <CrosshairPointer texture="%ModDir%/Textures/empty.png" sourcerect="0,0,64,64" />
+      <ParticleEmitter particle="muzzleflash" particleamount="1" velocitymin="0" velocitymax="0" />
+      <Sound file="Content/Items/Weapons/WEAPON_rifleShot1.ogg" type="OnUse" range="3000" selectionmode="Random" />
+      <Sound file="Content/Items/Weapons/WEAPON_rifleShot2.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Weapons/WEAPON_rifleShot3.ogg" type="OnUse" range="3000" />
+      <StatusEffect type="OnUse">
+        <Explosion range="150.0" force="2.0" shockwave="false" smoke="false" flash="true" sparks="false" flames="false" underwaterbubble="false" camerashake="2.0" />
+      </StatusEffect>
+      <!-- Cocking sound-->
+      <StatusEffect type="OnUse" delay="0.7" target="Character">
+        <ParticleEmitter particle="casingfirearm" particleamount="1" anglemin="90" anglemax="150" velocitymin="50" velocitymax="250" CopyEntityAngle="true" />
+        <Conditional skillrequirement="true" weapons="gte 60" />
+        <Sound file="%ModDir%/Sounds/riflereload.ogg" type="OnUse" range="3000" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" delay="1" target="Character">
+        <ParticleEmitter particle="casingfirearm" particleamount="1" anglemin="90" anglemax="150" velocitymin="50" velocitymax="250" CopyEntityAngle="true" />
+        <Conditional skillrequirement="true" weapons="lt 60" />
+        <Sound file="%ModDir%/Sounds/riflereload.ogg" type="OnUse" range="3000" />
+      </StatusEffect>
+      <RequiredItems items="rifleammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="60" />
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="4" hideitems="false" containedstateindicatorstyle="bullet" containedstateindicatorslot="0" containedspritedepth="0.56">
+      <Containable items="rifleammo" hide="true" />
+      <SlotIcon slotindex="0" texture="Content/UI/ContainerIndicators.png" sourcerect="1,62,120,29" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="Content/UI/CampaignUIAtlas2.png" sourcerect="896,536,128,64" origin="0.45,0.5" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="flashlight" hide="false" itempos="30,-3" setactive="true" />
+      </SubContainer>
+    </ItemContainer>
+    <aitarget sightrange="3000" soundrange="5000" fadeouttime="5" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+  </Item>
+  <!-- separatist -->
+  <!-- -->
+  <Item name="Deadeye Bullpup" identifier="frogsbullpupassaultrifle" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,gunsmith,mountableweapon,assaultrifle" Scale="0.5" impactsoundtag="impact_metal_light" description="Incredibly accurate.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
+    <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
+    <Price baseprice="1600" sold="false">
+      <Price storeidentifier="merchantmilitary" multiplier="1.2" minavailable="1" maxavailable="3" sold="true">
+        <Reputation faction="separatists" min="90" />
+      </Price>
+    </Price>
+    <Deconstruct time="35">
+      <Item identifier="physicorium" amount="2" />
+      <Item identifier="titaniumaluminiumalloy" amount="2" />
+      <Item identifier="rubber" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="64,192,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/rifle.png" sourcerect="0,66,181,70" depth="0.55" origin="0.5,0.5" />
+    <Body width="220" height="50" density="70" />
+    <Holdable slots="RightHand+LeftHand" controlpose="true" holdpos="45,-20" aimpos="57,-5" handle1="-20,-10" handle2="26,10" holdangle="-30">
+      <!--semi-auto tag-->
+      <StatusEffect type="OnUse" target="This" ReloadTimer="1" setvalue="true">
+        <Conditional HasTag="eq used" />
+      </StatusEffect>
+    </Holdable>
+    <Wearable slots="Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
+      <sprite name="Assault Rifle Worn" texture="Content/Items/Jobgear/TalentGear.png" canbehiddenbyotherwearables="false" rotation="90" inheritlimbdepth="false" depth="0.6" sourcerect="276,63,233,62" limb="Torso" scale="0.5" origin="0.5,0.8" />
+    </Wearable>
+    <RangedWeapon reload="0.24" holdtrigger="true" barrelpos="100,18" spread="1" unskilledspread="8" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.12">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="%ModDir%/Textures/empty.png" sourcerect="0,0,64,64" />
+      <Sound file="Content/Items/Jobgear/Security/WEAPONS_assaultRifle_1.ogg" type="OnUse" range="3000" selectionmode="Random" />
+      <Sound file="Content/Items/Jobgear/Security/WEAPONS_assaultRifle_2.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Jobgear/Security/WEAPONS_assaultRifle_3.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Jobgear/Security/WEAPONS_assaultRifle_4.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Jobgear/Security/WEAPONS_assaultRifle_5.ogg" type="OnUse" range="3000" />
+      <ParticleEmitter particle="impactfirearm" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="4.0,4.0" colormultiplier="255,200,200,200" />
+      <RequiredItems items="assaultrifleammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <StatusEffect type="OnUse">
+        <ParticleEmitter particle="casingfirearm" particleamount="1" anglemin="90" anglemax="150" velocitymin="50" velocitymax="250" CopyEntityAngle="true" />
+        <Explosion range="150.0" force="1" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="12.0" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Contained">
+        <Use />
+      </StatusEffect>
+      <RequiredSkill identifier="weapons" level="60" />
+      <!--semi-auto-->
+      <StatusEffect type="OnUse" target="This" Tags="used" setvalue="true" />
+      <StatusEffect type="OnSecondaryUse" target="This" comparison="And" Tags="unused" setvalue="true">
+        <Conditional HasTag="eq used" />
+        <ParticleEmitter particle="tracerfirearm" particleamount="1" velocitymin="0" velocitymax="0" colormultiplier="255,255,115,175" scalemultiplier="1,0.6" />
+        <Conditional ReloadTimer="lte 0.12" />
+      </StatusEffect>
+      <StatusEffect type="OnSecondaryUse" target="This" comparison="And" ReloadTimer="0.12" setvalue="true">
+        <Conditional HasTag="eq used" />
+        <Conditional ReloadTimer="gt 0.12" />
+      </StatusEffect>
+      <!--end-->
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="-60,-12" containedspritedepth="0.56" containedstateindicatorslot="0" containedstateindicatorstyle="bullet">
+      <Containable items="assaultrifleammo" />
+      <SlotIcon slotindex="1" texture="Content/UI/CampaignUIAtlas2.png" sourcerect="896,536,128,64" origin="0.45,0.5" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="flashlight" hide="false" itempos="30,0" setactive="true" />
+      </SubContainer>
+    </ItemContainer>
+    <aitarget sightrange="2000" soundrange="4000" fadeouttime="5" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+  </Item>
+  <!-- -->
+  <Item name="Magnetic-Feed Autoshotgun" identifier="frogscompactautoshotgun" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,gunsmith,mountableweapon,shotgun" Scale="0.62" impactsoundtag="impact_metal_light" description="Designed for quickly loading many shells during firing.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
+    <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
+    <Price baseprice="1400" sold="false" canbespecial="false" />
+    <Deconstruct time="30">
+      <Item identifier="ballisticfiber" />
+      <Item identifier="physicorium" amount="2" />
+      <Item identifier="titaniumaluminiumalloy" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="64,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/shotgun.png" sourcerect="0,37,120,74" depth="0.55" origin="0.5,0.5" />
+    <Body width="150" height="40" density="100" />
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" holdpos="40,-20" aimpos="48,-20" handle1="-12,0" handle2="20,5" holdangle="-20" msg="ItemMsgPickUpSelect" />
+    <RangedWeapon barrelpos="52,22" weapondamagemodifier="0.9" spread="0.5" unskilledspread="5" combatPriority="80" reload="0.45" holdtrigger="true" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <ParticleEmitter particle="muzzleflash" particleamount="1" velocitymin="0" velocitymax="0" />
+      <Sound file="Content/Items/Jobgear/Security/WEAPONS_autoShotgun.ogg" type="OnUse" range="3000" volume="2" selectionmode="Random" />
+      <Sound file="Content/Items/Jobgear/Security/WEAPONS_autoShotgun_1.ogg" type="OnUse" range="3000" volume="2" />
+      <Sound file="Content/Items/Jobgear/Security/WEAPONS_autoShotgun_2.ogg" type="OnUse" range="3000" volume="2" />
+      <Sound file="Content/Items/Jobgear/Security/WEAPONS_autoShotgun_3.ogg" type="OnUse" range="3000" volume="2" />
+      <StatusEffect type="OnUse">
+        <ParticleEmitter particle="casingfirearm" particleamount="1" colormultiplier="0.5,0.5,0.5,1" ScaleMultiplier="1.5,1.5" anglemin="90" anglemax="150" velocitymin="50" velocitymax="250" CopyEntityAngle="true" />
+        <Explosion range="150.0" force="2" shockwave="false" smoke="false" flash="true" sparks="false" flames="false" underwaterbubble="false" camerashake="6.0" />
+      </StatusEffect>
+      <RequiredItems items="shotgunammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="70" />
+      <!-- reload speed up -->
+      <StatusEffect type="OnUse" target="this" reload="-0.05" stackable="true" setvalue="false" disabledeltatime="true">
+        <Conditional Reload="gt 0.31" />
+      </StatusEffect>
+      <StatusEffect type="Always" target="this" reload="0.0002" stackable="true" disabledeltatime="true" setvalue="false">
+        <Conditional Reload="lt 0.45" />
+      </StatusEffect>
+      <!-- end -->
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="7" itempos="15,18" iteminterval="0,-7" hideitems="false" containedstateindicatorslot="0" containedstateindicatorstyle="bullet" ShowTotalStackCapacityInContainedStateIndicator="true" containedspritedepths="0.551,0.552,0.553,0.554,0.555,0.556,0.557,0.558,0.559,0.560,0.561,0.562">
+      <Containable items="shotgunammo" />
+      <SlotIcon slotindex="1" texture="Content/UI/CampaignUIAtlas2.png" sourcerect="896,536,128,64" origin="0.45,0.5" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="flashlight" hide="false" itempos="26,4" setactive="true" />
+      </SubContainer>
+    </ItemContainer>
+    <aitarget sightrange="3000" soundrange="5000" fadeouttime="5" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+  </Item>
+  <!-- -->
+  <Item name="Black Pirahna" identifier="frogspirahna" category="Weapon" cargocontaineridentifier="metalcrate" tags="smallitem,weapon,gun,pistolitem,gunsmith,mountableweapon,smg" Scale="0.5" impactsoundtag="impact_metal_light" description="The serial number has been filed off.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
+    <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <Price baseprice="1000" sold="false">
+      <Price storeidentifier="merchantmilitary" multiplier="1.2" minavailable="1" maxavailable="3" sold="true">
+        <Reputation faction="separatists" min="70" />
+      </Price>
+    </Price>
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+      <Item identifier="plastic" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="64,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/smg.png" sourcerect="0,157,88,38" depth="0.55" origin="0.5,0.5" />
+    <Body width="88" height="40" density="25" />
+    <Holdable msg="ItemMsgPickUpSelect" slots="Any,RightHand,LeftHand" controlpose="true" aimpos="80,15" handle1="-36,-15" handle2="-36,-15" />
+    <RangedWeapon reload="0.13" weapondamagemodifier="0.6" barrelpos="42,8" spread="4" unskilledspread="20" holdtrigger="false" combatPriority="60" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <Sound file="Content/Sounds/Impact/SoftImpact1.ogg" type="OnUse" range="600" volume="0.8" selectionmode="Random" />
+      <Sound file="Content/Sounds/Impact/SoftImpact2.ogg" type="OnUse" range="600" volume="0.8" />
+      <Sound file="Content/Sounds/Impact/SoftImpact3.ogg" type="OnUse" range="600" volume="0.8" />
+      <ParticleEmitter particle="swirlysmoke" particleamount="1" velocitymin="0" velocitymax="0" />
+      <StatusEffect type="OnUse">
+        <ParticleEmitter particle="casingfirearm" particleamount="1" anglemin="90" anglemax="150" velocitymin="50" velocitymax="250" CopyEntityAngle="true" />
+        <Explosion range="10.0" force="8" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="6.0" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Contained">
+        <Use />
+      </StatusEffect>
+      <RequiredItems items="smgammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="50" />
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itemrotation="0" containedstateindicatorstyle="bullet" containedspritedepth="0.551">
+      <Containable items="smgammo" itempos="-2,-8" rotation="-5" />
+    </ItemContainer>
+    <aitarget sightrange="150" soundrange="300" fadeouttime="5" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+  </Item>
+  <!-- -->
+  <Item name="Thresher" identifier="frogssmallboreunique" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,gunsmith,mountableweapon,revolver" Scale="0.5" impactsoundtag="impact_metal_light" description="A custom assault rifle, belt-fed and retooled to use 38. caliber.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
+    <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
+    <Price baseprice="1400" sold="false" canbespecial="false" />
+    <Deconstruct time="35">
+      <Item identifier="physicorium" amount="2" />
+      <Item identifier="titaniumaluminiumalloy" amount="2" />
+      <Item identifier="rubber" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="64,256,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/rifle.png" sourcerect="0,138,190,63" depth="0.55" origin="0.5,0.5" />
+    <Body width="220" height="50" density="75" />
+    <Holdable slots="RightHand+LeftHand" controlpose="true" holdpos="45,-40" aimpos="57,-20" handle1="-35,-10" handle2="26,10" holdangle="-30" />
+    <Wearable slots="Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
+      <sprite name="Assault Rifle Worn" texture="Content/Items/Jobgear/TalentGear.png" canbehiddenbyotherwearables="false" rotation="90" inheritlimbdepth="false" depth="0.6" sourcerect="276,63,233,62" limb="Torso" scale="0.5" origin="0.5,0.8" />
+    </Wearable>
+    <RangedWeapon reload="0.15" weapondamagemodifier="0.75" holdtrigger="true" barrelpos="110,22" spread="3" unskilledspread="12" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <ParticleEmitter particle="impactfirearm" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="2.0,2.0" colormultiplier="255,200,200,200" />
+      <Sound file="Content/Items/Weapons/Revolver1.ogg" type="OnUse" range="3000" selectionmode="Random" />
+      <Sound file="Content/Items/Weapons/Revolver2.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Weapons/Revolver3.ogg" type="OnUse" range="3000" />
+      <StatusEffect type="OnUse">
+        <ParticleEmitter particle="casingfirearm" particleamount="1" anglemin="90" anglemax="150" velocitymin="50" velocitymax="250" CopyEntityAngle="true" />
+        <Explosion range="150.0" force="1.5" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="12.0" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Character" disabledeltatime="true" comparison="and">
+        <Conditional skillrequirement="true" weapons="lt 65" />
+        <Conditional recoilstabilized="lte 0" />
+        <Affliction identifier="stun" strength="0.08" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Character" disabledeltatime="true" comparison="and">
+        <Conditional skillrequirement="true" weapons="lt 40" />
+        <Conditional recoilstabilized="lte 0" />
+        <Affliction identifier="stun" strength="0.2" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Character" disabledeltatime="true" comparison="and">
+        <Conditional skillrequirement="true" weapons="lt 20" />
+        <Conditional recoilstabilized="lte 0" />
+        <Affliction identifier="stun" strength="0.5" />
+      </StatusEffect>
+      <RequiredItems items="revolverammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="50" />
+    </RangedWeapon>
+    <ItemContainer capacity="4" maxstacksize="12" hideitems="false" containedspritedepth="0.56" containedstateindicatorslot="0" containedstateindicatorstyle="bullet" ShowTotalStackCapacityInContainedStateIndicator="true">
+      <Containable items="revolverammo" hide="true" />
+      <SlotIcon slotindex="4" texture="Content/UI/CampaignUIAtlas2.png" sourcerect="896,536,128,64" origin="0.45,0.5" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="flashlight" hide="false" itempos="34,4" setactive="true" />
+      </SubContainer>
+    </ItemContainer>
+    <aitarget sightrange="2000" soundrange="4000" fadeouttime="5" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+  </Item>
+  <!-- -->
+  <Item name="Hades Lens" identifier="frogshadessmg" category="Weapon" cargocontaineridentifier="metalcrate" tags="smallautoweapon,smallitem,weapon,gun,gunsmith,mountableweapon,smg" Scale="0.5" impactsoundtag="impact_metal_light" description="The devil's gaze reveals all.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
+    <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
+    <Price baseprice="1350" sold="false" canbespecial="false" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="0,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/smg.png" sourcerect="0,0,135,49" depth="0.55" origin="0.5,0.5" />
+    <Body width="140" height="60" density="25" />
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" holdpos="40,-10" aimpos="45,5" handle1="-22,-20" handle2="26,5" holdangle="-35" msg="ItemMsgPickUpSelect" />
+    <RangedWeapon reload="0.21" weapondamagemodifier="1.0" penetration="0.40" holdtrigger="true" barrelpos="64,9" spread="6" unskilledspread="14" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="%ModDir%/Textures/dot.png" sourcerect="0,0,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <ParticleEmitter particle="muzzleflash" particleamount="1" velocitymin="0" velocitymax="0" />
+      <Sound file="Content/Items/Weapons/SMGsingleShot1.ogg" type="OnUse" range="3000" selectionmode="Random" />
+      <Sound file="Content/Items/Weapons/SMGsingleShot2.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Weapons/SMGsingleShot3.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Weapons/SMGsingleShot4.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Weapons/SMGsingleShot5.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Weapons/SMGsingleShot6.ogg" type="OnUse" range="3000" />
+      <StatusEffect type="OnUse">
+        <ParticleEmitter particle="casingfirearm" particleamount="1" anglemin="90" anglemax="150" velocitymin="50" velocitymax="250" CopyEntityAngle="true" />
+        <Explosion range="150.0" force="1.5" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="12.0" />
+      </StatusEffect>
+      <!--"Use" contained magazine to spawn projectiles.-->
+      <StatusEffect type="OnUse" target="Contained">
+        <Use />
+      </StatusEffect>
+      <RequiredItems items="smgammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="50" />
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="false" containedstateindicatorslot="0" containedstateindicatorstyle="bullet" containedspritedepth="0.56">
+      <Containable items="smgammo" hide="false" itempos="6.5,-10" rotation="-30" />
+      <SlotIcon slotindex="1" texture="Content/UI/CampaignUIAtlas2.png" sourcerect="896,536,128,64" origin="0.45,0.5" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="flashlight" hide="false" itempos="22,-1" setactive="true" />
+      </SubContainer>
+    </ItemContainer>
+    <StatusHUD drawhudwhenequipped="true" overlaycolor="176,60,0,120" range="3000" thermalgoggles="true" showdeadcharacters="false" showtexts="true" />
+    <aitarget sightrange="2000" soundrange="4000" fadeouttime="5" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+  </Item>
+  <!-- -->
+  <Item name="Heavy Fissile Accelerator" identifier="frogsheavynucleargun" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,mountableweapon,hazardcontainment" Scale="0.5" impactsoundtag="impact_metal_heavy" description="The result of a secret research project.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
+    <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
+    <Price baseprice="1800" sold="false" canbespecial="false" />
+    <Deconstruct time="10">
+      <Item identifier="copper" />
+      <Item identifier="plastic" />
+      <Item identifier="lead" />
+      <Item identifier="titaniumaluminiumalloy" />
+      <Item identifier="fulgurium" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="192,192,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/misc.png" sourcerect="0,0,243,66" depth="0.55" origin="0.5,0.5" />
+    <Body width="238" height="63" density="70" />
+    <Holdable slots="RightHand+LeftHand" controlpose="true" holdpos="60,-30" holdangle="-10" aimpos="60,-30" handle1="-112,12" handle2="24,8">
+      <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.7" setvalue="true" />
+    </Holdable>
+    <Wearable slots="Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
+      <sprite name="Nuclear Gun Worn" texture="%ModDir%/Textures/misc.png" sourcerect="0,0,243,66" canbehiddenbyotherwearables="false" rotation="90" inheritlimbdepth="false" depth="0.6" limb="Torso" scale="0.5" origin="0.4,1.2" />
+    </Wearable>
+    <RangedWeapon reload="0.8" weapondamagemodifier="2.0" holdtrigger="true" barrelpos="96,-13" spread="0" unskilledspread="10" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2" maxchargetime="1.87">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <ParticleEmitter particle="FlareBubbles" scalemin="1.4" scalemax="1.8" particleamount="14" anglemin="0" anglemax="360" velocitymin="0" velocitymax="50" />
+      <ParticleEmitter particle="GlowDot" scalemin="4.0" scalemax="4.0" particleamount="20" anglemin="0" anglemax="360" velocitymin="0" velocitymax="0" colormultiplier="10,235,195,255" />
+      <ParticleEmitterCharge particle="chargenucleargun" particlespersecond="60" scalemultiplier="1.25,1.25" scalemin="1.0" scalemax="1.25" anglemin="0" anglemax="359" />
+      <Sound file="Content/Items/Jobgear/Engineer/WEAPONS_rapidFissileAccelerator.ogg" type="OnUse" range="3000" selectionmode="Random" />
+      <Sound file="Content/Items/Jobgear/Engineer/WEAPONS_rapidFissileAccelerator2.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Jobgear/Engineer/WEAPONS_rapidFissileAccelerator3.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Jobgear/Engineer/WEAPONS_rapidFissileAccelerator4.ogg" type="OnUse" range="3000" />
+      <ChargeSound file="Content/Items/Jobgear/Engineer/WEAPONS_rapidFissileAcceleratorStartLoop.ogg" range="3000" />
+      <StatusEffect type="OnUse">
+        <Explosion range="250.0" force="5" shockwave="false" smoke="false" flash="true" sparks="false" flames="false" underwaterbubble="false" camerashake="12.0" />
+      </StatusEffect>
+      <!-- recoil -->
+      <StatusEffect type="OnUse" target="Character" disabledeltatime="true" comparison="and">
+        <Conditional skillrequirement="true" weapons="lt 80" />
+        <Conditional recoilstabilized="lte 0" />
+        <Affliction identifier="stun" strength="0.2" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Character" disabledeltatime="true" comparison="and">
+        <Conditional skillrequirement="true" weapons="lt 60" />
+        <Conditional recoilstabilized="lte 0" />
+        <Affliction identifier="stun" strength="0.5" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Character" disabledeltatime="true" comparison="and">
+        <Conditional skillrequirement="true" weapons="lt 30" />
+        <Conditional recoilstabilized="lte 0" />
+        <Affliction identifier="stun" strength="1" />
+      </StatusEffect>
+      <!-- end -->
+      <StatusEffect type="OnUse" target="Contained" Condition="-8.4" targetslot="0" disabledeltatime="true" />
+      <StatusEffect type="OnUse" target="Contained">
+        <Use />
+      </StatusEffect>
+      <RequiredItems items="reactorfuel" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="25" />
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="-40,3" containedstateindicatorslot="0" containedspritedepth="0.56" containedstateindicatorstyle="tank">
+      <Containable items="reactorfuel" rotation="90" />
+      <SlotIcon slotindex="1" texture="Content/UI/CampaignUIAtlas2.png" sourcerect="896,536,128,64" origin="0.45,0.5" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="flashlight" hide="false" itempos="30,-2" setactive="true" />
+      </SubContainer>
+    </ItemContainer>
+    <aitarget sightrange="3000" soundrange="5000" fadeouttime="5" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+  </Item>
+  <!-- -->
+  <Item name="Incinerator" identifier="frogsincendiumflamer" category="Weapon" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light" description="Requires tanks of incendium to function.">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
+    <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
+    <Price baseprice="960" sold="false" canbespecial="false" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="320,256,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/misc.png" sourcerect="0,329,144,74" depth="0.55" origin="0.5,0.5" />
+    <Body width="150" height="77" density="25" />
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" aimpos="50,0" handle1="-62,-16" handle2="-11,-6" msg="ItemMsgPickUpSelect" />
+    <RepairTool firedamage="40.0" structurefixamount="0.0" range="500" barrelpos="24,16" fireprobability="0.4" repairmultiple="true" repairthroughwalls="false" repairthroughholes="true" combatpriority="90" spread="25" unskilledspread="25">
+      <RequiredItems items="incendiumfueltank" type="Contained" msg="ItemMsgWeldingFuelRequired" />
+      <ParticleEmitterHitCharacter particle="fleshsmoke" particlespersecond="3" anglemin="-5" anglemax="5" velocitymin="10" velocitymax="100" />
+      <ParticleEmitter particle="incinerator" particlespersecond="80" anglemin="0" anglemax="0" velocitymin="1000" velocitymax="1500" colormultiplier="255,80,30,255" highqualitycollisiondetection="true" />
+      <ParticleEmitter particle="flamethrowersmoke" particlespersecond="80" anglemin="0" anglemax="0" velocitymin="500" velocitymax="1000" />
+      <sound file="Content/Items/Weapons/FlameThrowerLoop.ogg" type="OnUse" range="500.0" loop="true" />
+      <StatusEffect type="OnFailure" target="UseTarget">
+        <ParticleEmitter particle="bubbles" particlespersecond="20" anglemin="-10" anglemax="10" scalemin="0.3" scalemax="0.7" velocitymin="5" velocitymax="100" copyentityangle="true" />
+        <ParticleEmitter particle="fleshsmoke" particlespersecond="10" anglemin="-10" anglemax="10" scalemin="1" scalemax="1.5" velocitymin="5" velocitymax="200" copyentityangle="true" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" targettype="Contained" targets="incendiumfueltank" Condition="-10.0" />
+      <StatusEffect type="OnSuccess" target="UseTarget">
+        <Affliction identifier="burn" amount="4.8" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Character">
+        <Affliction identifier="burn" amount="0.2" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Hull" Oxygen="-10000" />
+      <RequiredSkill identifier="weapons" level="60" />
+      <StatusEffect type="OnFailure" targettype="Contained" targets="incendiumfueltank" Condition="-15.0" />
+      <LightComponent LightColor="255,174,121,255" Flicker="0.5" Range="500">
+        <sprite texture="Content/Items/Electricity/lightsprite.png" origin="0.5,0.5" />
+      </LightComponent>
+    </RepairTool>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="9,-32" containedspritedepth="0.56" containedstateindicatorstyle="tank">
+      <Containable items="incendiumfueltank" />
+    </ItemContainer>
+    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+  <!-- -->
+  <Item name="Shredder" identifier="frogsbuzzsaw" category="Equipment" Tags="smallitem,weapon,gun,mountableweapon,cuttingequipment" cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light" description="A miniaturized mining tool deemed too unsafe for its original purpose.">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
+    <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
+    <Price baseprice="860" sold="false" canbespecial="false" />
+    <Body width="150" height="77" density="25" />
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" holdpos="40,-30" holdangle="-10" aimpos="40,-30" handle1="-62,12" handle2="-4,8" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="384,192,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/melee.png" sourcerect="0,144,133,53" depth="0.55" origin="0.5,0.5" />
+    <BrokenSprite texture="%ModDir%/Textures/melee.png" sourcerect="0,204,133,53" depth="0.55" origin="0.5,0.5" maxcondition="99" />
+    <RepairTool firedamage="0.0" levelwallfixamount="-4.0" structurefixamount="0.0" range="32" barrelpos="20,10" repairmultiple="true" combatpriority="90">
+      <RequiredItems items="mobilebattery" type="Contained" msg="ItemMsgBatteryCellRequired" />
+      <sound file="Content/Items/Weapons/WEAPONS_chargeUp.ogg" type="OnUse" range="500.0" loop="true" />
+      <StatusEffect type="OnUse" targettype="Contained" targets="mobilebattery" Condition="-4.0" />
+      <StatusEffect type="OnUse" targettype="UseTarget" Condition="-5.0" />
+      <StatusEffect type="OnSuccess" target="Limb" severlimbsprobability="0.05">
+        <Affliction identifier="lacerations" strength="25" />
+        <Affliction identifier="bleeding" amount="8" />
+        <Affliction identifier="stun" amount="1" probability="0.1" />
+        <Sound file="Content/Sounds/Damage/LimbSlash1.ogg" range="800" selectionmode="Random" />
+        <Sound file="Content/Sounds/Damage/LimbSlash2.ogg" range="800" />
+        <Sound file="Content/Sounds/Damage/LimbSlash3.ogg" range="800" />
+        <Sound file="Content/Sounds/Damage/LimbSlash4.ogg" range="800" />
+        <Sound file="Content/Sounds/Damage/LimbSlash5.ogg" range="800" />
+        <Sound file="Content/Sounds/Damage/LimbSlash6.ogg" range="800" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" condition="-1.0" disabledeltatime="true" />
+      <StatusEffect type="OnUse" target="This" condition="1.0" delay="0.03" disabledeltatime="true" />
+      <Fixable identifier="structure" />
+    </RepairTool>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorstyle="battery">
+      <Containable items="mobilebattery" />
+    </ItemContainer>
+    <Quality>
+      <QualityStat stattype="StrikingPowerMultiplier" value="0.1" />
+    </Quality>
+    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+  <!-- -->
+  <Item name="Prototype Piezo Caster " identifier="frogspiezogun" category="Weapon" Tags="mediumitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light" description="It is unclear how the power within this shard of crystal is contained.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab" />
+    <PreferredContainer secondary="abandonedsecarmcab" />
+    <Price baseprice="1800" sold="false" canbespecial="false" />
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+      <Item identifier="plastic" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="128,256,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/misc.png" sourcerect="0,118,116,72" depth="0.55" origin="0.5,0.5" />
+    <Body radius="40" width="60" density="25" />
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" aimpos="50,0" handle1="-48,-16" handle2="-11,-6" msg="ItemMsgPickUpSelect" />
+    <RangedWeapon reload="0.2" holdtrigger="true" barrelpos="40,16" spread="0" unskilledspread="10" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2" maxchargetime="6.0">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <ParticleEmitter particle="FlareBubbles" scalemin="1.4" scalemax="1.8" particleamount="14" anglemin="0" anglemax="360" velocitymin="0" velocitymax="50" />
+      <ParticleEmitter particle="frogselectricity" scalemin="0.2" scalemax="0.2" particleamount="20" anglemin="0" anglemax="360" velocitymin="0" velocitymax="0" />
+      <!--colormultiplier="10,235,195,255"-->
+      <ParticleEmitter particle="frogselectricity" particleamount="1" scalemultiplier="1.0,0.2" copyentityangle="true" velocitymin="0" velocitymax="0" />
+      <ParticleEmitterCharge particle="ElectricShock" particlespersecond="20" scalemultiplier="0.05,0.05" scalemin="1.0" scalemax="1.0" anglemin="0" anglemax="359" />
+      <Sound file="Content/Items/Weapons/ElectricalDischarger.ogg" type="OnUse" range="3000" volume="2" />
+      <ChargeSound file="Content/Items/Weapons/StunBaton1.ogg" range="3000" />
+      <StatusEffect type="OnUse">
+        <Explosion range="150.0" force="6" shockwave="false" smoke="false" flash="true" sparks="false" flames="false" underwaterbubble="false" camerashake="6.0" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Contained">
+        <Use />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Contained" Condition="-100" targetslot="0" disabledeltatime="true">
+        <RequiredItem items="mobilebattery" type="Contained" />
+      </StatusEffect>
+      <RequiredItems items="mobilebattery" type="Contained" msg="ItemMsgBatteryCellRequired" />
+      <RequiredItems items="frogspiezoconduit" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="25" />
+    </RangedWeapon>
+    <ItemContainer itemrotation="90" capacity="1" maxstacksize="1" containedstateindicatorslot="0" hideitems="false" drawinventory="true" canbeselected="false" SpawnWithId="frogspiezoconduit" removecontaineditemsondeconstruct="true" containedspritedepth="0.56" showcontainedstateindicator="true">
+      <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="128,448,64,64" origin="0.5,0.5" />
+      <Containable items="mobilebattery" hide="false" itempos="12,-6" rotation="90" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="frogspiezoconduit" hide="true" SpawnWithId="frogspiezoconduit" />
+      </SubContainer>
+    </ItemContainer>
+    <LightComponent lightcolor="178,196,207,255" range="12.0" powerconsumption="0" flicker="0.2" flickerspeed="0.5" ison="true" drawbehindsubs="false">
+      <LightTexture texture="Content/Lights/pointlight_bright.png" origin="-0.3,0.1" />
+    </LightComponent>
+    <aitarget sightrange="2000" soundrange="500" fadeouttime="3" />
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <Upgrade gameversion="0.14.0.0"></Upgrade>
+  </Item>
+  <!-- -->
+  <Item name="Piezo Conduit" identifier="frogspiezoconduit" Category="Fuel" Tags="smallitem" maxstacksize="8" cargocontaineridentifier="metalcrate" hideinmenus="false" scale="0.5" description="A required component for the Piezo Caster to function.">
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+      <Item identifier="uranium" mincondition="0.95" />
+    </Deconstruct>
+    <Sprite texture="%ModDir%/Textures/misc.png" depth="0.55" sourcerect="197,118,15,26" />
+    <Body radius="15" height="26" density="10" />
+    <Holdable handle1="0,0" slots="Any,RightHand,LeftHand" msg="ItemMsgPickUpSelect">
+      <!--Status effect to cause radiation whenever handling fuel rods. Disabled for now because effect doesn't stop when no longer in contact with fuel rods.-->
+      <!--<StatusEffect type="Always" target="Character">
+        <Affliction identifier="radiationsickness" strength="0.25" />
+      </StatusEffect>-->
+    </Holdable>
+    <ItemContainer hideitems="true" capacity="1" itemrotation="90" drawinventory="false" canbeselected="false" SpawnWithId="frogspiezogunbolt" removecontaineditemsondeconstruct="true" showcontainedstateindicator="false">
+      <Containable items="frogspiezogunbolt" />
+      <StatusEffect type="OnUse" target="This" disabledeltatime="true">
+        <SpawnItem identifiers="frogspiezogunbolt" spawnposition="ThisInventory" />
+      </StatusEffect>
+    </ItemContainer>
+    <Quality>
+      <QualityStat stattype="Condition" value="0.1" />
+    </Quality>
+  </Item>
+  <!-- -->
+  <Item name="frogspiezogunbolt" identifier="frogspiezogunbolt" category="Weapon" scale="0.5" sonarsize="2" hideinmenus="true">
+    <Sprite texture="Content/Items/Weapons/weapons_new.png" sourcerect="143,414,113,9" depth="0.55" />
+    <Body width="170" height="10" density="20" />
+    <Holdable slots="RightHand+LeftHand" holdpos="0,-50" handle1="-10,0" handle2="10,0" aimable="false" />
+    <Projectile characterusable="false" hitscan="true" removeonhit="true">
+      <!--ParticleEmitter particle="frogselectricity" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="1,0.75" /-->
+      <ParticleEmitter particle="FlareBubbles" emitacrossrayinterval="50" />
+      <Attack structuredamage="40" targetforce="12" itemdamage="100" severlimbsprobability="0.5" penetration="1.0">
+        <Affliction identifier="burn" strength="80" />
+        <Affliction identifier="stun" strength="0.5" />
+      </Attack>
+      <StatusEffect type="OnImpact" target="UseTarget">
+        <ParticleEmitter particle="frogselectricity" anglemin="0" anglemax="360" particleamount="10" velocitymin="0" scalemin="0.5" scalemax="0.8" scalemultiplier="0.75,0.75" />
+        <ParticleEmitter particle="weldspark" particleamount="5" anglemin="0" anglemax="360" velocitymin="300" velocitymax="350" scalemin="1.5" scalemax="1.9" drawontop="true" colormultiplier="150,255,195,180" />
+        <ParticleEmitter particle="FlareBubbles" particleamount="3" anglemin="0" anglemax="360" velocitymin="0" velocitymax="50" />
+      </StatusEffect>
+      <StatusEffect type="OnImpact" target="UseTarget">
+        <Conditional entitytype="eq Structure" />
+        <Conditional hastag="eq door" />
+        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="This" disabledeltatime="true">
+        <Explosion range="125.0" ballastfloradamage="50" structuredamage="0" itemdamage="0" force="12.0" flames="false" smoke="false" sparks="false" underwaterbubble="false" flashcolor="255,0,0,255" penetration="1">
+          <Affliction identifier="burn" strength="30" />
+          <Affliction identifier="stun" strength="7" />
+          <Affliction identifier="emp" strength="100" multiplybymaxvitality="true" />
+        </Explosion>
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" target="This">
+        <Remove />
+      </StatusEffect>
+    </Projectile>
+  </Item>
+  <!-- -->
+  <Item name="Hammerhead" identifier="frogssteadyhmg" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,gunsmith,mountableweapon,hmg" Scale="0.5" impactsoundtag="impact_metal_light" description="Painted to resemble the creature it is named after.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
+    <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
+    <Price baseprice="1750" sold="false" canbespecial="false" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="320,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/misc.png" sourcerect="352,0,226,75" depth="0.55" origin="0.5,0.5" />
+    <Body width="220" height="60" density="30" />
+    <Holdable slots="RightHand+LeftHand" controlpose="true" holdpos="45,-20" aimpos="57,-5" handle1="-35,-10" handle2="26,10" holdangle="-30">
+      <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.5" setvalue="true" />
+    </Holdable>
+    <Wearable slots="Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
+      <sprite name="Hammerhead Worn" texture="%ModDir%/Textures/misc.png" sourcerect="352,0,226,75" canbehiddenbyotherwearables="false" rotation="90" inheritlimbdepth="false" depth="0.55" limb="Torso" scale="0.5" origin="0.5,0.8" />
+    </Wearable>
+    <RangedWeapon reload="0.18" weapondamagemodifier="1.6" holdtrigger="true" barrelpos="100,16" spread="3" unskilledspread="16" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.22">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <ParticleEmitter particle="impactfirearm" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="4.0,4.0" colormultiplier="255,200,200,200" />
+      <StatusEffect type="OnUse" forceplaysounds="true">
+        <Sound file="Content/Items/Jobgear/Security/WEAPON_hmgShot1.ogg" type="OnUse" range="3000" selectionmode="Random" />
+        <Sound file="Content/Items/Jobgear/Security/WEAPON_hmgShot2.ogg" type="OnUse" range="3000" />
+        <Sound file="Content/Items/Jobgear/Security/WEAPON_hmgShot3.ogg" type="OnUse" range="3000" />
+        <Sound file="Content/Items/Jobgear/Security/WEAPON_hmgShot4.ogg" type="OnUse" range="3000" />
+        <Sound file="Content/Items/Jobgear/Security/WEAPON_hmgShot5.ogg" type="OnUse" range="3000" />
+        <Sound file="Content/Items/Jobgear/Security/WEAPON_hmgShot6.ogg" type="OnUse" range="3000" />
+      </StatusEffect>
+      <StatusEffect type="OnUse">
+        <Explosion range="180.0" force="2" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="15.0" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Character" disabledeltatime="true" comparison="and">
+        <Conditional skillrequirement="true" weapons="lt 75" />
+        <Conditional recoilstabilized="lte 0" />
+        <Affliction identifier="stun" strength="0.1" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Character" disabledeltatime="true" comparison="and">
+        <Conditional skillrequirement="true" weapons="lt 50" />
+        <Conditional recoilstabilized="lte 0" />
+        <Affliction identifier="stun" strength="0.25" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Character" disabledeltatime="true" comparison="and">
+        <Conditional skillrequirement="true" weapons="lt 25" />
+        <Conditional recoilstabilized="lte 0" />
+        <Affliction identifier="stun" strength="0.75" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Contained">
+        <Use />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Contained">
+        <Use />
+      </StatusEffect>
+      <RequiredSkill identifier="weapons" level="50" />
+      <RequiredItems items="hmgammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="75" />
+    </RangedWeapon>
+    <Propulsion force="-30" usablein="both" ApplyToHands="false">
+      <RequiredItems items="hmgammo" type="Contained" />
+    </Propulsion>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="false" containedstateindicatorslot="0" containedstateindicatorstyle="bullet" containedspritedepth="0.56">
+      <Containable items="hmgammo" hide="false" itempos="4.3,-4" />
+      <SlotIcon slotindex="1" texture="Content/UI/CampaignUIAtlas2.png" sourcerect="896,536,128,64" origin="0.45,0.5" />
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="flashlight" hide="false" itempos="30,1" setactive="true" />
+      </SubContainer>
+    </ItemContainer>
+    <aitarget sightrange="2000" soundrange="4000" fadeouttime="5" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+  </Item>
+  <!-- -->
+  <Item name="Fang of the Tiger" identifier="frogsstabbingknife" category="Weapon" Tags="smallitem,weapon,gunsmith,mountableweapon" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True" description="A short knife that is ready to maul someone. Once owned by a notorious seperatist.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
+    <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
+    <Price baseprice="780" sold="false" canbespecial="false" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="320,192,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/melee.png" sourcerect="147,17,66,16" depth="0.55" origin="0.5,0.5" />
+    <Body width="65" height="15" density="25" />
+    <MeleeWeapon slots="Any,RightHand,LeftHand" aimpos="50,0" handle1="8,0" holdangle="45" reload="0.75" range="50" combatPriority="25" msg="ItemMsgPickUpSelect">
+      <Attack targetimpulse="2" severlimbsprobability="0.02" itemdamage="2" structuredamage="2" structuresoundtype="StructureSlash">
+        <Affliction identifier="lacerations" strength="14" />
+        <Affliction identifier="lacerations" strength="46" probability="0.17" />
+        <Affliction identifier="bleeding" strength="8" />
+        <Affliction identifier="stun" strength="0.5" />
+        <StatusEffect type="OnUse" target="UseTarget">
+          <Sound file="Content/Sounds/Damage/LimbSlash1.ogg" selectionmode="random" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash2.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash3.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash4.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash5.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash6.ogg" range="500" />
+        </StatusEffect>
+      </Attack>
+    </MeleeWeapon>
+    <aitarget sightrange="500" soundrange="250" fadeouttime="1" />
+    <Quality>
+      <QualityStat stattype="StrikingPowerMultiplier" value="0.1" />
+    </Quality>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+  </Item>
+  <!-- -->
+  <Item name="Chemical Diving Knife" identifier="frogsacidicdivingknife" category="Weapon" Tags="smallitem,weapon,gunsmith,mountableweapon" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True" description="Not very sharp, but instead holds in the hilt a capsule for chemicals which then drip into the edge of the blade.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
+    <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
+    <Price baseprice="990" sold="false" canbespecial="false" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="320,128,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/melee.png" sourcerect="147,0,66,16" depth="0.55" origin="0.5,0.5" />
+    <Body width="65" height="15" density="25" />
+    <MeleeWeapon slots="Any,RightHand,LeftHand" aimpos="50,0" handle1="-10,0" holdangle="30" reload="0.75" range="50" combatPriority="25" msg="ItemMsgPickUpSelect">
+      <Attack targetimpulse="2" severlimbsprobability="0.1" itemdamage="2" structuredamage="2" structuresoundtype="StructureSlash">
+        <Affliction identifier="lacerations" strength="4" />
+        <Affliction identifier="bleeding" strength="6" />
+        <Affliction identifier="stun" strength="0.2" />
+        <StatusEffect type="OnUse" target="UseTarget">
+          <Sound file="Content/Sounds/Damage/LimbSlash1.ogg" selectionmode="random" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash2.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash3.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash4.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash5.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash6.ogg" range="500" />
+        </StatusEffect>
+      </Attack>
+      <StatusEffect type="OnUse" target="Limb" disabledeltatime="true">
+        <Affliction identifier="acidburn" strength="12" />
+        <Affliction identifier="acidreaction" strength="25" />
+        <RequiredItem items="sulphuricacid" type="Contained" />
+      </StatusEffect>
+    </MeleeWeapon>
+    <aitarget sightrange="500" soundrange="250" fadeouttime="1" />
+    <Quality>
+      <QualityStat stattype="StrikingPowerMultiplier" value="0.1" />
+    </Quality>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorstyle="tank">
+      <Containable items="sulphuricacid" />
+      <StatusEffect type="Always" targettype="Contained" Condition="-0.1">
+        <RequiredItem items="sulphuricacid" type="Contained" />
+      </StatusEffect>
+      <StatusEffect type="OnNotContained" targettype="Contained" target="This" condition="-100.0" disabledeltatime="true" />
+      <StatusEffect type="OnContained" targettype="Contained" target="This" condition="100.0" disabledeltatime="true" />
+    </ItemContainer>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+  </Item>
+  <!-- -->
+  <Item name="Antique Cannon" identifier="frogsbigscrapcannon" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,mountableweapon" Scale="0.5" impactsoundtag="impact_metal_heavy" description="A stolen historical replica from an oldworld museum. Flash powder might act well as a propellant...">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
+    <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.02" />
+    <Price baseprice="900" sold="false" canbespecial="false" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="256,128,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/misc.png" sourcerect="0,405,136,42" depth="0.55" origin="0.5,0.5" />
+    <Body width="130" height="38" density="120" />
+    <!-- holdpos="60,-15" aimpos="60,-15" handle1="-20,-10" handle2="10,-3" holdangle="-25"-->
+    <Holdable slots="RightHand+LeftHand" controlpose="true" holdpos="15,-35" aimpos="15,-35" handle1="20,-10" handle2="10,-3">
+      <StatusEffect type="OnActive" target="Character" SpeedMultiplier="0.8" setvalue="true" />
+    </Holdable>
+    <Wearable slots="Bag" msg="ItemMsgEquipSelect" canbeselected="false" canbepicked="true" pickkey="Select">
+      <sprite name="Scrap Cannon Worn" texture="%ModDir%/Textures/misc.png" sourcerect="0,405,134,42" canbehiddenbyotherwearables="false" rotation="90" inheritlimbdepth="false" depth="0.6" limb="Torso" scale="0.5" origin="0.5,1.0" />
+    </Wearable>
+    <RangedWeapon reload="3.0" launchimpulse="30" projectilecount="1" barrelpos="67,0" spread="4" unskilledspread="8" combatPriority="80" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" origin="0.5,-0.2" />
+      <ParticleEmitter particle="explosionsmoke" particleamount="1" velocitymin="0" velocitymax="0" scalemin="0.5" scalemax="0.6" />
+      <ParticleEmitter particle="spark" particleamount="50" velocitymin="500" velocitymax="1500" anglemin="-30" anglemax="30" scalemin="0.5" scalemax="1.0" />
+      <Sound file="Content/Items/Jobgear/Mechanic/WEAPON_scrapCannonShot1.ogg" range="3000" type="OnUse" selectionmode="Random" volume="2" />
+      <Sound file="Content/Items/Jobgear/Mechanic/WEAPON_scrapCannonShot2.ogg" range="3000" type="OnUse" volume="2" />
+      <Sound file="Content/Items/Jobgear/Mechanic/WEAPON_scrapCannonShot3.ogg" range="3000" type="OnUse" volume="2" />
+      <StatusEffect type="OnUse">
+        <Explosion range="250.0" force="10" shockwave="false" smoke="true" flash="true" sparks="false" flames="false" underwaterbubble="false" camerashake="6.0" />
+      </StatusEffect>
+      <StatusEffect type="OnUse" target="Contained" Condition="-100" targetslot="0" disabledeltatime="true" />
+      <RequiredItems items="iron,scrap,steel,cannonball" type="Contained" msg="itemmsgammorequired" />
+      <RequiredItems items="flashpowder" type="Contained" msg="itemmsgammorequired" />
+      <RequiredSkill identifier="weapons" level="25" />
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorslot="1" containedstateindicatorstyle="bullet">
+      <Containable items="flashpowder" />
+      <SubContainer capacity="1" maxstacksize="8">
+        <Containable items="iron,scrap,steel,cannonball" />
+      </SubContainer>
+    </ItemContainer>
+    <aitarget sightrange="3000" soundrange="5000" fadeouttime="5" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+  </Item>
+  <!-- -->
+  <Item name="Cannonball" identifier="frogscannonball" category="Material" maxstacksize="1" Tags="smallitem,cannonball" canbepicked="true" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" description="Now the sailors of Europa will too fear flying balls of iron.">
+    <PreferredContainer primary="frogsbigscrapcannon" amount="1" spawnprobability="1" />
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab" spawnprobability="0.01" />
+    <PreferredContainer secondary="abandonedsecarmcab" spawnprobability="0.04" />
+    <Price baseprice="100" sold="false" canbespecial="false" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="256,256,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/misc.png" sourcerect="155,268,34,34" depth="0.55" origin="0.5,0.5" />
+    <Body radius="40" height="0" density="200" />
+    <Holdable canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" handle1="0,0" msg="ItemMsgPickUpSelect">
+      <!-- Remove the item when fully used -->
+      <StatusEffect type="OnBroken" target="This">
+        <Remove />
+      </StatusEffect>
+    </Holdable>
+    <!-- for cannon -->
+    <Projectile characterusable="false" removeonhit="false" maxtargetstohit="99" sticktoitems="false" sticktostructures="false">
+      <Attack structuredamage="40" targetforce="10" itemdamage="60" severlimbsprobability="0.75">
+        <Affliction identifier="lacerations" strength="200" />
+        <Affliction identifier="bleeding" strength="80" />
+        <Affliction identifier="stun" strength="1.0" />
+      </Attack>
+      <StatusEffect type="OnImpact" target="UseTarget">
+        <ParticleEmitter particle="impactfirearm" particleamount="1" velocitymin="0" velocitymax="0" />
+      </StatusEffect>
+      <StatusEffect type="OnImpact" target="UseTarget">
+        <Conditional entitytype="eq Structure" />
+        <Conditional hastag="eq door" />
+        <ParticleEmitter particle="spark" copyentityangle="true" anglemin="-10" anglemax="10" particleamount="5" velocitymin="-10" velocitymax="-200" scalemin="0.5" scalemax="1" />
+      </StatusEffect>
+    </Projectile>
+    <AiTarget sightrange="1000" static="true" />
+  </Item>
+  <!-- husk -->
+  <!-- -->
+  <Item name="Watchers Eye" identifier="frogswatcherseye" category="Equipment" Tags="smallitem,cuttingequipment,tool,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light" description="When powered by an alien power cell, squeezing the sides can still produce a nauseating effect.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="450" sold="false" canbespecial="false" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="256,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/husk.png" sourcerect="0,133,86,86" depth="0.55" origin="0.5,0.5" />
+    <Body radius="40" height="0" density="25" />
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" holdpos="50,-10" aimpos="60,0" handle1="0,0" holdangle="-45" msg="ItemMsgPickUpSelect" />
+    <RepairTool firedamage="0.0" structurefixamount="0" range="300" barrelpos="160,10" combatpriority="10" repairmultiple="true" repairthroughwalls="false" maxoverlappingwalldist="0.0" repairthroughholes="false" levelwallfixamount="-5.0" targetforce="10">
+      <RequiredItems items="alienpowercell" type="Contained" msg="ItemMsgAmmoRequired" />
+      <StatusEffect type="OnUse" targettype="Contained" Condition="-5.0" />
+      <StatusEffect type="OnUse" targettype="Limb" severlimbsprobability="0">
+        <Affliction identifier="watchersgaze" amount="100.0" />
+      </StatusEffect>
+      <sound file="Content/Items/Alien/ALIEN_gravitySphereLoop.ogg" type="OnUse" range="500.0" volume="3" loop="true" />
+    </RepairTool>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="true" containedstateindicatorstyle="battery">
+      <Containable items="alienpowercell" />
+    </ItemContainer>
+    <aitarget sightrange="2000" soundrange="500" fadeouttime="3" />
+    <Quality>
+      <QualityStat stattype="RepairToolStructureDamageMultiplier" value="0.1" />
+      <QualityStat stattype="RepairToolDeattachTimeMultiplier" value="0.1" />
+    </Quality>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <Upgrade gameversion="0.14.0.0"></Upgrade>
+  </Item>
+  <!-- -->
+  <Item name="Giftgiver" identifier="frogsinfusedhuskstinger" category="Weapon" Tags="smallitem,weapon,mountableweapon" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_light" scale="0.5" allowasextracargo="true" RequireAimToUse="True" description="Full of incubated eggs.">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <PreferredContainer primary="crewcab" />
+    <Price baseprice="200" canbespecial="false" sold="false">
+      <Price storeidentifier="merchanthusk" minavailable="1" maxavailable="2" sold="true">
+        <Reputation faction="huskcult" min="60" />
+      </Price>
+    </Price>
+    <PreferredContainer primary="armcab" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="192,320,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/husk.png" sourcerect="64,0,76,33" depth="0.55" origin="0.44,0.6" />
+    <Body radius="10" width="60" density="50" />
+    <MeleeWeapon slots="Any,RightHand,LeftHand" aimpos="30,5" handle1="-10,0" holdangle="65" reload="1.0" range="50" combatpriority="10" msg="ItemMsgPickUpSelect">
+      <Attack structuredamage="1" targetimpulse="2">
+        <Affliction identifier="lacerations" strength="12" />
+        <Affliction identifier="bleeding" strength="10" />
+        <Affliction identifier="paralysis" strength="3" />
+        <Affliction identifier="huskinfection" strength="10" />
+        <Affliction identifier="stun" strength="0.2" />
+        <Sound file="Content/Items/Weapons/Smack1.ogg" range="800" />
+      </Attack>
+    </MeleeWeapon>
+  </Item>
+  <!-- -->
+  <liquiddeath name="Death Venom" identifier="frogsliquiddeath" category="Material" maxstacksize="8" cargocontaineridentifier="chemicalcrate" Tags="smallitem,chem,medical,syringe" description="A potent venom that causes severe organ damage when injected. Only the Church knows of its origin." useinhealthinterface="true" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True">
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="400" sold="false" canbespecial="false" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="384,256,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/husk.png" sourcerect="162,0,38,68" depth="0.6" origin="0.5,0.5" />
+    <Body width="35" height="65" density="20" />
+    <MeleeWeapon canBeCombined="true" removeOnCombined="true" slots="Any,RightHand,LeftHand" aimpos="40,5" handle1="-5,0" holdangle="220" reload="1.0" msg="ItemMsgPickUpSelect" HitOnlyCharacters="true">
+      <RequiredSkill identifier="medical" level="60" />
+      <StatusEffect type="OnSuccess" target="This" Condition="-100.0" setvalue="true" />
+      <StatusEffect type="OnFailure" target="This" Condition="-100.0" setvalue="true" />
+      <StatusEffect tags="poison" type="OnSuccess" target="UseTarget" duration="10" delay="1.0">
+        <Affliction identifier="organdamage" amount="4" />
+      </StatusEffect>
+      <StatusEffect tags="poison" type="OnFailure" target="UseTarget" duration="10" delay="1.0">
+        <Affliction identifier="organdamage" amount="2" />
+      </StatusEffect>
+      <!-- Remove the item when fully used -->
+      <StatusEffect type="OnBroken" target="This">
+        <Remove />
+      </StatusEffect>
+    </MeleeWeapon>
+    <Projectile characterusable="false" launchimpulse="20.0" sticktocharacters="true" launchrotation="-90">
+      <StatusEffect type="OnImpact" target="This" Condition="-100.0" disabledeltatime="true">
+        <Sound file="Content/Items/Medical/Syringe.ogg" range="500" />
+      </StatusEffect>
+      <StatusEffect tags="poison" type="OnImpact" target="UseTarget" duration="4.0" delay="0.8">
+        <Affliction identifier="organdamage" amount="8" />
+      </StatusEffect>
+    </Projectile>
+    <SkillRequirementHint identifier="medical" level="60" />
+  </liquiddeath>
+  <!-- clown -->
+  <!-- -->
+  <Item name="Hornvolver" identifier="frogshornrevolver" category="Weapon" cargocontaineridentifier="metalcrate" tags="smallitem,weapon,gun,pistolitem,gunsmith,mountableweapon,hornitem,revolver" Scale="0.5" impactsoundtag="impact_metal_light" description="BANG! + HONK!">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="420" sold="false">
+      <Price storeidentifier="merchantclown" minavailable="1" maxavailable="4" sold="true">
+        <Reputation faction="clowns" min="50" />
+      </Price>
+    </Price>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="448,128,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/pistol.png" sourcerect="0,136,81,41" depth="0.55" origin="0.5,0.5" />
+    <Body width="72" height="40" density="25" />
+    <Holdable slots="Any,RightHand,LeftHand" controlpose="true" aimpos="70,5" handle1="-30,-7" msg="ItemMsgPickUpSelect" />
+    <RangedWeapon barrelpos="29,11" weapondamagemodifier="1.2" reload="0.9" spread="0" unskilledspread="2" combatPriority="70" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <Sound file="Content/Items/Weapons/Revolver1.ogg" type="OnUse" range="3000" selectionmode="Random" />
+      <Sound file="Content/Items/Weapons/Revolver2.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Weapons/Revolver3.ogg" type="OnUse" range="3000" />
+      <StatusEffect type="OnUse" delay="0.1">
+        <Sound file="Content/Items/Weapons/honk.ogg" type="OnUse" />
+      </StatusEffect>
+      <ParticleEmitter particle="muzzleflash" particleamount="1" velocitymin="0" velocitymax="0" />
+      <StatusEffect type="OnUse">
+        <Explosion range="150.0" force="1.5" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="6.0" />
+      </StatusEffect>
+      <RequiredItems items="revolverammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="40" />
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="6" hideitems="true" containedstateindicatorstyle="bullet">
+      <Containable items="revolverammo" />
+    </ItemContainer>
+    <aitarget sightrange="2000" soundrange="5000" fadeouttime="5" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+  </Item>
+  <!-- -->
+  <Item name="Happy Tube" identifier="frogshandheldgrenadelauncher" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,gunsmith,mountableweapon,grenadelauncher" Scale="0.5" impactsoundtag="impact_metal_light" description="Give him a nose!">`
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" /><PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" /><Price baseprice="850" sold="false" canbespecial="false" /><InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="192,128,64,64" origin="0.5,0.5" /><Sprite texture="%ModDir%/Textures/misc.png" sourcerect="159,119,32,31" depth="0.55" origin="0.5,0.5" /><Body width="32" height="40" density="25" /><Holdable slots="Any,RightHand+LeftHand" msg="ItemMsgPickUpSelect" controlpose="true" aimpos="55,-10" handle1="-14,-10" /><RangedWeapon barrelpos="18,8" reload="3.0" launchimpulse="12.0" spread="10" unskilledspread="14" combatPriority="75" drawhudwhenequipped="true" crosshairscale="0.2"><Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" /><CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" /><ParticleEmitter particle="muzzleflashchaingun" particleamount="1" velocitymin="0" velocitymax="0" scalemin="0.5" scalemax="0.6" /><ParticleEmitter particle="explosionsmoke" particleamount="1" velocitymin="0" velocitymax="0" scalemin="0.5" scalemax="0.6" /><Sound file="Content/Items/Weapons/GrenadeLauncherShot1.ogg" type="OnUse" selectionmode="Random" /><Sound file="Content/Items/Weapons/GrenadeLauncherShot2.ogg" type="OnUse" /><Sound file="Content/Items/Weapons/GrenadeLauncherShot3.ogg" type="OnUse" /><StatusEffect type="OnUse"><Explosion range="150.0" force="5" shockwave="false" smoke="false" flames="false" flash="true" sparks="false" underwaterbubble="false" applyfireeffects="false" camerashake="6.0" /></StatusEffect><RequiredItems items="grenade" type="Contained" msg="ItemMsgAmmoRequired" /><RequiredSkill identifier="weapons" level="60" /></RangedWeapon><!--Holds one grenade at a time--><ItemContainer capacity="1" maxstacksize="1" itempos="12,7" containedspritedepth="0.56" hideitems="false" containedstateindicatorstyle="bullet"><Containable items="grenade" /></ItemContainer><aitarget sightrange="500" soundrange="500" fadeouttime="3" /><Quality><QualityStat stattype="ExplosionRadius" value="0.1" /><QualityStat stattype="ExplosionDamage" value="0.1" /></Quality><Upgrade gameversion="0.10.0.0" scale="0.5" /></Item>
+  <!-- -->
+  <Item name="Honkmother's Hammer" identifier="frogsbrasshammer" category="Weapon" Tags="smallitem,mountableweapon" Scale="0.5" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_light" RequireAimToUse="True" description="Once used to punish misbehaving clowns.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="900" sold="false">
+      <Price storeidentifier="merchantclown" minavailable="1" maxavailable="1" sold="true">
+        <Reputation faction="clowns" min="90" />
+      </Price>
+    </Price>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="128,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/melee.png" sourcerect="0,17,134,27" depth="0.55" origin="0.5,0.5" />
+    <Body width="120" height="48" density="120" />
+    <MeleeWeapon slots="RightHand+LeftHand,Any" controlpose="true" aimpos="45,10" handle1="-20,0" handle2="-10,5" holdangle="60" reload="1.2" range="100" combatpriority="5" msg="ItemMsgPickUpSelect">
+      <Attack structuredamage="1" itemdamage="8" targetimpulse="30">
+        <Affliction identifier="blunttrauma" strength="20" />
+        <Affliction identifier="stun" strength="1.2" />
+        <Affliction identifier="concussion" strength="10" />
+        <Affliction identifier="psychosis" strength="8" />
+        <StatusEffect type="OnUse" target="UseTarget">
+          <Sound file="Content/Items/Weapons/Smack2.ogg" range="800" />
+        </StatusEffect>
+      </Attack>
+    </MeleeWeapon>
+    <aitarget sightrange="500" soundrange="1000" fadeouttime="3" />
+  </Item>
+  <!-- -->
+  <Item name="Choppy" identifier="frogspyschoknife" category="Weapon" Tags="smallitem,weapon,gunsmith,mountableweapon" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True" description="Bears the same name as a long-dead sadomasochistic clown.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <PreferredContainer primary="secarmcab" secondary="armcab" />
+    <Price baseprice="570" sold="false" canbespecial="false" />
+    <Deconstruct time="10">
+      <Item identifier="iron" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="128,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/melee.png" sourcerect="79,0,67,16" depth="0.55" origin="0.5,0.5" />
+    <Body width="65" height="15" density="25" />
+    <MeleeWeapon slots="Any,RightHand,LeftHand" aimpos="50,0" handle1="-10,0" holdangle="30" reload="0.7" range="50" combatPriority="25" msg="ItemMsgPickUpSelect">
+      <StatusEffect type="OnActive" target="Character" SpeedMultiplier="1.15" setvalue="true" />
+      <Attack targetimpulse="2" severlimbsprobability="0.1" itemdamage="10" structuredamage="10" structuresoundtype="StructureSlash">
+        <Affliction identifier="lacerations" strength="16" />
+        <Affliction identifier="bleeding" strength="10" />
+        <Affliction identifier="stun" strength="0.2" />
+        <StatusEffect type="OnUse" target="UseTarget">
+          <Sound file="Content/Sounds/Damage/LimbSlash1.ogg" selectionmode="random" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash2.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash3.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash4.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash5.ogg" range="500" />
+          <Sound file="Content/Sounds/Damage/LimbSlash6.ogg" range="500" />
+        </StatusEffect>
+      </Attack>
+    </MeleeWeapon>
+    <aitarget sightrange="500" soundrange="250" fadeouttime="1" />
+    <Quality>
+      <QualityStat stattype="StrikingPowerMultiplier" value="0.1" />
+    </Quality>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+  </Item>
+  <!-- -->
+  <Item name="Funnyman's Exit" identifier="frogsclowndetonator" category="Misc" tags="smallitem,weapon" scale="0.5" cargocontaineridentifier="metalcrate" description="The last device funnyman ever invented.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.01" />
+    <Price baseprice="300" sold="false" canbespecial="false" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="192,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/misc.png" depth="0.55" sourcerect="117,119,39,20" origin="0.5,0.5" />
+    <Body width="40" height="22" density="20" />
+    <Holdable slots="Any,RightHand,LeftHand" aimpos="0,90" handle1="0,0" msg="ItemMsgPickUpSelect" />
+    <RangedWeapon>
+      <StatusEffect type="OnUse">
+        <Explosion range="750.0" ballastfloradamage="200" structuredamage="300" itemdamage="1000" force="20" severlimbsprobability="2" decal="explosion" decalsize="0.75" penetration="0.5">
+          <Affliction identifier="explosiondamage" strength="250" />
+          <Affliction identifier="burn" strength="30" probability="0.2" dividebylimbcount="false" />
+          <Affliction identifier="bleeding" strength="40" probability="0.05" dividebylimbcount="false" />
+          <Affliction identifier="stun" strength="10" />
+        </Explosion>
+        <Remove />
+      </StatusEffect>
+    </RangedWeapon>
+    <aitarget soundrange="1000" fadeouttime="5" />
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+  </Item>
+  <!-- Sleep-Maker -->
+  <!-- valuables -->
+  <!-- -->
+  <Item name="Solid Gold Statuette" identifier="frogsgoldenstatue" tags="mediumitem" scale="0.5" impactsoundtag="impact_metal_light" isshootable="true" category="Misc" description="One of the rarest materials on Europa.">
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" spawnprobability="0.005" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="256,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/valuables.png" sourcerect="0,0,32,42" depth="0.6" premultiplyalpha="false" origin="0.5,0.5" />
+    <Body width="32" height="42" density="200" />
+    <Holdable selectkey="Select" pickkey="Use" slots="Any,RightHand,LeftHand" msg="ItemMsgDetach" PickingTime="0.05" aimpos="85,-10" handle1="0,0" attachable="true" aimable="true" />
+    <Price baseprice="5000" sold="false" />
+  </Item>
+  <!-- -->
+  <Item name="Sword Display" identifier="frogs_sworddisplay" width="183" height="60" scale="0.5" category="Weapon">
+    <sprite texture="%ModDir%/Textures/AdminResidentAssets.png" sourcerect="403,761,183,60" depth="0.97" premultiplyalpha="false" origin="0.5,0.5" />
+    <ItemContainer hideitems="false" drawinventory="true" capacity="1" maxstacksize="1" slotsperrow="1" itempos="86,-11" iteminterval="0,0" itemrotation="180" containedspritedepth="0.98" canbeselected="true" msg="ItemMsgInteractSelect">
+      <GuiFrame relativesize="0.2,0.25" anchor="Center" minsize="140,170" maxsize="280,280" style="ItemUI" />
+      <Containable items="frogskatana" />
+    </ItemContainer>
+  </Item>
+  <!-- cutting board-->
+  <!-- all of these are currently either awaiting a rework or need to be sentenced to death (i am not a very good executioner)-->
+  <!-- -->
+  <Item name="Emperor" identifier="frogssnubnosehandcannon" category="Weapon" cargocontaineridentifier="metalcrate" tags="smallitem,weapon,gun,pistolitem,mountableweapon,handcannon" Scale="0.5" impactsoundtag="impact_metal_light" hideinmenus="true" description="An automatic handcannon featuring barrel compensation and a motorized cylinder.">
+    <!-- CURRENTLY HIDDEN. NEEDS REWORK -->
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <Price baseprice="1550" sold="false" canbespecial="false" />
+    <Deconstruct time="30">
+      <Item identifier="titaniumaluminiumalloy" amount="2" />
+      <Item identifier="physicorium" />
+    </Deconstruct>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="0,320,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/pistol.png" sourcerect="0,89,103,45" depth="0.55" origin="0.5,0.5" />
+    <Body width="106" height="49" density="70" />
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" aimpos="90,10" handle1="-34,-18" handle2="-50,-15" msg="ItemMsgPickUpSelect" />
+    <RangedWeapon reload="0.5" barrelpos="20,6" spread="1" unskilledspread="6" combatPriority="90" drawhudwhenequipped="true" crosshairscale="0.16">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <Sound file="Content/Items/Jobgear/Captain/WEAPONS_handCannon.ogg" type="OnUse" range="3000" selectionmode="Random" />
+      <Sound file="Content/Items/Jobgear/Captain/WEAPONS_handCannon_1.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Jobgear/Captain/WEAPONS_handCannon_2.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Jobgear/Captain/WEAPONS_handCannon_3.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Jobgear/Captain/WEAPONS_handCannon_4.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Jobgear/Captain/WEAPONS_handCannon_5.ogg" type="OnUse" range="3000" />
+      <ParticleEmitter particle="impactfirearm" particleamount="1" velocitymin="0" velocitymax="0" scalemultiplier="7.0,7.0" colormultiplier="255,200,115,200" />
+      <StatusEffect type="OnUse">
+        <Explosion range="150.0" force="50" shockwave="false" smoke="false" flames="false" sparks="false" underwaterbubble="false" camerashake="12.0" />
+      </StatusEffect>
+      <RequiredItems items="handcannonammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="60" />
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="6" hideitems="false" containedstateindicatorstyle="bullet">
+      <Containable items="handcannonammo" hide="true" />
+    </ItemContainer>
+    <aitarget sightrange="2000" soundrange="5000" fadeouttime="5" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+  </Item>
+  <!-- -->
+  <Item name="Contamination Device" identifier="frogshusksprayer" category="Equipment,Weapon" Tags="smallitem,weapon,gun,mountableweapon" cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light" allowasextracargo="true" description="Used to spread 'faith' among the Coalition.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" />
+    <PreferredContainer primary="crewcab" />
+    <Price baseprice="550" canbespecial="false" sold="false">
+      <Price storeidentifier="merchanthusk" minavailable="1" maxavailable="1" sold="true">
+        <Reputation faction="huskcult" min="80" />
+      </Price>
+    </Price>
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="192,256,64,64" />
+    <Sprite texture="%ModDir%/Textures/husk.png" sourcerect="0,64,159,67" depth="0.55" origin="0.5,0.5" />
+    <Deconstruct time="10">
+      <Item identifier="steel" />
+      <Item identifier="plastic" />
+    </Deconstruct>
+    <Body width="150" height="77" density="25" />
+    <Holdable slots="RightHand+LeftHand,Any" controlpose="true" aimpos="30,-20" handle1="0,-7" handle2="55, 20" msg="ItemMsgPickUpSelect" />
+    <RepairTool firedamage="0.0" structurefixamount="0.0" range="500" barrelpos="10,20" fireprobability="0.0" repairmultiple="true" repairthroughwalls="false" repairthroughholes="true" combatpriority="0" spread="25" unskilledspread="25">
+      <RequiredItems items="oxygensource,weldingtoolfuel" type="Contained" msg="ItemMsgOxygenTankRequired" />
+      <ParticleEmitter particle="frogshuskspray" particlespersecond="80" anglemin="0" anglemax="0" velocitymin="1000" velocitymax="1500" highqualitycollisiondetection="true" />
+      <ParticleEmitter particle="bubbles" particlespersecond="20" anglemin="-10" anglemax="10" scalemin="0.3" scalemax="0.7" velocitymin="5" velocitymax="100" copyentityangle="true" />
+      <!--<ParticleEmitter particle="flamethrowersmoke" particlespersecond="80" anglemin="0" anglemax="0" velocitymin="200" velocitymax="500"/>-->
+      <sound file="Content/Items/Weapons/FlameThrowerLoop.ogg" type="OnUse" range="500.0" loop="true" />
+      <!-- bubbles when usage fails (e.g. in water) -->
+      <StatusEffect type="OnFailure" target="UseTarget">
+        <ParticleEmitter particle="bubbles" particlespersecond="20" anglemin="-10" anglemax="10" scalemin="0.3" scalemax="0.7" velocitymin="5" velocitymax="100" copyentityangle="true" />
+        <ParticleEmitter particle="fleshsmoke" particlespersecond="10" anglemin="-10" anglemax="10" scalemin="1" scalemax="1.5" velocitymin="5" velocitymax="200" copyentityangle="true" />
+      </StatusEffect>
+      <!-- make the item unusable when there's less than 10% oxygen -->
+      <!--<StatusEffect type="OnUse" target="Hull,This" UsableIn="None">
+        <Conditional OxygenPercentage="lt 10"/>
+      </StatusEffect>-->
+      <!-- make the item usable again when there's more than 10% oxygen -->
+      <!--<StatusEffect type="OnFailure" target="Hull,This" UsableIn="Air">
+        <Conditional OxygenPercentage="gt 10"/>
+      </StatusEffect>-->
+      <!-- when using, the contained welding fuel tank will detoriate (= lose fuel) -->
+      <StatusEffect type="OnUse" targettype="Contained" targets="oxygentank" Condition="-4.0" />
+      <StatusEffect type="OnUse" targettype="Contained" targets="oxygenitetank" Condition="-2.0" />
+      <!-- do burn damage to characters -->
+      <StatusEffect type="OnUse" target="UseTarget">
+        <Affliction identifier="huskinfection" amount="3" />
+        <Affliction identifier="burn" amount="0.1" />
+      </StatusEffect>
+      <RequiredSkill identifier="weapons" level="50" />
+      <!-- welding and incendium fuel tanks drain on every use -->
+      <StatusEffect type="OnUse" targettype="Contained" targets="weldingfueltank,incendiumfueltank" Condition="-9.0" />
+    </RepairTool>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="-29,-48" itemrotation="-27" containedspritedepth="0.56" containedstateindicatorstyle="tank">
+      <Containable items="weldingtoolfuel,oxygensource" />
+    </ItemContainer>
+    <aitarget sightrange="5000" soundrange="500" fadeouttime="5" />
+  </Item>
+  <!-- -->
+  <Item name="Spring Hammer" identifier="frogsspringhammer" category="Weapon" Tags="smallitem,mountableweapon" Scale="0.5" cargocontaineridentifier="metalcrate" impactsoundtag="impact_metal_light" RequireAimToUse="True" description="BOING!">
+    <PreferredContainer primary="crewcab" secondary="armcab" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" />
+    <Price baseprice="850" sold="false" canbespecial="false" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="320,64,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/melee.png" sourcerect="0,89,121,55" depth="0.55" origin="0.5,0.5" />
+    <Body width="120" height="48" density="50" />
+    <MeleeWeapon slots="RightHand+LeftHand,Any" controlpose="true" aimpos="45,10" handle1="-20,0" handle2="-10,5" holdangle="60" reload="1" range="100" combatpriority="5" msg="ItemMsgPickUpSelect">
+      <Attack targetimpulse="80">
+        <Affliction identifier="stun" strength="0.8" />
+        <Affliction identifier="blunttrauma" strength="1" />
+      </Attack>
+      <StatusEffect type="OnUse">
+        <Sound type="OnUse" file="Content/Items/Weapons/ToyHammerHit1.ogg" range="800" selectionmode="Random" />
+        <Sound type="OnUse" file="Content/Items/Weapons/ToyHammerHit2.ogg" range="800" />
+        <Sound type="OnUse" file="Content/Items/Weapons/ToyHammerHit3.ogg" range="800" />
+        <Sound type="OnUse" file="Content/Items/Weapons/ToyHammerHit4.ogg" range="800" />
+        <Sound type="OnUse" file="Content/Items/Weapons/ToyHammerHit5.ogg" range="800" />
+        <Sound type="OnUse" file="Content/Items/Weapons/ToyHammerHit6.ogg" range="800" />
+      </StatusEffect>
+    </MeleeWeapon>
+    <aitarget sightrange="500" soundrange="1000" fadeouttime="3" />
+  </Item>
+  <!-- remake into a slap bracelet? -->
+  <Item name="Slapping Glove" identifier="frogsslapglove" category="Weapon" Tags="smallitem,weapon,gunsmith,mountableweapon" cargocontaineridentifier="metalcrate" scale="0.5" impactsoundtag="impact_metal_light" RequireAimToUse="True" description="One of the rarest materials on Europa.">
+    <PreferredContainer secondary="wreckarmcab,abandonedarmcab" />
+    <PreferredContainer secondary="abandonedstoragecab" />
+    <PreferredContainer secondary="beaconsupplycab" />
+    <PreferredContainer primary="secarmcab" secondary="armcab" />
+    <Price baseprice="50" sold="false" />
+    <Deconstruct time="10">
+      <Item identifier="iron" />
+    </Deconstruct>
+    <Fabricate suitablefabricators="fabricator" requiredtime="10">
+      <RequiredSkill identifier="weapons" level="30" />
+      <RequiredItem identifier="iron" amount="2" />
+    </Fabricate>
+    <InventoryIcon texture="Content/Items/Jobgear/TalentGear.png" sourcerect="123,368,38,56" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/melee.png" sourcerect="124,89,74,30" depth="0.55" origin="0.5,0.5" />
+    <Body width="30" height="30" density="25" />
+    <MeleeWeapon slots="Any,LeftHand" aimpos="40,-5" handle1="-10,0" holdangle="-10" reload="0.75" range="50" combatPriority="25" msg="ItemMsgPickUpSelect">
+      <Attack targetimpulse="2" severlimbsprobability="0" itemdamage="1" structuredamage="0" structuresoundtype="StructureSlash">
+        <Affliction identifier="blunttrauma" strength="10" />
+        <Affliction identifier="stun" strength="0.5" />
+        <Affliction identifier="stun" strength="10" probability="0.05" />
+        <StatusEffect type="OnUse" target="Character">
+          <Sound file="Content/Items/Weapons/Smack2.ogg" range="800" />
+        </StatusEffect>
+      </Attack>
+    </MeleeWeapon>
+    <aitarget sightrange="500" soundrange="250" fadeouttime="1" />
+    <Quality>
+      <QualityStat stattype="StrikingPowerMultiplier" value="0.1" />
+    </Quality>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+  </Item>
+  <!-- -->
+  <Item name="Model 7" identifier="frogstasershotgun" category="Weapon" cargocontaineridentifier="metalcrate" tags="mediumitem,weapon,gun,gunsmith,mountableweapon,shotgun,stungun" Scale="0.5" impactsoundtag="impact_metal_light" description="Designed as a pacification tool for some of the largest prisons on Europa.">
+    <PreferredContainer primary="secarmcab" secondary="armcab,weaponholder" />
+    <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab" />
+    <Price baseprice="840" sold="false" />
+    <InventoryIcon texture="%ModDir%/Textures/thumb.png" sourcerect="384,0,64,64" origin="0.5,0.5" />
+    <Sprite texture="%ModDir%/Textures/rifle.png" sourcerect="0,266,192,54" depth="0.55" origin="0.5,0.25" />
+    <Body width="180" height="30" density="25" />
+    <Holdable slots="Any,RightHand+LeftHand" controlpose="true" holdpos="40,-10" aimpos="55,5" handle1="-25,-16" handle2="40,5" holdangle="-40" msg="ItemMsgPickUpSelect" />
+    <RangedWeapon barrelpos="80,5" launchimpulse="22.0" spread="-8" unskilledspread="0" combatPriority="80" reload="0.8" drawhudwhenequipped="true" crosshairscale="0.2">
+      <Crosshair texture="Content/Items/Weapons/Crosshairs.png" sourcerect="0,256,256,256" />
+      <CrosshairPointer texture="Content/Items/Weapons/Crosshairs.png" sourcerect="256,256,256,256" />
+      <ParticleEmitter particle="muzzleflash" particleamount="1" velocitymin="0" velocitymax="0" />
+      <Sound file="Content/Items/Weapons/ShotgunShot1.ogg" type="OnUse" range="3000" selectionmode="Random" />
+      <Sound file="Content/Items/Weapons/ShotgunShot2.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Weapons/ShotgunShot3.ogg" type="OnUse" range="3000" />
+      <Sound file="Content/Items/Weapons/ShotgunShot4.ogg" type="OnUse" range="3000" />
+      <StatusEffect type="OnUse">
+        <RequiredItem items="stungunammo" type="Contained" targetslot="1" />
+        <Sound file="Content/Items/Weapons/TaserShot1.ogg" type="OnUse" range="3000" selectionmode="Random" />
+        <Sound file="Content/Items/Weapons/TaserShot2.ogg" type="OnUse" range="3000" />
+      </StatusEffect>
+      <StatusEffect type="OnUse">
+        <Explosion range="150.0" force="2.5" shockwave="false" smoke="false" flash="true" sparks="false" flames="false" underwaterbubble="false" camerashake="6.0" />
+      </StatusEffect>
+      <RequiredItems items="shotgunammo,stungunammo" type="Contained" msg="ItemMsgAmmoRequired" />
+      <RequiredSkill identifier="weapons" level="50" />
+    </RangedWeapon>
+    <ItemContainer capacity="1" maxstacksize="1" hideitems="false" containedstateindicatorslot="1" containedstateindicatorstyle="bullet" containedspritedepth="0.56">
+      <Containable items="stungunammo" hide="true" />
+      <SlotIcon slotindex="2" texture="Content/UI/CampaignUIAtlas2.png" sourcerect="896,536,128,64" origin="0.45,0.5" />
+      <SubContainer capacity="1" maxstacksize="5">
+        <Containable items="shotgunammo" hide="true" />
+      </SubContainer>
+      <SubContainer capacity="1" maxstacksize="1">
+        <Containable items="flashlight" hide="false" itempos="26,-3" setactive="true" />
+      </SubContainer>
+    </ItemContainer>
+    <aitarget sightrange="3000" soundrange="5000" fadeouttime="5" />
+    <Quality>
+      <QualityStat stattype="FirepowerMultiplier" value="0.1" />
+    </Quality>
+    <Upgrade gameversion="0.10.0.0" scale="0.5" />
+  </Item>
+</Items>
