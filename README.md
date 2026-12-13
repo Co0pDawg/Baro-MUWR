@@ -24,12 +24,13 @@ package.
 - **Unique Weapon Spawn Adjustments (6 vanilla overrides):** generated from your installed game's
   current XML for `shotgununique`, `smgunique`, `divingknifeunique`, `grenadelauncher`,
   `spearunique`, and `flamerunique`, applying only the `0.015` wreck/abandoned spawn-probability
-  adjustments onto the matching current vanilla `PreferredContainer` entries (preserving current
-  vanilla changes such as pirate containers).
+  adjustments onto the matching current vanilla `PreferredContainer` entries. The lower chance
+  applies to every container in that entry, pirate ones included.
 - **Retool fabricator recipes (27 unique weapons):** adds a Fabricator recipe (`Weapons` skill 60,
   20s) to the 4 quality-bearing vanilla uniques (`shotgununique`, `smgunique`, `divingknifeunique`,
   `grenadelauncher`) and 23 unique MUW weapons (18 ranged, 5 melee). Each recipe takes the weapon
-  itself (`usecondition="false"`) plus deconstruction-equivalent parts so you can retool found
+  itself (`usecondition="false"`) plus deconstruction-equivalent parts (the Heavy Fissile Accelerator leaves out its lead, to fit the
+  fabricator's input slots) so you can retool found
   uniques for quality.
   - **Note on quality:** a retool **re-rolls quality** from scratch based on the crafter's skill
     and talents — it **can come out lower** than the weapon you put in.

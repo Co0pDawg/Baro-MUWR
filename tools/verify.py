@@ -103,14 +103,26 @@ QUALITY_STAT_COMPONENTS: dict[str, frozenset[str] | None] = {
     "condition": None,
     "firepowermultiplier": frozenset({"rangedweapon", "turret"}),
     "firingratemultiplier": frozenset({"rangedweapon", "turret"}),
-    "explosionradius": frozenset({"rangedweapon", "projectile", "explosive"}),
-    "explosiondamage": frozenset({"rangedweapon", "projectile", "explosive"}),
+    # A RangedWeapon also honors these when it launches explosive ammo (checked separately).
+    "explosionradius": frozenset({"projectile", "throwable"}),
+    "explosiondamage": frozenset({"projectile", "throwable"}),
     "strikingpowermultiplier": frozenset({"meleeweapon"}),
     "strikingspeedmultiplier": frozenset({"meleeweapon"}),
     "repairspeed": frozenset({"repairable", "repairtool"}),
     "repairtoolstructurerepairmultiplier": frozenset({"repairtool"}),
     "repairtoolstructuredamagemultiplier": frozenset({"repairtool"}),
     "repairtooldeattachtimemultiplier": frozenset({"repairtool"}),
+}
+
+# Ammo whose explosion is scaled by the launcher's quality.
+EXPLOSIVE_AMMO: frozenset[str] = frozenset({"grenade"})
+
+# A fabricator has 5 input slots.
+FABRICATOR_INPUT_SLOTS = 5
+
+# Scrap outputs deliberately left out of a retool recipe so that it fits the slots.
+DROPPED_PARTS: dict[str, frozenset[str]] = {
+    "frogsheavynucleargun": frozenset({"lead"}),
 }
 
 ALLOWED_NON_RETOOL_FABRICATE: frozenset[str] = frozenset(
@@ -320,8 +332,11 @@ def check_retool_target(
 
     # 2. Quality stats must exist and be honored by the item's components.
     comps = {c.tag.lower() for c in el if isinstance(c.tag, str)}
-    has_explosion = any(
-        isinstance(n.tag, str) and n.tag.lower() == "explosion" for n in el.iter()
+    launches_explosives = "rangedweapon" in comps and any(
+        isinstance(n.tag, str)
+        and n.tag.lower() == "containable"
+        and EXPLOSIVE_AMMO & set(split_csv(low(n).get("items")))
+        for n in el.iter()
     )
     quality_stats: list[tuple[str, str]] = []
     for q in el:
@@ -344,7 +359,7 @@ def check_retool_target(
         allowed_comps = QUALITY_STAT_COMPONENTS[st]
         if allowed_comps is None:
             continue
-        if st in ("explosionradius", "explosiondamage") and has_explosion:
+        if st in ("explosionradius", "explosiondamage") and launches_explosives:
             continue
         if not (comps & allowed_comps):
             failures.append(
@@ -405,6 +420,12 @@ def check_retool_target(
         amt = int(r.get("amount", r.get("count", "1")))
         part_counts[rid] = part_counts.get(rid, 0) + amt
 
+    if len(req_items) > FABRICATOR_INPUT_SLOTS:
+        failures.append(
+            f"{ident}: {len(req_items)} ingredients do not fit "
+            f"{FABRICATOR_INPUT_SLOTS} fabricator input slots"
+        )
+
     if not part_counts:
         failures.append(f"{ident}: retool recipe has no parts")
     elif part_counts != dict(expected_parts):
@@ -442,7 +463,9 @@ def check_craft_deconstruct_surplus(ident: str, el: ET.Element) -> list[str]:
             )
         for mat, dec_qty in sorted(dec.items()):
             out_qty = fab_amt * dec_qty
-            in_qty = req_parts.get(mat, 0)
+            # A retool destroys the weapon it takes in, so that weapon's own scrap is
+            # part of what the recipe spends.
+            in_qty = req_parts.get(mat, 0) + q_self * dec_qty
             if out_qty > in_qty:
                 failures.append(
                     f"{ident}: craft-then-deconstruct surplus on {mat} "
@@ -761,6 +784,8 @@ def check(
                 failures.append(f"{ident}: fallback vanilla item {fallback_id!r} not in game")
                 continue
             expected_parts = deconstruct_map(game[fallback_id.lower()][0])
+        dropped = DROPPED_PARTS.get(ident, frozenset())
+        expected_parts = {k: v for k, v in expected_parts.items() if k not in dropped}
         failures += check_retool_target(ident, el, expected_parts, fallback_id is not None)
 
     # 5. Verify craft-then-deconstruct surplus on EVERY item in the package.

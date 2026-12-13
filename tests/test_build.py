@@ -44,6 +44,7 @@ FIXTURE_WEAPONS = """<Items>
     <PreferredContainer secondary="wrecksecarmcab,abandonedsecarmcab,piratesecarmcab" spawnprobability="0.1" />
     <Deconstruct time="10"><Item identifier="steel" /><Item identifier="titaniumaluminiumalloy" /></Deconstruct>
     <RangedWeapon reload="1.0" />
+    <ItemContainer capacity="6"><Containable items="grenade" /></ItemContainer>
     <Quality>
       <QualityStat stattype="ExplosionRadius" value="0.1" />
       <QualityStat stattype="ExplosionDamage" value="0.1" />
@@ -317,6 +318,51 @@ def test_verify_fails_on_ignored_quality_stat(env: dict[str, Path]) -> None:
     edit_xml(path, wrong_stat)
     failures = verify_fixture(env)
     assert any("ignored by components" in f for f in failures)
+
+
+def test_verify_fails_on_explosion_stat_on_a_bullet_gun(env: dict[str, Path]) -> None:
+    """A camera-shake <Explosion> does not make a gun honor explosion quality."""
+    path = env["out"] / "frogweps.xml"
+
+    def explosion_stat(root: ET.Element) -> None:
+        item = next(
+            el for el in root if el.attrib.get("identifier") == "muw_ranged_own"
+        )
+        qs = item.find("Quality/QualityStat")
+        weapon = item.find("RangedWeapon")
+        assert qs is not None and weapon is not None
+        qs.attrib["stattype"] = "ExplosionDamage"
+        effect = ET.SubElement(weapon, "StatusEffect", {"type": "OnUse"})
+        ET.SubElement(effect, "Explosion", {"camerashake": "6.0"})
+
+    edit_xml(path, explosion_stat)
+    failures = verify_fixture(env)
+    assert any("ignored by components" in f for f in failures)
+
+
+def test_build_and_verify_fail_on_too_many_ingredients(env: dict[str, Path]) -> None:
+    """A recipe needing more than the 5 fabricator input slots fails build and verify."""
+    parts = "".join(f'<Item identifier="part{n}" />' for n in range(5))
+    item = ET.fromstring(
+        f'<Item identifier="biggun" category="Weapon"><Deconstruct>{parts}</Deconstruct>'
+        "<RangedWeapon /></Item>"
+    )
+    with pytest.raises(build.BuildError, match="input slots"):
+        build.add_retool_recipe(item, {}, {"biggun": None})
+
+    path = env["out"] / "frogweps.xml"
+
+    def add_ingredients(root: ET.Element) -> None:
+        fab = next(
+            el for el in root if el.attrib.get("identifier") == "muw_ranged_own"
+        ).find("Fabricate")
+        assert fab is not None
+        for n in range(5):
+            ET.SubElement(fab, "RequiredItem", {"identifier": f"part{n}"})
+
+    edit_xml(path, add_ingredients)
+    failures = verify_fixture(env)
+    assert any("input slots" in f for f in failures)
 
 
 def test_build_and_verify_fail_on_category_material(env: dict[str, Path]) -> None:

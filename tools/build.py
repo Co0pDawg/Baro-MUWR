@@ -109,6 +109,14 @@ RETOOL_TARGETS: dict[str, str | None] = {
     "frogspyschoknife": None,
 }
 
+# A fabricator has 5 input slots and the weapon itself takes one of them.
+FABRICATOR_INPUT_SLOTS = 5
+
+# Scrap outputs left out of a retool recipe so that it fits the input slots.
+DROPPED_PARTS: dict[str, frozenset[str]] = {
+    "frogsheavynucleargun": frozenset({"lead"}),
+}
+
 MODDIR_RE = re.compile(re.escape("%ModDir%"), re.IGNORECASE)
 
 
@@ -371,8 +379,16 @@ def add_retool_recipe(
             )
         parts = list(fallback_parts.get(fallback_id.lower(), ()))
 
+    dropped = DROPPED_PARTS.get(ident, frozenset())
+    parts = [(part_id, amount) for part_id, amount in parts if part_id.lower() not in dropped]
+
     if not parts:
         raise BuildError(f"{raw_ident}: retool target has no parts")
+    if len(parts) + 1 > FABRICATOR_INPUT_SLOTS:
+        raise BuildError(
+            f"{raw_ident}: {len(parts) + 1} ingredients do not fit "
+            f"{FABRICATOR_INPUT_SLOTS} fabricator input slots"
+        )
 
     fab = ET.SubElement(
         el,
