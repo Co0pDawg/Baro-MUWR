@@ -15,7 +15,7 @@ part of this repository will be changed or removed on request.
 
 - **More Unique Weapons (`2900879567`):**
   > "everyone is more then welcome and have my full permission to make patches / reuploads of this mod or use any of the code or assets."
-- **Unique Weapon Spawn Adjustments (`3166346778`):** its Workshop page has no permission statement of its own (checked 2026-12-13). It is by the same author as More Unique Weapons, whose statement above names "this mod". Only its spawn-chance value is reused; none of its files are copied.
+- **Unique Weapon Spawn Adjustments (`3166346778`):** a companion mod to More Unique Weapons by the same author, so it is treated as covered by the statement above. Its own Workshop page has no separate permission statement (checked 2026-12-13). Only its spawn-chance value is reused; none of its files are copied.
 - **Weapons Retooled (`2650900426`):**
   > "If you want to update it to the current version of the game, feel free to do so."
 
