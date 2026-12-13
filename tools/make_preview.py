@@ -3,7 +3,7 @@
 Usage: python tools/make_preview.py [output.png]   (needs Pillow)
 
 It follows the original More Unique Weapons preview: the weapons scattered over a dark
-wall with a red light strip. A title band and a quality star mark it as the retooled build.
+background. A title band and a quality star mark it as the retooled build.
 """
 
 import math
@@ -69,12 +69,6 @@ def draw_background() -> Image.Image:
     for y in range(SIZE):
         shade = int(22 * (1 - y / SIZE))
         d.line([(0, y), (SIZE, y)], fill=(8 + shade, 9 + shade, 12 + shade, 255))
-    # the red light strip along the top of the wall
-    d.rectangle([0, 66, SIZE, 92], fill=(44, 34, 34, 255))
-    for x in range(0, SIZE, 58):
-        d.rectangle([x + 6, 74, x + 46, 83], fill=(150, 34, 36, 255))
-    d.line([(0, 66), (SIZE, 66)], fill=(96, 84, 76, 255), width=3)
-    d.line([(0, 92), (SIZE, 92)], fill=(96, 84, 76, 255), width=3)
     return img
 
 
