@@ -63,7 +63,8 @@ Compared to the original *More Unique Weapons* release, this package tunes the p
 - **Military Assault Rifle (`frogsmilitaryassaultrifle`):** reload slowed to `0.15` and adds the
   vanilla assault rifle's `0.9` movement-speed multiplier while held.
 - **Viper Subcompact (`frogsviperunique`):** reload slowed to `0.075`.
-- **Deadeye Bullpup (`frogsbullpupassaultrifle`):** spread raised to `1` (`8` unskilled).
+- **Deadeye Bullpup (`frogsbullpupassaultrifle`):** reload set to `0.24`, the vanilla assault rifle's
+  rate (the original set none, so it fired once a second), and spread raised to `1` (`8` unskilled).
 - **Thresher (`frogssmallboreunique`):** reload slowed to `0.15` and base price lowered to `1400`.
 - **Heavy Fissile Accelerator (`frogsheavynucleargun`):** damage modifier lowered to `2.0` and base
   price to `1800`.

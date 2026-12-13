@@ -1956,7 +1956,7 @@ def _check_frogsbullpupassaultrifle(item: ET.Element) -> None:
     assert rw is not None
     assert rw.attrib.get("spread") == "1"
     assert rw.attrib.get("unskilledspread") == "8"
-    assert "reload" not in {k.lower() for k in rw.attrib}
+    assert rw.attrib.get("reload") == "0.24"
     assert price is not None and price.attrib.get("baseprice") == "1600"
     assert item.find("Holdable/StatusEffect[@ReloadTimer]") is not None
     assert rw.find("StatusEffect[@ReloadTimer]") is not None
