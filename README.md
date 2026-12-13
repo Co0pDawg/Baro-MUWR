@@ -48,8 +48,9 @@ Compared to the original *More Unique Weapons* release, this package tunes the p
 - **Death Venom (`frogsliquiddeath`):** base price raised to `400`; melee/injection now hits only
   characters, requires `Medical` skill `60` (with skill requirement hint), and deals `4` organ
   damage/s for `10s` on success (`2`/s on failure) while consuming the syringe once per hit; syringe
-  gun projectile deals `8` organ damage/s for `4s`. Each dose is a percentage of the
-  target's maximum health: `40%` per successful melee hit and `32%` per syringe-gun hit.
+  gun projectile deals `8` organ damage/s for `4s`. Each dose is fixed damage: `40` per successful
+  melee hit and `32` per syringe-gun hit, which is that percentage of a normal human's health and a
+  smaller share of a bigger creature's.
 - **Antique Cannon (`frogsbigscrapcannon`) & Cannonball (`frogscannonball`):** Antique Cannon fires
   `1` projectile per shot (down from `8`) and drops in base price to `900`; Cannonball drops in base
   price to `100` and structure damage to `40`.
@@ -57,7 +58,8 @@ Compared to the original *More Unique Weapons* release, this package tunes the p
   skill `30`.
 - **Shredder (`frogsbuzzsaw`):** lacerations lowered to `25` and bleeding to `8`.
 - **Giftgiver (`frogsinfusedhuskstinger`):** husk infection lowered to `10` and paralysis to `3`.
-- **Contamination Device (`frogshusksprayer`):** oxygen tank drain now triggers on every use
+- **Contamination Device (`frogshusksprayer`):** welding and incendium fuel now fire it (the original
+  accepted those tanks but would not use them), every tank type now drains on every use
   (`OnUse`, not just failed uses) and husk infection is lowered to `3`.
 - **Watchers Eye (`frogswatcherseye`):** range halved to `300`, and it now requires and drains an
   inserted alien power cell (`-5.0` condition per second while used).

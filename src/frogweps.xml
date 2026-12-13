@@ -1355,10 +1355,10 @@
       <RequiredSkill identifier="medical" level="60" />
       <StatusEffect type="OnSuccess" target="This" Condition="-100.0" setvalue="true" />
       <StatusEffect type="OnFailure" target="This" Condition="-100.0" setvalue="true" />
-      <StatusEffect tags="poison" type="OnSuccess" target="UseTarget" duration="10" delay="1.0" multiplyafflictionsbymaxvitality="true">
+      <StatusEffect tags="poison" type="OnSuccess" target="UseTarget" duration="10" delay="1.0">
         <Affliction identifier="organdamage" amount="4" />
       </StatusEffect>
-      <StatusEffect tags="poison" type="OnFailure" target="UseTarget" duration="10" delay="1.0" multiplyafflictionsbymaxvitality="true">
+      <StatusEffect tags="poison" type="OnFailure" target="UseTarget" duration="10" delay="1.0">
         <Affliction identifier="organdamage" amount="2" />
       </StatusEffect>
       <!-- Remove the item when fully used -->
@@ -1370,7 +1370,7 @@
       <StatusEffect type="OnImpact" target="This" Condition="-100.0" disabledeltatime="true">
         <Sound file="Content/Items/Medical/Syringe.ogg" range="500" />
       </StatusEffect>
-      <StatusEffect tags="poison" type="OnImpact" target="UseTarget" duration="4.0" delay="0.8" multiplyafflictionsbymaxvitality="true">
+      <StatusEffect tags="poison" type="OnImpact" target="UseTarget" duration="4.0" delay="0.8">
         <Affliction identifier="organdamage" amount="8" />
       </StatusEffect>
     </Projectile>
@@ -1577,7 +1577,7 @@
     <Body width="150" height="77" density="25" />
     <Holdable slots="RightHand+LeftHand,Any" controlpose="true" aimpos="30,-20" handle1="0,-7" handle2="55, 20" msg="ItemMsgPickUpSelect" />
     <RepairTool firedamage="0.0" structurefixamount="0.0" range="500" barrelpos="10,20" fireprobability="0.0" repairmultiple="true" repairthroughwalls="false" repairthroughholes="true" combatpriority="0" spread="25" unskilledspread="25">
-      <RequiredItems items="oxygensource" type="Contained" msg="ItemMsgOxygenTankRequired" />
+      <RequiredItems items="oxygensource,weldingtoolfuel" type="Contained" msg="ItemMsgOxygenTankRequired" />
       <ParticleEmitter particle="frogshuskspray" particlespersecond="80" anglemin="0" anglemax="0" velocitymin="1000" velocitymax="1500" highqualitycollisiondetection="true" />
       <ParticleEmitter particle="bubbles" particlespersecond="20" anglemin="-10" anglemax="10" scalemin="0.3" scalemax="0.7" velocitymin="5" velocitymax="100" copyentityangle="true" />
       <!--<ParticleEmitter particle="flamethrowersmoke" particlespersecond="80" anglemin="0" anglemax="0" velocitymin="200" velocitymax="500"/>-->
@@ -1604,7 +1604,7 @@
         <Affliction identifier="burn" amount="0.1" />
       </StatusEffect>
       <RequiredSkill identifier="weapons" level="50" />
-      <!-- never runs today: the use check above only accepts an oxygen source -->
+      <!-- welding and incendium fuel tanks drain on every use -->
       <StatusEffect type="OnUse" targettype="Contained" targets="weldingfueltank,incendiumfueltank" Condition="-9.0" />
     </RepairTool>
     <ItemContainer capacity="1" maxstacksize="1" hideitems="false" itempos="-29,-48" itemrotation="-27" containedspritedepth="0.56" containedstateindicatorstyle="tank">

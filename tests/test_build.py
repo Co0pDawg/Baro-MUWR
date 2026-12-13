@@ -694,19 +694,28 @@ def test_verify_fails_on_fixed_quality_retool_recipe(env: dict[str, Path]) -> No
     assert any("fixed Quality" in f for f in verify_fixture(env))
 
 
-def test_death_venom_doses_scale_with_max_vitality() -> None:
-    """The approved percentages hold for any target only with the max-vitality flag."""
+def _muw_source_item(identifier: str) -> ET.Element:
     root = ET.parse(build.DEFAULT_SRC / "frogweps.xml").getroot()
-    venom = next(
-        el for el in root.iter() if el.attrib.get("identifier") == "frogsliquiddeath"
-    )
+    return next(el for el in root.iter() if el.attrib.get("identifier") == identifier)
+
+
+def test_death_venom_doses_are_fixed_damage() -> None:
+    """The owner chose fixed damage, so big creatures take a smaller share of their health."""
     doses = [
         effect
-        for effect in venom.iter("StatusEffect")
+        for effect in _muw_source_item("frogsliquiddeath").iter("StatusEffect")
         if any(a.attrib.get("identifier") == "organdamage" for a in effect.findall("Affliction"))
     ]
     assert len(doses) == 3
-    assert all(e.attrib.get("multiplyafflictionsbymaxvitality") == "true" for e in doses)
+    assert not any("multiplyafflictionsbymaxvitality" in e.attrib for e in doses)
+
+
+def test_contamination_device_fires_every_tank_it_accepts() -> None:
+    """A tank the device lets you load must also satisfy its use check."""
+    device = _muw_source_item("frogshusksprayer")
+    required = device.find("RepairTool/RequiredItems").attrib["items"].split(",")  # type: ignore[union-attr]
+    accepted = device.find("ItemContainer/Containable").attrib["items"].split(",")  # type: ignore[union-attr]
+    assert set(accepted) <= set(required)
 
 
 def test_build_allows_empty_dir_and_localmods_subfolder(
