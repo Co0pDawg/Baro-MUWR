@@ -11,112 +11,45 @@ theirs; removed on request. See [CREDITS.md](CREDITS.md) for permissions and tra
 
 # More Unique Weapons Retooled - H&H Updated
 
-A maintained rebuild for current Barotrauma (`1.15.38.1`, Home & Harbor compatible) that brings
-together More Unique Weapons, Unique Weapon Spawn Adjustments, and Weapons Retooled into one
-package.
+A maintained rebuild of More Unique Weapons, Unique Weapon Spawn Adjustments and Weapons Retooled for current Barotrauma: 44 unique weapons and gadgets to find, rarer spawns, and a way to re-roll the quality of your best finds at the fabricator.
 
-## What the mod does
+<!-- screenshot: docs/images/more-unique-weapons-retooled.png (in-game, added later) -->
 
-- **More Unique Weapons (44 items):** ports all 44 items, referenced art/sound assets, particles,
-  and Russian localization, fixes 41 case-only `JobGear` paths for Linux compatibility, fixes a
-  typo (`holdtigger` -> `holdtrigger`) on Black Pirahna, fixes the broken `StrikingPowerMultiplier`
-  quality stat on Rhino, Antique Revolver, and Black Pirahna to `FirepowerMultiplier`, and applies
-  the balance adjustments listed below.
-- **Unique Weapon Spawn Adjustments (5 spawn overrides; 6 vanilla overrides total):** generated from
-  your installed game's current XML for `shotgununique`, `smgunique`, `divingknifeunique`,
-  `spearunique`, and `flamerunique`, applying only the `0.015` wreck/abandoned spawn-probability
-  adjustments onto the matching current vanilla `PreferredContainer` entries. The lower chance
-  applies to every container in that entry, pirate ones included. `grenadelauncher` has no spawn
-  adjustment and is overridden only to add its retool recipe.
-- **Retool fabricator recipes (27 unique weapons):** adds a Fabricator recipe (`Weapons` skill 60,
-  20s) to the 4 quality-bearing vanilla uniques (`shotgununique`, `smgunique`, `divingknifeunique`,
-  `grenadelauncher`) and 23 unique MUW weapons (18 ranged, 5 melee). Each recipe takes the weapon
-  itself at any condition (`usecondition="false"`, `mincondition="0.0"`, `maxcondition="1.0"`) plus
-  deconstruction-equivalent parts (the Heavy Fissile Accelerator leaves out its lead, to fit the
-  fabricator's input slots) so you can retool found
-  uniques for quality.
-  - **Note on quality:** a retool **re-rolls quality** from scratch based on the crafter's skill
-    and talents — it **can come out lower** than the weapon you put in.
+## Get it
 
-## Balance changes
+[More Unique Weapons Retooled - H&H Updated on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3855796076). To use it from this repo instead, build the package from your own Barotrauma installation and copy it into `LocalMods/`; the steps are in [docs/development.md](docs/development.md).
 
-Compared to the original *More Unique Weapons* release, this package tunes the ported MUW items:
+Requirements:
 
-- **Spawn rates:** all 35 MUW `0.015` wreck/abandoned spawn probabilities are lowered to `0.01`
-  (other probabilities — `0.02`, `0.04`, `0.005`, `1` — and the 5 vanilla `0.015` overrides are
-  unchanged).
-- **Death Venom (`frogsliquiddeath`):** base price raised to `400`; melee/injection now hits only
-  characters, requires `Medical` skill `60` (with skill requirement hint), and deals `4` organ
-  damage/s for `10s` on success (`2`/s on failure) while consuming the syringe once per hit; syringe
-  gun projectile deals `8` organ damage/s for `4s`. In the original, only the syringe gun poisoned;
-  a melee or health-screen use did nothing. Each dose is fixed damage: `40` per successful
-  melee hit and `32` per syringe-gun hit, which is that percentage of a normal human's health and a
-  smaller share of a bigger creature's.
-- **Antique Cannon (`frogsbigscrapcannon`) & Cannonball (`frogscannonball`):** Antique Cannon fires
-  `1` projectile per shot (down from `8`) and drops in base price to `900`; Cannonball drops in base
-  price to `100` and structure damage to `40`.
-- **Paralyzant Sprayer (`frogsparalyzantsprayer`):** stun reduced to `4` and requires `Weapons`
-  skill `30`.
-- **Shredder (`frogsbuzzsaw`):** lacerations lowered to `25` and bleeding to `8`.
-- **Giftgiver (`frogsinfusedhuskstinger`):** husk infection lowered to `10` and paralysis to `3`.
-- **Contamination Device (`frogshusksprayer`):** welding and incendium fuel now fire it (the original
-  accepted those tanks but would not use them), every tank type now drains on every use
-  (`OnUse`, not just failed uses) and husk infection is lowered to `3`.
-- **Watchers Eye (`frogswatcherseye`):** range halved to `300`, and it now requires and drains an
-  inserted alien power cell (`-5.0` condition per second while used).
-- **Military Assault Rifle (`frogsmilitaryassaultrifle`):** reload slowed to `0.15` and adds the
-  vanilla assault rifle's `0.9` movement-speed multiplier while held.
-- **Viper Subcompact (`frogsviperunique`):** reload slowed to `0.075`.
-- **Deadeye Bullpup (`frogsbullpupassaultrifle`):** still semi-automatic, but the shortest time between
-  clicked shots rises from `0.12` to `0.24`, the vanilla assault rifle's rate, and spread is raised to
-  `1` (`8` unskilled).
-- **Thresher (`frogssmallboreunique`):** reload slowed to `0.15` and base price lowered to `1400`.
-- **Heavy Fissile Accelerator (`frogsheavynucleargun`):** damage modifier lowered to `2.0` and base
-  price to `1800`.
-- **Mabuguren (`frogsniperrifle`):** damage modifier lowered to `1.2`.
-- **Moloch Knife (`frogslongdivingknife`):** bleeding lowered to `20`.
-- **Katana (`frogskatana`):** lacerations lowered to `30` and bleeding to `12`.
-- **Choppy (`frogspyschoknife`):** active speed multiplier lowered to `1.15`.
-- **Shock Shield (`frogsshockriotshield`):** health lowered to `150`.
-- **Prices:** Solid Gold Statuette (`frogsgoldenstatue`) `5000`, Antique Revolver
-  (`frogssingleactionrevolver`) `300`, Magnetic-Feed Autoshotgun (`frogscompactautoshotgun`) `1400`,
-  and Slapping Glove (`frogsslapglove`) `50`.
+- Barotrauma **1.15.38.1** (Home & Harbor compatible).
+
+Don't enable it next to the original mods; see Compatibility below.
+
+## What it does
+
+- **More Unique Weapons.** All 44 items from the original mod, with their art, sounds, particles and Russian localization.
+- **Rarer finds.** The unique weapons spawn less often in wrecks and abandoned outposts, and the vanilla uniques (`shotgununique`, `smgunique`, `divingknifeunique`, `spearunique`, `flamerunique`) spawn less often there too.
+- **Retool.** Put a unique weapon back in the fabricator to give it a new quality level. 27 weapons have a Fabricator recipe (`Weapons` skill 60, 20s) that takes the weapon itself at any condition plus its scrap parts. A retool **re-rolls quality** from scratch based on the crafter's skill and talents, so it **can come out lower** than the weapon you put in.
+- **A balance pass** on many of the ported weapons (damage, reload, prices, spawn rates) to keep them close to vanilla. The full list of every change is in [docs/details.md](docs/details.md).
+
+## Testing status
+
+- The build and verification scripts have tests (`python -m pytest -q`), and `tools/verify.py` checks the built package against your installed game.
+- This repo records no in-game test results.
+- Multiplayer has not been tested.
 
 ## Compatibility
 
-**Don't enable with the originals.** Disable *More Unique Weapons*, *Unique Weapon Spawn
-Adjustments*, and *Weapons Retooled* before enabling this package; running them together causes
+**Don't enable with the originals.** Disable *More Unique Weapons*, *Unique Weapon Spawn Adjustments*, and *Weapons Retooled* before enabling this package; running them together causes
 duplicate definitions and conflicting overrides.
 
-## How to build
+## Credits
 
-This repo does not commit generated vanilla XML. Build the complete package (`build/MUWR/`) from
-your own Barotrauma installation:
+All original art and design belong to the authors named at the top of this page; see [CREDITS.md](CREDITS.md) for permissions and translator credits.
 
-```sh
-python -I tools/build.py "D:/Steam Library/steamapps/common/Barotrauma"
-python -I tools/verify.py "D:/Steam Library/steamapps/common/Barotrauma"
-python -m pytest -q
-```
+## For developers
 
-Copy `build/MUWR/` into your game's `LocalMods/` folder (or pass `--out` pointing to a folder
-under `LocalMods/`) and enable **More Unique Weapons Retooled - H&H Updated**. Rebuild and
-re-verify after any game update so the 6 vanilla overrides stay current.
-
-- `tools/build.py` stages each build beside `--out` and swaps it in only when complete, keeping
-  the previous package intact on failure. It refuses unsafe `--out` targets (files, non-empty
-  folders without this mod's `filelist.xml`, repo/game/`src/`/`assets/` roots or their ancestors,
-  and paths inside `src/`, `assets/`, `Content/`, or `DLC/`; a `LocalMods/<folder>` target is
-  allowed).
-- `tools/verify.py` checks XML parsing (items, particles, and `Text` localization files),
-  overrides, retool recipes, assets, and the 44 MUW identifiers listed in `tools/upstream_ids.txt`
-  (no `upstream` branch is required).
-- **After first publishing to Steam Workshop:** record the assigned numeric Workshop ID in
-  `src/workshop_id.txt` so rebuilds write `steamworkshopid` into `filelist.xml` and `verify.py`
-  checks it. Rebuilding over an existing `filelist.xml` whose `steamworkshopid` would be dropped
-  or changed fails until `src/workshop_id.txt` matches. That check only sees the folder you
-  build into: a folder you copy over by hand is not checked, so build straight into
-  `LocalMods/<folder>` with `--out` if that is where you publish from.
+The build steps (`python -I tools/build.py <Barotrauma install>`, `python -I tools/verify.py <Barotrauma install>`, `python -m pytest -q`), how the build is staged, and how to record the Workshop ID are in [docs/development.md](docs/development.md). What the mod includes, in full, is in [docs/details.md](docs/details.md).
 
 ## License
 
