@@ -106,14 +106,16 @@ RETOOL_TARGETS: dict[str, str | None] = {
 # None means Item.cs honors it on any item (Condition).
 QUALITY_STAT_COMPONENTS: dict[str, frozenset[str] | None] = {
     "condition": None,
-    "firepowermultiplier": frozenset({"rangedweapon", "turret"}),
-    "firingratemultiplier": frozenset({"rangedweapon", "turret"}),
+    # Turrets ignore both: only RangedWeapon.cs reads them.
+    "firepowermultiplier": frozenset({"rangedweapon"}),
+    "firingratemultiplier": frozenset({"rangedweapon"}),
     # A RangedWeapon also honors these when it launches explosive ammo (checked separately).
     "explosionradius": frozenset({"projectile", "throwable"}),
     "explosiondamage": frozenset({"projectile", "throwable"}),
     "strikingpowermultiplier": frozenset({"meleeweapon"}),
     "strikingspeedmultiplier": frozenset({"meleeweapon"}),
-    "repairspeed": frozenset({"repairable", "repairtool"}),
+    # Read from the item being repaired (Repairable.cs), not from the tool.
+    "repairspeed": frozenset({"repairable"}),
     "repairtoolstructurerepairmultiplier": frozenset({"repairtool"}),
     "repairtoolstructuredamagemultiplier": frozenset({"repairtool"}),
     "repairtooldeattachtimemultiplier": frozenset({"repairtool"}),

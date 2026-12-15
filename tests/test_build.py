@@ -325,6 +325,28 @@ def test_verify_fails_on_ignored_quality_stat(env: dict[str, Path]) -> None:
     assert any("ignored by components" in f for f in failures)
 
 
+@pytest.mark.parametrize(
+    ("stat", "component", "honored"),
+    [
+        ("FirepowerMultiplier", "RangedWeapon", True),
+        ("FirepowerMultiplier", "Turret", False),
+        ("FiringRateMultiplier", "RangedWeapon", True),
+        ("FiringRateMultiplier", "Turret", False),
+        ("RepairSpeed", "Repairable", True),
+        ("RepairSpeed", "RepairTool", False),
+    ],
+)
+def test_quality_stat_is_honored_only_by_the_component_that_reads_it(
+    stat: str, component: str, honored: bool
+) -> None:
+    """Turrets ignore the gun stats, and RepairSpeed belongs to the repaired item, not the tool."""
+    item = ET.fromstring(
+        f'<Item><{component}/><Quality><QualityStat stattype="{stat}" value="0.1"/></Quality></Item>'
+    )
+    failures = verify.check_retool_target("test_item", item, {}, has_fallback=False)
+    assert any("ignored by components" in f for f in failures) is not honored
+
+
 def test_verify_fails_on_explosion_stat_on_a_bullet_gun(env: dict[str, Path]) -> None:
     """A camera-shake <Explosion> does not make a gun honor explosion quality."""
     path = env["out"] / "frogweps.xml"
